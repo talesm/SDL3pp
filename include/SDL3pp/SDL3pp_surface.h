@@ -2635,6 +2635,11 @@ inline void SurfaceLock::reset()
 /**
  * Load a BMP or PNG image from a seekable SDL data stream.
  *
+ * This is designed as a convenience function for loading images from trusted
+ * sources. Crashes or other issues with invalid content should not be
+ * considered security issues. If you want to load arbitrary images you should
+ * use an image loading library designed with security in mind.
+ *
  * @param src the data stream for the surface.
  * @returns a new Surface on success or nullptr on failure; call
  *          GetError() for more information.
@@ -2653,6 +2658,11 @@ inline Surface LoadSurface_IO(IOStreamParam src)
 
 /**
  * Load a BMP or PNG image from a file.
+ *
+ * This is designed as a convenience function for loading images from trusted
+ * sources. Crashes or other issues with invalid content should not be
+ * considered security issues. If you want to load arbitrary images you should
+ * use an image loading library designed with security in mind.
  *
  * @param file the file to load.
  * @returns a new Surface on success or nullptr on failure; call
@@ -2674,6 +2684,11 @@ inline Surface LoadSurface(StringParam file)
 
 /**
  * Load a BMP image from a seekable SDL data stream.
+ *
+ * This is designed as a convenience function for loading images from trusted
+ * sources. Crashes or other issues with invalid content should not be
+ * considered security issues. If you want to load arbitrary images you should
+ * use an image loading library designed with security in mind.
  *
  * The new surface should be freed with DestroySurface(). Not doing so will
  * result in a memory leak.
@@ -2697,6 +2712,11 @@ inline Surface LoadBMP_IO(IOStreamParam src)
 
 /**
  * Load a BMP image from a file.
+ *
+ * This is designed as a convenience function for loading images from trusted
+ * sources. Crashes or other issues with invalid content should not be
+ * considered security issues. If you want to load arbitrary images you should
+ * use an image loading library designed with security in mind.
  *
  * The new surface should be freed with DestroySurface(). Not doing so will
  * result in a memory leak.
@@ -2782,9 +2802,10 @@ inline void SurfaceBase::SaveBMP(StringParam file) const
 /**
  * Load a PNG image from a seekable SDL data stream.
  *
- * This is intended as a convenience function for loading images from trusted
- * sources. If you want to load arbitrary images you should use libpng or
- * another image loading library designed with security in mind.
+ * This is designed as a convenience function for loading images from trusted
+ * sources. Crashes or other issues with invalid content should not be
+ * considered security issues. If you want to load arbitrary images you should
+ * use libpng or another image loading library designed with security in mind.
  *
  * @param src the data stream for the surface.
  * @returns a new Surface structure on success or nullptr on failure; call
@@ -2806,9 +2827,10 @@ inline Surface LoadTrustedPNG_IO(IOStreamParam src)
 /**
  * Load a PNG image from a file.
  *
- * This is intended as a convenience function for loading images from trusted
- * sources. If you want to load arbitrary images you should use libpng or
- * another image loading library designed with security in mind.
+ * This is designed as a convenience function for loading images from trusted
+ * sources. Crashes or other issues with invalid content should not be
+ * considered security issues. If you want to load arbitrary images you should
+ * use libpng or another image loading library designed with security in mind.
  *
  * The new surface should be freed with DestroySurface(). Not doing so will
  * result in a memory leak.

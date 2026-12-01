@@ -17,9 +17,9 @@
   *                least until the callback is invoked.
 - * @param nfilters the number of filters. Ignored if filters is nullptr.
   * @param default_location the default folder or file to start the dialog at,
-  *                         may be nullptr. Not all platforms support this
-  *                         option.
-@@ -185,8 +182,13 @@
+  *                         may be nullptr to use the platform default. A
+  *                         location ending in a path separator is a folder;
+@@ -188,8 +185,13 @@
                                 StringParam default_location = nullptr,
                                 bool allow_many = false)
  {
@@ -35,7 +35,7 @@
  }
  
  /**
-@@ -211,8 +213,6 @@
+@@ -214,8 +216,6 @@
   *
   * @param callback a function pointer to be invoked when the user selects a file
   *                 and accepts, or cancels the dialog, or an error occurs.
@@ -44,15 +44,15 @@
   * @param window the window that the dialog should be modal for, may be nullptr.
   *               Not all platforms support this option.
   * @param filters a list of filters, may be nullptr. See the
-@@ -221,7 +221,6 @@
+@@ -224,7 +224,6 @@
   *                option, and platforms that do support it may allow the user to
   *                ignore the filters. If non-nullptr, it must remain valid at
   *                least until the callback is invoked.
 - * @param nfilters the number of filters. Ignored if filters is nullptr.
   * @param default_location the default folder or file to start the dialog at,
-  *                         may be nullptr. Not all platforms support this
-  *                         option.
-@@ -246,7 +245,13 @@
+  *                         may be nullptr to use the platform default. A
+  *                         location ending in a path separator is a folder;
+@@ -252,7 +251,13 @@
                                 StringParam default_location = nullptr,
                                 bool allow_many = false)
  {
@@ -67,15 +67,15 @@
  }
  
  /**
-@@ -279,7 +284,6 @@
+@@ -285,7 +290,6 @@
   *                this option, and platforms that do support it may allow the
   *                user to ignore the filters. If non-nullptr, it must remain
   *                valid at least until the callback is invoked.
 - * @param nfilters the number of filters. Ignored if filters is nullptr.
   * @param default_location the default folder or file to start the dialog at,
-  *                         may be nullptr. Not all platforms support this
-  *                         option.
-@@ -302,7 +306,12 @@
+  *                         may be nullptr to use the platform default. A
+  *                         location ending in a path separator is a folder;
+@@ -311,7 +315,12 @@
                                 std::span<const DialogFileFilter> filters = {},
                                 StringParam default_location = nullptr)
  {
@@ -89,7 +89,7 @@
  }
  
  /**
-@@ -327,15 +336,12 @@
+@@ -336,15 +345,12 @@
   *
   * @param callback a function pointer to be invoked when the user selects a file
   *                 and accepts, or cancels the dialog, or an error occurs.
@@ -103,9 +103,9 @@
   *                valid at least until the callback is invoked.
 - * @param nfilters the number of filters. Ignored if filters is nullptr.
   * @param default_location the default folder or file to start the dialog at,
-  *                         may be nullptr. Not all platforms support this
-  *                         option.
-@@ -357,7 +363,12 @@
+  *                         may be nullptr to use the platform default. A
+  *                         location ending in a path separator is a folder;
+@@ -369,7 +375,12 @@
                                 std::span<const DialogFileFilter> filters = {},
                                 StringParam default_location = nullptr)
  {
@@ -119,7 +119,7 @@
  }
  
  /**
-@@ -435,8 +446,6 @@
+@@ -447,8 +458,6 @@
   *
   * @param callback a function pointer to be invoked when the user selects a file
   *                 and accepts, or cancels the dialog, or an error occurs.
@@ -127,8 +127,8 @@
 - *                 it will be invoked.
   * @param window the window that the dialog should be modal for, may be nullptr.
   *               Not all platforms support this option.
-  * @param default_location the default folder or file to start the dialog at,
-@@ -461,7 +470,12 @@
+  * @param default_location the default folder to start the dialog at, may be
+@@ -473,7 +482,12 @@
                                   StringParam default_location = nullptr,
                                   bool allow_many = false)
  {
@@ -142,7 +142,7 @@
  }
  
  /**
-@@ -566,8 +580,6 @@
+@@ -584,8 +598,6 @@
   * @param type the type of file dialog.
   * @param callback a function pointer to be invoked when the user selects a file
   *                 and accepts, or cancels the dialog, or an error occurs.
@@ -151,7 +151,7 @@
   * @param props the properties to use.
   *
   * @threadsafety This function should be called only from the main thread. The
-@@ -587,9 +599,19 @@
+@@ -605,9 +617,19 @@
                                           DialogFileCB callback,
                                           PropertiesRef props)
  {

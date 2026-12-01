@@ -289,7 +289,7 @@
     */
    void SetHitTest(HitTestCB callback);
  
-@@ -2476,9 +2481,7 @@
+@@ -2486,9 +2491,7 @@
     * activates an IME, which can prevent some key press events from being passed
     * through.
     *
@@ -300,7 +300,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2527,10 +2530,8 @@
+@@ -2537,10 +2540,8 @@
     *   overriding other properties. This is documented at
     *   https://developer.android.com/reference/android/text/InputType
     *
@@ -312,7 +312,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2546,7 +2547,6 @@
+@@ -2556,7 +2557,6 @@
    /**
     * Check whether or not Unicode text input events are enabled for a window.
     *
@@ -320,7 +320,7 @@
     * @returns true if text input events are enabled else false.
     *
     * @threadsafety This function should only be called on the main thread.
-@@ -2562,9 +2562,7 @@
+@@ -2572,9 +2572,7 @@
     *
     * If StartTextInput() showed the screen keyboard, this function will hide it.
     *
@@ -331,7 +331,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2577,9 +2575,7 @@
+@@ -2587,9 +2585,7 @@
    /**
     * Dismiss the composition window/IME without disabling the subsystem.
     *
@@ -342,7 +342,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2596,13 +2592,11 @@
+@@ -2606,13 +2602,11 @@
     * Native input methods may place a window with word suggestions near the
     * cursor, without covering the text being entered.
     *
@@ -357,7 +357,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2618,13 +2612,11 @@
+@@ -2628,13 +2622,11 @@
     *
     * This returns the values previously set by SetTextInputArea().
     *
@@ -372,7 +372,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2637,7 +2629,6 @@
+@@ -2647,7 +2639,6 @@
    /**
     * Check whether the screen keyboard is shown for given window.
     *
@@ -380,7 +380,7 @@
     * @returns true if screen keyboard is shown or false if not.
     *
     * @threadsafety This function should only be called on the main thread.
-@@ -2658,10 +2649,7 @@
+@@ -2668,10 +2659,7 @@
     * Note that this function will appear to succeed, but not actually move the
     * mouse when used over Microsoft Remote Desktop.
     *
@@ -392,7 +392,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2686,10 +2674,8 @@
+@@ -2696,10 +2684,8 @@
     *
     * This function will flush any pending mouse motion for this window.
     *
@@ -404,7 +404,7 @@
     *
     * @threadsafety This function should only be called on the main thread.
     *
-@@ -2702,7 +2688,6 @@
+@@ -2712,7 +2698,6 @@
    /**
     * Query whether relative mouse mode is enabled for a window.
     *
@@ -412,7 +412,7 @@
     * @returns true if relative mode is enabled for a window or false otherwise.
     *
     * @threadsafety This function should only be called on the main thread.
-@@ -2716,9 +2701,8 @@
+@@ -2726,9 +2711,8 @@
    /**
     * Get the renderer associated with a window.
     *
@@ -424,7 +424,7 @@
     *
     * @threadsafety It is safe to call this function from any thread.
     *
-@@ -2732,9 +2716,9 @@
+@@ -2742,9 +2726,9 @@
   *
   * @since This struct is available since SDL 3.2.0.
   *
@@ -436,7 +436,7 @@
   */
  struct Window : WindowBase
  {
-@@ -2829,8 +2813,7 @@
+@@ -2847,8 +2831,7 @@
     * in a future version of SDL.
     *
     * @param title the title of the window, in UTF-8 encoding.
@@ -446,7 +446,7 @@
     * @param flags 0, or one or more WindowFlags OR'd together.
     * @post the window that was created or nullptr on failure; call GetError()
     *       for more information.
-@@ -2900,12 +2883,9 @@
+@@ -2918,12 +2901,9 @@
     * hidden will be restored when the parent is shown.
     *
     * @param parent the parent of the window, must not be nullptr.
@@ -462,25 +462,25 @@
     * @param flags WINDOW_TOOLTIP or WINDOW_POPUP_MENU, and zero or more
     *              additional WindowFlags OR'd together.
     * @post the window that was created or nullptr on failure; call GetError()
-@@ -3242,9 +3222,6 @@
+@@ -3260,8 +3240,7 @@
    /**
     * Delete an OpenGL context.
     *
 -   * @returns true on success or false on failure; call GetError() for more
 -   *          information.
--   *
-    * @threadsafety This function should only be called on the main thread.
++   * @throws Error on failure.
     *
-    * @since This function is available since SDL 3.2.0.
-@@ -3259,7 +3236,6 @@
+    * @threadsafety It is safe to call this function from any thread.
+    *
+@@ -3284,7 +3263,6 @@
     * The context must have been created with a compatible window.
     *
     * @param window the window to associate with the context.
 -   * @param context the OpenGL context to associate with the window.
     * @throws Error on failure.
     *
-    * @threadsafety This function should only be called on the main thread.
-@@ -3291,7 +3267,7 @@
+    * @threadsafety It is safe to call this function from any thread (as long as
+@@ -3317,7 +3295,7 @@
    }
  
    /// Destructor
@@ -489,7 +489,7 @@
  };
  
  /**
-@@ -3666,17 +3642,19 @@
+@@ -3692,17 +3670,19 @@
  /**
   * Get a list of currently connected displays.
   *
@@ -514,7 +514,7 @@
  
  /**
   * Return the primary display.
-@@ -3744,6 +3722,11 @@
+@@ -3770,6 +3750,11 @@
    return SDL::GetDisplayProperties(m_displayID);
  }
  
@@ -526,7 +526,7 @@
  namespace prop::Display {
  
  constexpr auto HDR_ENABLED_BOOLEAN =
-@@ -3795,7 +3778,7 @@
+@@ -3821,7 +3806,7 @@
   * different location depending on monitor layout.
   *
   * @param displayID the instance ID of the display to query.
@@ -535,7 +535,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -3807,7 +3790,9 @@
+@@ -3833,7 +3818,9 @@
   */
  inline Rect GetDisplayBounds(Display displayID)
  {
@@ -546,7 +546,7 @@
  }
  
  inline Rect Display::GetBounds() const
-@@ -3827,7 +3812,7 @@
+@@ -3853,7 +3840,7 @@
   * window.
   *
   * @param displayID the instance ID of the display to query.
@@ -555,7 +555,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -3839,7 +3824,9 @@
+@@ -3865,7 +3852,9 @@
   */
  inline Rect GetDisplayUsableBounds(Display displayID)
  {
@@ -566,7 +566,7 @@
  }
  
  inline Rect Display::GetUsableBounds() const
-@@ -3941,12 +3928,8 @@
+@@ -3967,12 +3956,8 @@
   * - pixel density -> lowest to highest
   *
   * @param displayID the instance ID of the display to query.
@@ -580,7 +580,7 @@
   *
   * @threadsafety This function should only be called on the main thread.
   *
-@@ -3956,7 +3939,9 @@
+@@ -3982,7 +3967,9 @@
   */
  inline OwnArray<DisplayMode*> GetFullscreenDisplayModes(Display displayID)
  {
@@ -591,7 +591,7 @@
  }
  
  inline OwnArray<DisplayMode*> Display::GetFullscreenModes() const
-@@ -3975,14 +3960,12 @@
+@@ -4001,14 +3988,12 @@
   * then false is returned.
   *
   * @param displayID the instance ID of the display to query.
@@ -608,7 +608,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -3998,8 +3981,14 @@
+@@ -4024,8 +4009,14 @@
    float refresh_rate,
    bool include_high_density_modes)
  {
@@ -625,7 +625,7 @@
  }
  
  inline DisplayMode Display::GetClosestFullscreenMode(
-@@ -4032,7 +4021,7 @@
+@@ -4058,7 +4049,7 @@
   */
  inline const DisplayMode& GetDesktopDisplayMode(DisplayID displayID)
  {
@@ -634,7 +634,7 @@
  }
  
  inline const DisplayMode& Display::GetDesktopMode() const
-@@ -4061,7 +4050,7 @@
+@@ -4087,7 +4078,7 @@
   */
  inline const DisplayMode& GetCurrentDisplayMode(DisplayID displayID)
  {
@@ -643,7 +643,7 @@
  }
  
  inline const DisplayMode& Display::GetCurrentMode() const
-@@ -4085,7 +4074,7 @@
+@@ -4111,7 +4102,7 @@
   */
  inline Display GetDisplayForPoint(const PointRaw& point)
  {
@@ -652,7 +652,7 @@
  }
  
  inline Display Display::GetForPoint(const PointRaw& point)
-@@ -4110,7 +4099,7 @@
+@@ -4136,7 +4127,7 @@
   */
  inline Display GetDisplayForRect(const RectRaw& rect)
  {
@@ -661,7 +661,7 @@
  }
  
  inline Display Display::GetForRect(const RectRaw& rect)
-@@ -4259,7 +4248,7 @@
+@@ -4285,7 +4276,7 @@
   */
  inline const DisplayMode& GetWindowFullscreenMode(WindowRef window)
  {
@@ -670,7 +670,7 @@
  }
  
  inline const DisplayMode& WindowBase::GetFullscreenMode() const
-@@ -4271,7 +4260,6 @@
+@@ -4297,7 +4288,6 @@
   * Get the raw ICC profile data for the screen the window is currently on.
   *
   * @param window the window to query.
@@ -678,7 +678,7 @@
   * @returns the raw ICC profile data on success.
   * @throws Error on failure.
   *
-@@ -4281,7 +4269,8 @@
+@@ -4307,7 +4297,8 @@
   */
  inline OwnPtr<void> GetWindowICCProfile(WindowRef window)
  {
@@ -688,7 +688,7 @@
  }
  
  inline OwnPtr<void> WindowBase::GetICCProfile() const
-@@ -4313,17 +4302,19 @@
+@@ -4339,17 +4330,19 @@
  /**
   * Get a list of valid windows.
   *
@@ -713,7 +713,7 @@
  
  /**
   * Create a window with the specified dimensions and flags.
-@@ -4395,8 +4386,7 @@
+@@ -4429,8 +4422,7 @@
   * in a future version of SDL.
   *
   * @param title the title of the window, in UTF-8 encoding.
@@ -723,7 +723,7 @@
   * @param flags 0, or one or more WindowFlags OR'd together.
   * @returns the window that was created or nullptr on failure; call GetError()
   *          for more information.
-@@ -4420,7 +4410,7 @@
+@@ -4454,7 +4446,7 @@
  inline Window::Window(StringParam title,
                        const PointRaw& size,
                        WindowFlags flags)
@@ -732,7 +732,7 @@
  {
  }
  
-@@ -4428,7 +4418,8 @@
+@@ -4462,7 +4454,8 @@
                        const PointRaw& offset,
                        const PointRaw& size,
                        WindowFlags flags)
@@ -742,7 +742,7 @@
  {
  }
  
-@@ -4491,12 +4482,9 @@
+@@ -4525,12 +4518,9 @@
   * hidden will be restored when the parent is shown.
   *
   * @param parent the parent of the window, must not be nullptr.
@@ -758,7 +758,7 @@
   * @param flags WINDOW_TOOLTIP or WINDOW_POPUP_MENU, and zero or more additional
   *              WindowFlags OR'd together.
   * @returns the window that was created or nullptr on failure; call GetError()
-@@ -4667,6 +4655,11 @@
+@@ -4701,6 +4691,11 @@
    return Window(props);
  }
  
@@ -770,7 +770,7 @@
  namespace prop::Window::Create {
  
  constexpr auto ALWAYS_ON_TOP_BOOLEAN =
-@@ -5016,6 +5009,17 @@
+@@ -5050,6 +5045,17 @@
    return SDL::GetWindowProperties(get());
  }
  
@@ -788,7 +788,7 @@
  namespace prop::Window {
  
  constexpr auto SHAPE_POINTER =
-@@ -5078,6 +5082,10 @@
+@@ -5112,6 +5118,10 @@
  constexpr auto OPENVR_OVERLAY_ID_NUMBER =
    SDL_PROP_WINDOW_OPENVR_OVERLAY_ID_NUMBER; ///< Number for openvr overlay id.
  
@@ -799,7 +799,7 @@
  #endif // SDL_VERSION_ATLEAST(3, 4, 0)
  
  constexpr auto VIVANTE_DISPLAY_POINTER =
-@@ -5288,9 +5296,7 @@
+@@ -5322,9 +5332,7 @@
   * this is just a request, it can be denied by the windowing system.
   *
   * @param window the window to reposition.
@@ -810,7 +810,7 @@
   *          `WINDOWPOS_UNDEFINED`.
   * @throws Error on failure.
   *
-@@ -5303,7 +5309,7 @@
+@@ -5337,7 +5345,7 @@
   */
  inline void SetWindowPosition(WindowRef window, const PointRaw& p)
  {
@@ -819,7 +819,7 @@
  }
  
  inline void WindowBase::SetPosition(const PointRaw& p)
-@@ -5348,10 +5354,7 @@
+@@ -5382,10 +5390,7 @@
   * in the `x` or `y` parameter.
   *
   * @param window the window to query.
@@ -831,7 +831,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5362,7 +5365,9 @@
+@@ -5396,7 +5401,9 @@
   */
  inline Point GetWindowPosition(WindowRef window)
  {
@@ -842,7 +842,7 @@
  }
  
  inline void WindowBase::GetPosition(int* x, int* y) const
-@@ -5397,8 +5402,7 @@
+@@ -5431,8 +5438,7 @@
   * request, it can be denied by the windowing system.
   *
   * @param window the window to change.
@@ -852,7 +852,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5411,7 +5415,7 @@
+@@ -5445,7 +5451,7 @@
   */
  inline void SetWindowSize(WindowRef window, const PointRaw& size)
  {
@@ -861,7 +861,7 @@
  }
  
  inline void WindowBase::SetSize(const PointRaw& size)
-@@ -5453,8 +5457,7 @@
+@@ -5487,8 +5493,7 @@
   * GetRenderOutputSize() to get the real client area size in pixels.
   *
   * @param window the window to query the width and height from.
@@ -871,7 +871,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5468,7 +5471,9 @@
+@@ -5502,7 +5507,9 @@
   */
  inline Point GetWindowSize(WindowRef window)
  {
@@ -882,7 +882,7 @@
  }
  
  inline void WindowBase::GetSize(int* w, int* h) const
-@@ -5478,16 +5483,43 @@
+@@ -5512,16 +5519,43 @@
  
  inline Point WindowBase::GetSize() const { return SDL::GetWindowSize(get()); }
  
@@ -928,7 +928,7 @@
  }
  
  inline Rect WindowBase::GetRect() const { return SDL::GetWindowRect(get()); }
-@@ -5503,8 +5535,6 @@
+@@ -5537,8 +5571,6 @@
   * interactable content.
   *
   * @param window the window to query.
@@ -937,7 +937,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5513,7 +5543,9 @@
+@@ -5547,7 +5579,9 @@
   */
  inline Rect GetWindowSafeArea(WindowRef window)
  {
@@ -948,7 +948,7 @@
  }
  
  inline Rect WindowBase::GetSafeArea() const
-@@ -5675,10 +5707,8 @@
+@@ -5709,10 +5743,8 @@
   * Get the size of a window's client area, in pixels.
   *
   * @param window the window from which the drawable size should be queried.
@@ -961,7 +961,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5690,7 +5720,9 @@
+@@ -5724,7 +5756,9 @@
   */
  inline Point GetWindowSizeInPixels(WindowRef window)
  {
@@ -972,7 +972,7 @@
  }
  
  inline void WindowBase::GetSizeInPixels(int* w, int* h) const
-@@ -5707,8 +5739,7 @@
+@@ -5741,8 +5775,7 @@
   * Set the minimum size of a window's client area.
   *
   * @param window the window to change.
@@ -982,7 +982,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5720,7 +5751,7 @@
+@@ -5754,7 +5787,7 @@
   */
  inline void SetWindowMinimumSize(WindowRef window, const PointRaw& p)
  {
@@ -991,7 +991,7 @@
  }
  
  inline void WindowBase::SetMinimumSize(const PointRaw& p)
-@@ -5759,8 +5790,7 @@
+@@ -5793,8 +5826,7 @@
   * Set the maximum size of a window's client area.
   *
   * @param window the window to change.
@@ -1001,7 +1001,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -5772,7 +5802,7 @@
+@@ -5806,7 +5838,7 @@
   */
  inline void SetWindowMaximumSize(WindowRef window, const PointRaw& p)
  {
@@ -1010,7 +1010,7 @@
  }
  
  inline void WindowBase::SetMaximumSize(const PointRaw& p)
-@@ -6219,7 +6249,7 @@
+@@ -6253,7 +6285,7 @@
   */
  inline Surface GetWindowSurface(WindowRef window)
  {
@@ -1019,7 +1019,7 @@
  }
  
  inline Surface WindowBase::GetSurface() { return SDL::GetWindowSurface(get()); }
-@@ -6257,16 +6287,18 @@
+@@ -6291,16 +6323,18 @@
    SDL::SetWindowSurfaceVSync(get(), vsync);
  }
  
@@ -1040,7 +1040,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -6277,7 +6309,9 @@
+@@ -6311,7 +6345,9 @@
   */
  inline int GetWindowSurfaceVSync(WindowRef window)
  {
@@ -1051,7 +1051,7 @@
  }
  
  inline int WindowBase::GetSurfaceVSync() const
-@@ -6326,7 +6360,6 @@
+@@ -6360,7 +6396,6 @@
   * @param window the window to update.
   * @param rects an array of Rect structures representing areas of the surface to
   *              copy, in pixels.
@@ -1059,7 +1059,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -6339,7 +6372,8 @@
+@@ -6373,7 +6408,8 @@
  inline void UpdateWindowSurfaceRects(WindowRef window,
                                       SpanRef<const RectRaw> rects)
  {
@@ -1069,7 +1069,7 @@
  }
  
  inline void WindowBase::UpdateSurfaceRects(SpanRef<const RectRaw> rects)
-@@ -6517,7 +6551,7 @@
+@@ -6551,7 +6587,7 @@
   */
  inline void SetWindowMouseRect(WindowRef window, const RectRaw& rect)
  {
@@ -1078,7 +1078,7 @@
  }
  
  inline void WindowBase::SetMouseRect(const RectRaw& rect)
-@@ -6705,9 +6739,7 @@
+@@ -6739,9 +6775,7 @@
   * nothing.
   *
   * @param window the window for which the menu will be displayed.
@@ -1089,7 +1089,7 @@
   *          the client area.
   * @throws Error on failure.
   *
-@@ -6717,7 +6749,7 @@
+@@ -6751,7 +6785,7 @@
   */
  inline void ShowWindowSystemMenu(WindowRef window, const PointRaw& p)
  {
@@ -1098,7 +1098,7 @@
  }
  
  inline void WindowBase::ShowSystemMenu(const PointRaw& p)
-@@ -6807,7 +6839,6 @@
+@@ -6841,7 +6875,6 @@
   *
   * @param window the window to set hit-testing on.
   * @param callback the function to call when doing a hit-test.
@@ -1106,7 +1106,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -6816,7 +6847,7 @@
+@@ -6850,7 +6883,7 @@
   */
  inline void SetWindowHitTest(WindowRef window, HitTestCB callback)
  {
@@ -1115,7 +1115,7 @@
  }
  
  inline void WindowBase::SetHitTest(HitTest callback, void* callback_data)
-@@ -7314,7 +7345,7 @@
+@@ -7371,7 +7404,7 @@
  
  inline void GLContext::MakeCurrent(WindowRef window)
  {

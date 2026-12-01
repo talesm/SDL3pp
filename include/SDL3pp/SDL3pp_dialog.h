@@ -62,8 +62,8 @@ using DialogFileFilter = SDL_DialogFileFilter;
  * when the callback returns.
  *
  * The filter argument is the index of the filter that was selected, or -1 if no
- * filter was selected or if the platform or method doesn't support fetching the
- * selected filter.
+ * filter was selected, the dialog was canceled, or if the platform or method
+ * doesn't support fetching the selected filter.
  *
  * In Android, the `filelist` are `content://` URIs. They should be opened using
  * IOFromFile() with appropriate modes. This applies both to open and save file
@@ -103,8 +103,8 @@ using DialogFileCallback = void(SDLCALL*)(void* userdata,
  * when the callback returns.
  *
  * The filter argument is the index of the filter that was selected, or -1 if no
- * filter was selected or if the platform or method doesn't support fetching the
- * selected filter.
+ * filter was selected, the dialog was canceled, or if the platform or method
+ * doesn't support fetching the selected filter.
  *
  * In Android, the `filelist` are `content://` URIs. They should be opened using
  * IOFromFile() with appropriate modes. This applies both to open and save file
@@ -158,8 +158,11 @@ using DialogFileCB =
  *                ignore the filters. If non-nullptr, it must remain valid at
  *                least until the callback is invoked.
  * @param default_location the default folder or file to start the dialog at,
- *                         may be nullptr. Not all platforms support this
- *                         option.
+ *                         may be nullptr to use the platform default. A
+ *                         location ending in a path separator is a folder;
+ *                         otherwise the dialog starts in the folder before the
+ *                         last separator, with the rest as the default file
+ *                         name. Not all platforms support this option.
  * @param allow_many if non-zero, the user will be allowed to select multiple
  *                   entries. Not all platforms support this option.
  *
@@ -222,8 +225,11 @@ inline void ShowOpenFileDialog(DialogFileCallback callback,
  *                ignore the filters. If non-nullptr, it must remain valid at
  *                least until the callback is invoked.
  * @param default_location the default folder or file to start the dialog at,
- *                         may be nullptr. Not all platforms support this
- *                         option.
+ *                         may be nullptr to use the platform default. A
+ *                         location ending in a path separator is a folder;
+ *                         otherwise the dialog starts in the folder before the
+ *                         last separator, with the rest as the default file
+ *                         name. Not all platforms support this option.
  * @param allow_many if non-zero, the user will be allowed to select multiple
  *                   entries. Not all platforms support this option.
  *
@@ -285,8 +291,11 @@ inline void ShowOpenFileDialog(DialogFileCB callback,
  *                user to ignore the filters. If non-nullptr, it must remain
  *                valid at least until the callback is invoked.
  * @param default_location the default folder or file to start the dialog at,
- *                         may be nullptr. Not all platforms support this
- *                         option.
+ *                         may be nullptr to use the platform default. A
+ *                         location ending in a path separator is a folder;
+ *                         otherwise the dialog starts in the folder before the
+ *                         last separator, with the rest as the default file
+ *                         name. Not all platforms support this option.
  *
  * @threadsafety This function should be called only from the main thread. The
  *               callback may be invoked from the same thread or from a
@@ -343,8 +352,11 @@ inline void ShowSaveFileDialog(DialogFileCallback callback,
  *                user to ignore the filters. If non-nullptr, it must remain
  *                valid at least until the callback is invoked.
  * @param default_location the default folder or file to start the dialog at,
- *                         may be nullptr. Not all platforms support this
- *                         option.
+ *                         may be nullptr to use the platform default. A
+ *                         location ending in a path separator is a folder;
+ *                         otherwise the dialog starts in the folder before the
+ *                         last separator, with the rest as the default file
+ *                         name. Not all platforms support this option.
  *
  * @threadsafety This function should be called only from the main thread. The
  *               callback may be invoked from the same thread or from a
@@ -397,9 +409,9 @@ inline void ShowSaveFileDialog(DialogFileCB callback,
  *                 it will be invoked.
  * @param window the window that the dialog should be modal for, may be nullptr.
  *               Not all platforms support this option.
- * @param default_location the default folder or file to start the dialog at,
- *                         may be nullptr. Not all platforms support this
- *                         option.
+ * @param default_location the default folder to start the dialog at, may be
+ *                         nullptr to use the platform default. Not all
+ *                         platforms support this option.
  * @param allow_many if non-zero, the user will be allowed to select multiple
  *                   entries. Not all platforms support this option.
  *
@@ -448,9 +460,9 @@ inline void ShowOpenFolderDialog(DialogFileCallback callback,
  *                 and accepts, or cancels the dialog, or an error occurs.
  * @param window the window that the dialog should be modal for, may be nullptr.
  *               Not all platforms support this option.
- * @param default_location the default folder or file to start the dialog at,
- *                         may be nullptr. Not all platforms support this
- *                         option.
+ * @param default_location the default folder to start the dialog at, may be
+ *                         nullptr to use the platform default. Not all
+ *                         platforms support this option.
  * @param allow_many if non-zero, the user will be allowed to select multiple
  *                   entries. Not all platforms support this option.
  *
@@ -513,7 +525,10 @@ constexpr FileDialogType FILEDIALOG_OPENFOLDER =
  * - `prop.FileDialog.WINDOW_POINTER`: the window that the dialog should be
  *   modal for.
  * - `prop.FileDialog.LOCATION_STRING`: the default folder or file to start the
- *   dialog at.
+ *   dialog at. A location ending in a path separator is a folder; otherwise the
+ *   dialog starts in the folder before the last separator, with the rest as the
+ *   default file name. For FILEDIALOG_OPENFOLDER, the location is always a
+ *   folder.
  * - `prop.FileDialog.MANY_BOOLEAN`: true to allow the user to select more than
  *   one entry.
  * - `prop.FileDialog.TITLE_STRING`: the title for the dialog.
@@ -566,7 +581,10 @@ inline void ShowFileDialogWithProperties(FileDialogType type,
  * - `prop.FileDialog.WINDOW_POINTER`: the window that the dialog should be
  *   modal for.
  * - `prop.FileDialog.LOCATION_STRING`: the default folder or file to start the
- *   dialog at.
+ *   dialog at. A location ending in a path separator is a folder; otherwise the
+ *   dialog starts in the folder before the last separator, with the rest as the
+ *   default file name. For FILEDIALOG_OPENFOLDER, the location is always a
+ *   folder.
  * - `prop.FileDialog.MANY_BOOLEAN`: true to allow the user to select more than
  *   one entry.
  * - `prop.FileDialog.TITLE_STRING`: the title for the dialog.

@@ -13421,6 +13421,7 @@
             "Load the audio data of a WAVE file into memory.",
             "Loading a WAVE file requires `src`, `spec`, `audio_buf` and `audio_len` to be valid pointers. The entire data portion of the file is then loaded into memory and decoded if necessary.",
             "Supported formats are RIFF WAVE files with the formats PCM (8, 16, 24, and 32 bits), IEEE Float (32 bits), Microsoft ADPCM and IMA ADPCM (4 bits), and A-law and mu-law (8 bits). Other formats are currently unsupported and cause an error.",
+            "This is designed as a convenience function for loading audio from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary audio you should use an audio loading library designed with security in mind.",
             "If this function succeeds, the return value is zero and the pointer to the audio data allocated by the function is written to `audio_buf` and its length in bytes to `audio_len`. The AudioSpec members `freq`, `channels`, and `format` are set to the values of the audio data in the buffer.",
             "It's necessary to use free() to free the audio data returned in `audio_buf` when it is no longer used.",
             "Because of the underspecification of the .WAV format, there are many problematic files in the wild that cause issues with strict decoders. To provide compatibility with these files, this decoder is lenient in regards to the truncation of the file, the fact chunk, and the size of the RIFF chunk. The hints `SDL_HINT_WAVE_RIFF_CHUNK_SIZE`, `SDL_HINT_WAVE_TRUNCATION`, and `SDL_HINT_WAVE_FACT_CHUNK` can be used to tune the behavior of the loading process.",
@@ -13499,6 +13500,7 @@
         "LoadWAV": {
           "doc": [
             "Loads a WAV from a file path.",
+            "This is designed as a convenience function for loading audio from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary audio you should use an audio loading library designed with security in mind.",
             "This is a convenience function that is effectively the same as:",
             {
               "content": "```c\nLoadWAV_IO(IOFromFile(path, \"rb\"), true, spec, audio_buf, audio_len);\n```"
@@ -17470,7 +17472,7 @@
               }
             ],
             "The filelist argument should not be freed; it will automatically be freed when the callback returns.",
-            "The filter argument is the index of the filter that was selected, or -1 if no filter was selected or if the platform or method doesn't support fetching the selected filter.",
+            "The filter argument is the index of the filter that was selected, or -1 if no filter was selected, the dialog was canceled, or if the platform or method doesn't support fetching the selected filter.",
             "In Android, the `filelist` are `content://` URIs. They should be opened using IOFromFile() with appropriate modes. This applies both to open and save file dialog.",
             [
               {
@@ -17541,7 +17543,7 @@
               }
             ],
             "The filelist argument should not be freed; it will automatically be freed when the callback returns.",
-            "The filter argument is the index of the filter that was selected, or -1 if no filter was selected or if the platform or method doesn't support fetching the selected filter.",
+            "The filter argument is the index of the filter that was selected, or -1 if no filter was selected, the dialog was canceled, or if the platform or method doesn't support fetching the selected filter.",
             "In Android, the `filelist` are `content://` URIs. They should be opened using IOFromFile() with appropriate modes. This applies both to open and save file dialog.",
             [
               {
@@ -17616,7 +17618,7 @@
               },
               {
                 "tag": "@param default_location",
-                "content": "the default folder or file to start the dialog at, may be nullptr. Not all platforms support this option."
+                "content": "the default folder or file to start the dialog at, may be nullptr to use the platform default. A location ending in a path separator is a folder; otherwise the dialog starts in the folder before the last separator, with the rest as the default file name. Not all platforms support this option."
               },
               {
                 "tag": "@param allow_many",
@@ -17747,7 +17749,7 @@
                 },
                 {
                   "tag": "@param default_location",
-                  "content": "the default folder or file to start the dialog at, may be nullptr. Not all platforms support this option."
+                  "content": "the default folder or file to start the dialog at, may be nullptr to use the platform default. A location ending in a path separator is a folder; otherwise the dialog starts in the folder before the last separator, with the rest as the default file name. Not all platforms support this option."
                 },
                 {
                   "tag": "@param allow_many",
@@ -17818,7 +17820,7 @@
               },
               {
                 "tag": "@param default_location",
-                "content": "the default folder or file to start the dialog at, may be nullptr. Not all platforms support this option."
+                "content": "the default folder or file to start the dialog at, may be nullptr to use the platform default. A location ending in a path separator is a folder; otherwise the dialog starts in the folder before the last separator, with the rest as the default file name. Not all platforms support this option."
               }
             ],
             {
@@ -17935,7 +17937,7 @@
                 },
                 {
                   "tag": "@param default_location",
-                  "content": "the default folder or file to start the dialog at, may be nullptr. Not all platforms support this option."
+                  "content": "the default folder or file to start the dialog at, may be nullptr to use the platform default. A location ending in a path separator is a folder; otherwise the dialog starts in the folder before the last separator, with the rest as the default file name. Not all platforms support this option."
                 }
               ],
               {
@@ -17994,7 +17996,7 @@
               },
               {
                 "tag": "@param default_location",
-                "content": "the default folder or file to start the dialog at, may be nullptr. Not all platforms support this option."
+                "content": "the default folder to start the dialog at, may be nullptr to use the platform default. Not all platforms support this option."
               },
               {
                 "tag": "@param allow_many",
@@ -18103,7 +18105,7 @@
                 },
                 {
                   "tag": "@param default_location",
-                  "content": "the default folder or file to start the dialog at, may be nullptr. Not all platforms support this option."
+                  "content": "the default folder to start the dialog at, may be nullptr to use the platform default. Not all platforms support this option."
                 },
                 {
                   "tag": "@param allow_many",
@@ -18206,7 +18208,7 @@
               },
               {
                 "tag": "-",
-                "content": "`prop.FileDialog.LOCATION_STRING`: the default folder or file to start the dialog at."
+                "content": "`prop.FileDialog.LOCATION_STRING`: the default folder or file to start the dialog at. A location ending in a path separator is a folder; otherwise the dialog starts in the folder before the last separator, with the rest as the default file name. For FILEDIALOG_OPENFOLDER, the location is always a folder."
               },
               {
                 "tag": "-",
@@ -18337,7 +18339,7 @@
                 },
                 {
                   "tag": "-",
-                  "content": "`prop.FileDialog.LOCATION_STRING`: the default folder or file to start the dialog at."
+                  "content": "`prop.FileDialog.LOCATION_STRING`: the default folder or file to start the dialog at. A location ending in a path separator is a folder; otherwise the dialog starts in the folder before the last separator, with the rest as the default file name. For FILEDIALOG_OPENFOLDER, the location is always a folder."
                 },
                 {
                   "tag": "-",
@@ -154864,6 +154866,7 @@
         "LoadSurface_IO": {
           "doc": [
             "Load a BMP or PNG image from a seekable SDL data stream.",
+            "This is designed as a convenience function for loading images from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary images you should use an image loading library designed with security in mind.",
             "The new surface should be freed with DestroySurface(). Not doing so will result in a memory leak.",
             [
               {
@@ -154918,6 +154921,7 @@
         "LoadSurface": {
           "doc": [
             "Load a BMP or PNG image from a file.",
+            "This is designed as a convenience function for loading images from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary images you should use an image loading library designed with security in mind.",
             "The new surface should be freed with DestroySurface(). Not doing so will result in a memory leak.",
             [
               {
@@ -154968,6 +154972,7 @@
         "LoadBMP_IO": {
           "doc": [
             "Load a BMP image from a seekable SDL data stream.",
+            "This is designed as a convenience function for loading images from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary images you should use an image loading library designed with security in mind.",
             "The new surface should be freed with DestroySurface(). Not doing so will result in a memory leak.",
             [
               {
@@ -155020,6 +155025,7 @@
         "LoadBMP": {
           "doc": [
             "Load a BMP image from a file.",
+            "This is designed as a convenience function for loading images from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary images you should use an image loading library designed with security in mind.",
             "The new surface should be freed with DestroySurface(). Not doing so will result in a memory leak.",
             [
               {
@@ -155218,7 +155224,7 @@
         "LoadTrustedPNG_IO": {
           "doc": [
             "Load a PNG image from a seekable SDL data stream.",
-            "This is intended as a convenience function for loading images from trusted sources. If you want to load arbitrary images you should use libpng or another image loading library designed with security in mind.",
+            "This is designed as a convenience function for loading images from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary images you should use libpng or another image loading library designed with security in mind.",
             "The new surface should be freed with DestroySurface(). Not doing so will result in a memory leak.",
             [
               {
@@ -155277,7 +155283,7 @@
         "LoadTrustedPNG": {
           "doc": [
             "Load a PNG image from a file.",
-            "This is intended as a convenience function for loading images from trusted sources. If you want to load arbitrary images you should use libpng or another image loading library designed with security in mind.",
+            "This is designed as a convenience function for loading images from trusted sources. Crashes or other issues with invalid content should not be considered security issues. If you want to load arbitrary images you should use libpng or another image loading library designed with security in mind.",
             "The new surface should be freed with DestroySurface(). Not doing so will result in a memory leak.",
             [
               {
@@ -175041,7 +175047,9 @@
             },
             "MakeCurrent": {
               "doc": [
-                "Set up an OpenGL context for rendering into an OpenGL window.",
+                "Set the currently-active OpenGL context.",
+                "This function makes a GL context \"current,\" in all the ways that term implies in OpenGL.",
+                "This is a per-thread state that specifies what context future calls into OpenGL will operate on. Beyond context creation work, you must have a current context for the thread before attempting to use OpenGL in any way.",
                 "The context must have been created with a compatible window.",
                 [
                   {
@@ -175055,7 +175063,7 @@
                 ],
                 {
                   "tag": "@threadsafety",
-                  "content": "This function should only be called on the main thread."
+                  "content": "It is safe to call this function from any thread (as long as a unique GL context was created for that thread)."
                 },
                 {
                   "tag": "@since",
@@ -175086,6 +175094,7 @@
             "GetEGLSurface": {
               "doc": [
                 "Get the EGL surface associated with the window.",
+                "This operates on the current GL context for the calling thread.",
                 [
                   {
                     "tag": "@returns",
@@ -175094,7 +175103,7 @@
                 ],
                 {
                   "tag": "@threadsafety",
-                  "content": "This function should only be called on the main thread."
+                  "content": "It is safe to call this function from any thread."
                 },
                 {
                   "tag": "@since",
@@ -175892,6 +175901,7 @@
                     "If the window is created with any of the WINDOW_OPENGL or WINDOW_VULKAN flags, then the corresponding LoadLibrary function (GL_LoadLibrary or Vulkan_LoadLibrary) is called and the corresponding UnloadLibrary function is called by DestroyWindow().",
                     "If WINDOW_VULKAN is specified and there isn't a working Vulkan driver, CreateWindow() will fail, because Vulkan_LoadLibrary() will fail.",
                     "If WINDOW_METAL is specified on an OS that does not support Metal, CreateWindow() will fail.",
+                    "If WINDOW_TRANSPARENT is specified, the window contents are composited with the desktop using premultiplied alpha, so the color channels must already be multiplied by alpha. For example, white at 50% opacity is (128, 128, 128, 128), not (255, 255, 255, 128). With Renderer, clearing to transparent black and drawing with BLENDMODE_BLEND produces premultiplied output, but colors written with BLENDMODE_NONE or used with RenderClear() must be premultiplied by the application.",
                     "If you intend to use this window with an Renderer, you should use CreateWindowAndRenderer() instead of this function, to avoid window flicker.",
                     "On non-Apple devices, SDL requires you to either not link to the Vulkan loader or link to a dynamic library version. This limitation may be removed in a future version of SDL.",
                     [
@@ -176684,7 +176694,7 @@
                 ],
                 {
                   "tag": "@threadsafety",
-                  "content": "This function should only be called on the main thread."
+                  "content": "It is safe to call this function from any thread."
                 },
                 {
                   "tag": "@since",
@@ -176709,7 +176719,9 @@
             },
             "MakeCurrent": {
               "doc": [
-                "Set up an OpenGL context for rendering into an OpenGL window.",
+                "Set the currently-active OpenGL context.",
+                "This function makes a GL context \"current,\" in all the ways that term implies in OpenGL.",
+                "This is a per-thread state that specifies what context future calls into OpenGL will operate on. Beyond context creation work, you must have a current context for the thread before attempting to use OpenGL in any way.",
                 "The context must have been created with a compatible window.",
                 [
                   {
@@ -176727,7 +176739,7 @@
                 ],
                 {
                   "tag": "@threadsafety",
-                  "content": "This function should only be called on the main thread."
+                  "content": "It is safe to call this function from any thread (as long as a unique GL context was created for that thread)."
                 },
                 {
                   "tag": "@since",
@@ -179074,6 +179086,7 @@
             "If the window is created with any of the WINDOW_OPENGL or WINDOW_VULKAN flags, then the corresponding LoadLibrary function (GL_LoadLibrary or Vulkan_LoadLibrary) is called and the corresponding UnloadLibrary function is called by DestroyWindow().",
             "If WINDOW_VULKAN is specified and there isn't a working Vulkan driver, CreateWindow() will fail, because Vulkan_LoadLibrary() will fail.",
             "If WINDOW_METAL is specified on an OS that does not support Metal, CreateWindow() will fail.",
+            "If WINDOW_TRANSPARENT is specified, the window contents are composited with the desktop using premultiplied alpha, so the color channels must already be multiplied by alpha. For example, white at 50% opacity is (128, 128, 128, 128), not (255, 255, 255, 128). With Renderer, clearing to transparent black and drawing with BLENDMODE_BLEND produces premultiplied output, but colors written with BLENDMODE_NONE or used with RenderClear() must be premultiplied by the application.",
             "If you intend to use this window with an Renderer, you should use CreateWindowAndRenderer() instead of this function, to avoid window flicker.",
             "On non-Apple devices, SDL requires you to either not link to the Vulkan loader or link to a dynamic library version. This limitation may be removed in a future version of SDL.",
             [
@@ -185292,7 +185305,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread (as long as a unique GL context was made current for that thread)."
             },
             {
               "tag": "@since",
@@ -185340,7 +185353,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread (as long as a unique GL context was made current for that thread)."
             },
             {
               "tag": "@since",
@@ -185401,7 +185414,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread (as long as a unique GL context was made current for that thread)."
             },
             {
               "tag": "@since",
@@ -185422,9 +185435,10 @@
         "GL_ResetAttributes": {
           "doc": [
             "Reset all previously set OpenGL context attributes to their default values.",
+            "SDL's GL attributes are global state, and while you can use related functions from any thread, you should only use them to prepare a single GL context at a time.",
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185449,8 +185463,9 @@
         },
         "GL_SetAttribute": {
           "doc": [
-            "Set an OpenGL window attribute before window creation.",
-            "This function sets the OpenGL attribute `attr` to `value`. The requested attributes should be set before creating an OpenGL window. You should use GL_GetAttribute() to check the values after creating the OpenGL context, since the values obtained can differ from the requested ones.",
+            "Set an OpenGL window attribute before context creation.",
+            "This function sets the OpenGL attribute `attr` to `value`. The requested attributes should be set before creating an OpenGL context. You should use GL_GetAttribute() to check the values after creating the OpenGL context, since the values obtained can differ from the requested ones.",
+            "SDL's GL attributes are global state, and while you can use related functions from any thread, you should only use them to prepare a single GL context at a time.",
             [
               {
                 "tag": "@param attr",
@@ -185467,7 +185482,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185509,10 +185524,11 @@
         "GL_GetAttribute": {
           "doc": [
             "Get the actual value for an attribute from the current context.",
+            "SDL's GL attributes are global state, and while you can use related functions from any thread, you should only use them to prepare a single GL context at a time.",
             [
               {
                 "tag": "@param attr",
-                "content": "an GLAttr enum value specifying the OpenGL attribute to get."
+                "content": "the OpenGL attribute to query."
               },
               {
                 "tag": "@param value",
@@ -185525,7 +185541,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185642,7 +185658,9 @@
         },
         "GL_MakeCurrent": {
           "doc": [
-            "Set up an OpenGL context for rendering into an OpenGL window.",
+            "Set the currently-active OpenGL context.",
+            "This function makes a GL context \"current,\" in all the ways that term implies in OpenGL.",
+            "This is a per-thread state that specifies what context future calls into OpenGL will operate on. Beyond context creation work, you must have a current context for the thread before attempting to use OpenGL in any way.",
             "The context must have been created with a compatible window.",
             [
               {
@@ -185660,7 +185678,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread (as long as a unique GL context was created for that thread)."
             },
             {
               "tag": "@since",
@@ -185739,7 +185757,7 @@
             },
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185764,7 +185782,7 @@
             },
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185790,7 +185808,7 @@
             },
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185812,7 +185830,7 @@
             },
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185828,6 +185846,7 @@
         "EGL_GetWindowSurface": {
           "doc": [
             "Get the EGL surface associated with the window.",
+            "This operates on the current GL context for the calling thread.",
             [
               {
                 "tag": "@param window",
@@ -185840,7 +185859,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185878,6 +185897,7 @@
             "Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization.",
             "Callbacks that aren't needed can be set to nullptr.",
             "NOTE: These callback pointers will be reset after GL_ResetAttributes.",
+            "Note that this is global state, and while you can use related functions from any thread, you should only use them to prepare a single GL context at a time.",
             [
               {
                 "tag": "@param platformAttribCallback",
@@ -185898,7 +185918,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -185946,7 +185966,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread (as long as a unique GL context was made current for that thread)."
             },
             {
               "tag": "@since",
@@ -185987,7 +186007,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread (as long as a unique GL context was made current for that thread)."
             },
             {
               "tag": "@since",
@@ -186077,7 +186097,7 @@
             ],
             {
               "tag": "@threadsafety",
-              "content": "This function should only be called on the main thread."
+              "content": "It is safe to call this function from any thread."
             },
             {
               "tag": "@since",
@@ -198758,7 +198778,7 @@
               "doc": [
                 "Unlock a mixer previously locked by a call to LockMixer().",
                 "While locked, the mixer will not be able to mix more audio or change its internal state another thread. Those other threads will block until the mixer is unlocked again.",
-                "Under the hood, this function calls LockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
+                "Under the hood, this function calls UnlockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
                 "Unlocking a nullptr mixer is a safe no-op.",
                 {
                   "tag": "@threadsafety",
@@ -200657,7 +200677,7 @@
               "doc": [
                 "Unlock a mixer previously locked by a call to LockMixer().",
                 "While locked, the mixer will not be able to mix more audio or change its internal state another thread. Those other threads will block until the mixer is unlocked again.",
-                "Under the hood, this function calls LockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
+                "Under the hood, this function calls UnlockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
                 "Unlocking a nullptr mixer is a safe no-op.",
                 {
                   "tag": "@param mixer",
@@ -200736,7 +200756,7 @@
               "doc": [
                 "Unlock a mixer previously locked by a call to LockMixer().",
                 "While locked, the mixer will not be able to mix more audio or change its internal state another thread. Those other threads will block until the mixer is unlocked again.",
-                "Under the hood, this function calls LockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
+                "Under the hood, this function calls UnlockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
                 "Unlocking a nullptr mixer is a safe no-op.",
                 {
                   "tag": "@param mixer",
@@ -204995,7 +205015,7 @@
           "doc": [
             "Unlock a mixer previously locked by a call to LockMixer().",
             "While locked, the mixer will not be able to mix more audio or change its internal state another thread. Those other threads will block until the mixer is unlocked again.",
-            "Under the hood, this function calls LockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
+            "Under the hood, this function calls UnlockMutex(), so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.",
             "Unlocking a nullptr mixer is a safe no-op.",
             {
               "tag": "@param mixer",

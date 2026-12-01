@@ -392,7 +392,7 @@ struct MixerBase : ResourceBaseT<MixerRaw>
    * internal state another thread. Those other threads will block until the
    * mixer is unlocked again.
    *
-   * Under the hood, this function calls LockMutex(), so all the same rules
+   * Under the hood, this function calls UnlockMutex(), so all the same rules
    * apply: the lock can be recursive, it must be unlocked the same number of
    * times from the same thread that locked it, etc.
    *
@@ -1456,7 +1456,7 @@ public:
    * internal state another thread. Those other threads will block until the
    * mixer is unlocked again.
    *
-   * Under the hood, this function calls LockMutex(), so all the same rules
+   * Under the hood, this function calls UnlockMutex(), so all the same rules
    * apply: the lock can be recursive, it must be unlocked the same number of
    * times from the same thread that locked it, etc.
    *
@@ -1490,7 +1490,7 @@ public:
    * internal state another thread. Those other threads will block until the
    * mixer is unlocked again.
    *
-   * Under the hood, this function calls LockMutex(), so all the same rules
+   * Under the hood, this function calls UnlockMutex(), so all the same rules
    * apply: the lock can be recursive, it must be unlocked the same number of
    * times from the same thread that locked it, etc.
    *
@@ -4088,9 +4088,9 @@ inline MixerLock::MixerLock(MixerRef resource)
  * internal state another thread. Those other threads will block until the mixer
  * is unlocked again.
  *
- * Under the hood, this function calls LockMutex(), so all the same rules apply:
- * the lock can be recursive, it must be unlocked the same number of times from
- * the same thread that locked it, etc.
+ * Under the hood, this function calls UnlockMutex(), so all the same rules
+ * apply: the lock can be recursive, it must be unlocked the same number of
+ * times from the same thread that locked it, etc.
  *
  * Unlocking a nullptr mixer is a safe no-op.
  *

@@ -2423,14 +2423,22 @@ struct WindowBase : ResourceBaseT<WindowRaw>
   GLContext CreateGLContext();
 
   /**
-   * Set up an OpenGL context for rendering into an OpenGL window.
+   * Set the currently-active OpenGL context.
+   *
+   * This function makes a GL context "current," in all the ways that term
+   * implies in OpenGL.
+   *
+   * This is a per-thread state that specifies what context future calls into
+   * OpenGL will operate on. Beyond context creation work, you must have a
+   * current context for the thread before attempting to use OpenGL in any way.
    *
    * The context must have been created with a compatible window.
    *
    * @param context the OpenGL context to associate with the window.
    * @throws Error on failure.
    *
-   * @threadsafety This function should only be called on the main thread.
+   * @threadsafety It is safe to call this function from any thread (as long as
+   *               a unique GL context was created for that thread).
    *
    * @since This function is available since SDL 3.2.0.
    *
@@ -2441,10 +2449,12 @@ struct WindowBase : ResourceBaseT<WindowRaw>
   /**
    * Get the EGL surface associated with the window.
    *
+   * This operates on the current GL context for the calling thread.
+   *
    * @returns the EGLSurface pointer associated with the window, or nullptr on
    *          failure.
    *
-   * @threadsafety This function should only be called on the main thread.
+   * @threadsafety It is safe to call this function from any thread.
    *
    * @since This function is available since SDL 3.2.0.
    */
@@ -2803,6 +2813,14 @@ struct Window : WindowBase
    *
    * If WINDOW_METAL is specified on an OS that does not support Metal,
    * CreateWindow() will fail.
+   *
+   * If WINDOW_TRANSPARENT is specified, the window contents are composited with
+   * the desktop using premultiplied alpha, so the color channels must already
+   * be multiplied by alpha. For example, white at 50% opacity is (128, 128,
+   * 128, 128), not (255, 255, 255, 128). With Renderer, clearing to transparent
+   * black and drawing with BLENDMODE_BLEND produces premultiplied output, but
+   * colors written with BLENDMODE_NONE or used with RenderClear() must be
+   * premultiplied by the application.
    *
    * If you intend to use this window with an Renderer, you should use
    * CreateWindowAndRenderer() instead of this function, to avoid window
@@ -3222,7 +3240,9 @@ struct GLContext : ResourceBaseT<GLContextRaw>
   /**
    * Delete an OpenGL context.
    *
-   * @threadsafety This function should only be called on the main thread.
+   * @throws Error on failure.
+   *
+   * @threadsafety It is safe to call this function from any thread.
    *
    * @since This function is available since SDL 3.2.0.
    *
@@ -3231,14 +3251,22 @@ struct GLContext : ResourceBaseT<GLContextRaw>
   void Destroy();
 
   /**
-   * Set up an OpenGL context for rendering into an OpenGL window.
+   * Set the currently-active OpenGL context.
+   *
+   * This function makes a GL context "current," in all the ways that term
+   * implies in OpenGL.
+   *
+   * This is a per-thread state that specifies what context future calls into
+   * OpenGL will operate on. Beyond context creation work, you must have a
+   * current context for the thread before attempting to use OpenGL in any way.
    *
    * The context must have been created with a compatible window.
    *
    * @param window the window to associate with the context.
    * @throws Error on failure.
    *
-   * @threadsafety This function should only be called on the main thread.
+   * @threadsafety It is safe to call this function from any thread (as long as
+   *               a unique GL context was created for that thread).
    *
    * @since This function is available since SDL 3.2.0.
    *
@@ -4377,6 +4405,14 @@ inline OwnArray<WindowRef> GetWindows()
  *
  * If WINDOW_METAL is specified on an OS that does not support Metal,
  * CreateWindow() will fail.
+ *
+ * If WINDOW_TRANSPARENT is specified, the window contents are composited with
+ * the desktop using premultiplied alpha, so the color channels must already be
+ * multiplied by alpha. For example, white at 50% opacity is (128, 128, 128,
+ * 128), not (255, 255, 255, 128). With Renderer, clearing to transparent black
+ * and drawing with BLENDMODE_BLEND produces premultiplied output, but colors
+ * written with BLENDMODE_NONE or used with RenderClear() must be premultiplied
+ * by the application.
  *
  * If you intend to use this window with an Renderer, you should use
  * CreateWindowAndRenderer() instead of this function, to avoid window flicker.
@@ -7151,7 +7187,8 @@ inline void GL_LoadLibrary(StringParam path)
  * @returns a pointer to the named OpenGL function. The returned pointer should
  *          be cast to the appropriate function signature.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread (as long as a
+ *               unique GL context was made current for that thread).
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7175,7 +7212,8 @@ inline FunctionPointer GL_GetProcAddress(StringParam proc)
  * @returns a pointer to the named EGL function. The returned pointer should be
  *          cast to the appropriate function signature.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread (as long as a
+ *               unique GL context was made current for that thread).
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7213,7 +7251,8 @@ inline void GL_UnloadLibrary() { SDL_GL_UnloadLibrary(); }
  * @param extension the name of the extension to check.
  * @returns true if the extension is supported, false otherwise.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread (as long as a
+ *               unique GL context was made current for that thread).
  *
  * @since This function is available since SDL 3.2.0.
  */
@@ -7225,7 +7264,11 @@ inline bool GL_ExtensionSupported(StringParam extension)
 /**
  * Reset all previously set OpenGL context attributes to their default values.
  *
- * @threadsafety This function should only be called on the main thread.
+ * SDL's GL attributes are global state, and while you can use related functions
+ * from any thread, you should only use them to prepare a single GL context at a
+ * time.
+ *
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7235,18 +7278,22 @@ inline bool GL_ExtensionSupported(StringParam extension)
 inline void GL_ResetAttributes() { SDL_GL_ResetAttributes(); }
 
 /**
- * Set an OpenGL window attribute before window creation.
+ * Set an OpenGL window attribute before context creation.
  *
  * This function sets the OpenGL attribute `attr` to `value`. The requested
- * attributes should be set before creating an OpenGL window. You should use
+ * attributes should be set before creating an OpenGL context. You should use
  * GL_GetAttribute() to check the values after creating the OpenGL context,
  * since the values obtained can differ from the requested ones.
+ *
+ * SDL's GL attributes are global state, and while you can use related functions
+ * from any thread, you should only use them to prepare a single GL context at a
+ * time.
  *
  * @param attr an enum value specifying the OpenGL attribute to set.
  * @param value the desired value for the attribute.
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7262,11 +7309,15 @@ inline void GL_SetAttribute(GLAttr attr, int value)
 /**
  * Get the actual value for an attribute from the current context.
  *
- * @param attr an GLAttr enum value specifying the OpenGL attribute to get.
+ * SDL's GL attributes are global state, and while you can use related functions
+ * from any thread, you should only use them to prepare a single GL context at a
+ * time.
+ *
+ * @param attr the OpenGL attribute to query.
  * @param value a pointer filled in with the current value of `attr`.
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7319,7 +7370,14 @@ inline GLContext::GLContext(WindowRef window)
 }
 
 /**
- * Set up an OpenGL context for rendering into an OpenGL window.
+ * Set the currently-active OpenGL context.
+ *
+ * This function makes a GL context "current," in all the ways that term implies
+ * in OpenGL.
+ *
+ * This is a per-thread state that specifies what context future calls into
+ * OpenGL will operate on. Beyond context creation work, you must have a current
+ * context for the thread before attempting to use OpenGL in any way.
  *
  * The context must have been created with a compatible window.
  *
@@ -7327,7 +7385,8 @@ inline GLContext::GLContext(WindowRef window)
  * @param context the OpenGL context to associate with the window.
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread (as long as a
+ *               unique GL context was created for that thread).
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7355,7 +7414,7 @@ inline void GLContext::MakeCurrent(WindowRef window)
  *
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  */
@@ -7370,7 +7429,7 @@ inline WindowRef GL_GetCurrentWindow()
  * @returns the currently active OpenGL context or nullptr on failure; call
  *          GetError() for more information.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7384,7 +7443,7 @@ inline GLContext GL_GetCurrentContext() { return SDL_GL_GetCurrentContext(); }
  * @returns the currently active EGL display or nullptr on failure; call
  *          GetError() for more information.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  */
@@ -7399,7 +7458,7 @@ inline EGLDisplay EGL_GetCurrentDisplay()
  * @returns the currently active EGL config or nullptr on failure; call
  *          GetError() for more information.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  */
@@ -7408,11 +7467,13 @@ inline EGLConfig EGL_GetCurrentConfig() { return SDL_EGL_GetCurrentConfig(); }
 /**
  * Get the EGL surface associated with the window.
  *
+ * This operates on the current GL context for the calling thread.
+ *
  * @param window the window to query.
  * @returns the EGLSurface pointer associated with the window, or nullptr on
  *          failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  */
@@ -7434,6 +7495,10 @@ inline EGLSurface WindowBase::GetEGLSurface()
  *
  * NOTE: These callback pointers will be reset after GL_ResetAttributes.
  *
+ * Note that this is global state, and while you can use related functions from
+ * any thread, you should only use them to prepare a single GL context at a
+ * time.
+ *
  * @param platformAttribCallback callback for attributes to pass to
  *                               eglGetPlatformDisplay. May be nullptr.
  * @param surfaceAttribCallback callback for attributes to pass to
@@ -7442,7 +7507,7 @@ inline EGLSurface WindowBase::GetEGLSurface()
  *                              eglCreateContext. May be nullptr.
  * @param userdata a pointer that is passed to the callbacks.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  */
@@ -7480,7 +7545,8 @@ inline void EGL_SetAttributeCallbacks(
  *                 vertical retrace, -1 for adaptive vsync.
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread (as long as a
+ *               unique GL context was made current for that thread).
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7503,7 +7569,8 @@ inline void GL_SetSwapInterval(int interval)
  *                 instead of waiting for the next retrace.
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread (as long as a
+ *               unique GL context was made current for that thread).
  *
  * @since This function is available since SDL 3.2.0.
  *
@@ -7544,7 +7611,7 @@ inline void WindowBase::GL_Swap() { SDL::GL_SwapWindow(get()); }
  * @param context the OpenGL context to be deleted.
  * @throws Error on failure.
  *
- * @threadsafety This function should only be called on the main thread.
+ * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
  *
