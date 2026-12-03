@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 0.12.1
+
+Small update with bugfixes and bumping SDL version.
+
+- Upgrade SDL to 3.4.22;
+- Upgrade SDL_image to 3.4.10;
+- Upgrade SDL_mixer to 3.2.6;
+- Fixed bug with Sint64 for Linux;
+- Fixed bug for GetEventDescription not resizing string properly;
+
 ## Version 0.12.0
 
 This breaks compatibility by removing implicit Scancode and Keycode string
@@ -18,8 +28,8 @@ The complete list of changes:
   ([Issue](https://github.com/talesm/SDL3pp/issues/81))
 - **Breaking change:** Remove misleading *autoclose* parameters
   ([Issue](https://github.com/talesm/SDL3pp/issues/79)):
-  - LoadFile_IO
-  - SaveFile_IO
+  - LoadFile_IO;
+  - SaveFile_IO;
   - LoadBMP_IO;
   - LoadTrustedPNG_IO;
   - SaveBMP_IO;
