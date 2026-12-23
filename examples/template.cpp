@@ -25,7 +25,7 @@ struct Main : SDL::AppInterface
 
   SDL::AppResult Iterate() final
   {
-    renderer.SetDrawColorFloat(SDL::FColor{.75f, .75f, .75f, 1.f});
+    renderer.SetDrawColor(SDL::Color{0, 0, 0, 255});
     renderer.RenderClear();
 
     renderer.Present();
