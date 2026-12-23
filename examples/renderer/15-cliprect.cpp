@@ -1,10 +1,12 @@
-/*
+/**
+ * @file 15-cliprect.cpp
+ *
+ * Based on SDL3's cliprect.c
+ *
  * This example creates an SDL window and renderer, and then draws a scene
  * to it every frame, while sliding around a clipping rectangle.
  *
  * This code is public domain. Feel free to use it for any purpose!
- *
- * Originally from cliprect.c on SDL's examples
  */
 #include <SDL3pp/SDL3pp.h>
 

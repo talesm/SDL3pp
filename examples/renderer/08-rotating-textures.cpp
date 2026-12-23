@@ -1,10 +1,12 @@
-/*
+/**
+ * @file 08-rotating-textures.cpp
+ *
+ * Based on SDL3's rotating_textures.c
+ *
  * This example creates an SDL window and renderer, and then draws some
  * rotated textures to it every frame.
  *
  * This code is public domain. Feel free to use it for any purpose!
- *
- * Originally from rotating_textures.c on SDL's examples
  */
 #include <SDL3pp/SDL3pp.h>
 

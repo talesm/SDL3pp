@@ -1,5 +1,5 @@
 /**
- * @file 02_clipboard.cpp
+ * @file 02-clipboard.cpp
  *
  * Based on SDL3's clipboard.c
  *

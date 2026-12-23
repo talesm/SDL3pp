@@ -1,3 +1,12 @@
+/**
+ * @file 01-showfont.cpp
+ *
+ * Based on SDL3_ttf's showfont.c
+ *
+ * An example of using the SDL_ttf library with 2D graphics.
+ *
+ * This code is public domain. Feel free to use it for any purpose!
+ */
 #include <SDL3pp/SDL3pp.h>
 
 #define SDL3PP_MAIN_USE_CLASS_CALLBACKS

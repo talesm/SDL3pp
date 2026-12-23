@@ -7,7 +7,7 @@ Todo for next version
   - [ ] 02-joystick-events;
   - [ ] 03-gamepad-polling;
   - [ ] 04-gamepad-events;
-- [ ] Make example naming uniform and in the same format as SDL3's;
+- [x] Make example naming uniform and in the same format as SDL3's;
 - [ ] Fix renderer primitives naming (breaking):
   - [ ] Rename RenderFillRect as FillRect;
   - [ ] Rename RenderRect named DrawRect;

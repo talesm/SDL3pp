@@ -1,5 +1,5 @@
 /**
- * @file 01_power.cpp
+ * @file 01-power.cpp
  *
  * Based on SDL3's power.c
  *

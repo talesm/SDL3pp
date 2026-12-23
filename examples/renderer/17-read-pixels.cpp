@@ -1,4 +1,8 @@
-/*
+/**
+ * @file 17-read-pixels.cpp
+ *
+ * Based on SDL3's read-pixels.c
+ *
  * This example creates an SDL window and renderer, and draws a
  * rotating texture to it, reads back the rendered pixels, converts them to
  * black and white, and then draws the converted image to a corner of the
@@ -9,8 +13,6 @@
  * example of how to use SDL_RenderReadPixels().
  *
  * This code is public domain. Feel free to use it for any purpose!
- *
- * Originally from read-pixels.c on SDL's examples
  */
 #include <SDL3pp/SDL3pp.h>
 

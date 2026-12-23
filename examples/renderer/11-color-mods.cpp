@@ -1,10 +1,12 @@
-/*
+/**
+ * @file 11-color-mods.cpp
+ *
+ * Based on SDL3's color-mods.c
+ *
  * This example creates an SDL window and renderer, and then draws some
  * textures to it every frame, adjusting their color.
  *
  * This code is public domain. Feel free to use it for any purpose!
- *
- * Originally from color-mods.c on SDL's examples
  */
 #include <SDL3pp/SDL3pp.h>
 

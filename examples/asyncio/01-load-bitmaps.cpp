@@ -1,3 +1,13 @@
+/**
+ * @file 01-load-bitmaps.cpp
+ *
+ * Based on SDL3's load-bitmaps.c
+ *
+ * This example code loads a bitmap with asynchronous i/o and renders it.
+ *
+ * This code is public domain. Feel free to use it for any purpose!
+ */
+
 #define SDL3PP_MAIN_USE_CLASS_CALLBACKS
 #include <SDL3pp/SDL3pp.h>
 #include <SDL3pp/SDL3pp_main.h>

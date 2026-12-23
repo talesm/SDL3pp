@@ -1,10 +1,12 @@
-/*
+/**
+ * @file 18-debug-text.cpp
+ *
+ * Based on SDL3's debug-text.c
+ *
  * This example creates an SDL window and renderer, and then draws some text
  * using SDL_RenderDebugText() every frame.
  *
  * This code is public domain. Feel free to use it for any purpose!
- *
- * Originally from debug-text.c on SDL's examples
  */
 #include <SDL3pp/SDL3pp.h>
 
