@@ -1,15 +1,30 @@
 Todo for next version
 =====================
 
-- [x] Upgrade SDL to 3.4.22;
-- [x] Upgrade SDL_image to 3.4.10;
-- [x] Upgrade SDL_mixer to 3.2.6;
-- [x] Fixed bug with Sint64 for Linux
-- [x] Fixed bug for GetEventDescription not resizing string properly
+- [x] [Fix macro SDL3PP_VERSION](https://github.com/talesm/SDL3pp/issues/85);
+- [ ] Add input examples:
+  - [x] 01-joystick-polling;
+  - [ ] 02-joystick-events;
+  - [ ] 03-gamepad-polling;
+  - [ ] 04-gamepad-events;
+- [ ] Make example naming uniform and in the same format as SDL3's;
+- [ ] Fix renderer primitives naming (breaking):
+  - [ ] Rename RenderFillRect as FillRect;
+  - [ ] Rename RenderRect named DrawRect;
 
 Backlog
 -------
 
+- [ ] Allow OptionalRef to forward constructor parameters to contained type;
+- [ ] Use Rect, Color directly instead of Raw versions in our API (potentially
+  breaking):
+  - [ ] Color;
+  - [ ] FColor;
+  - [ ] Point;
+  - [ ] FPoint;
+  - [ ] Rect;
+  - [ ] FRect;
+  - [ ] SpanRef;
 - [ ] All SDL_*ID representing devices must have uniform interface:
   - [ ] AudioDeviceID;
   - [ ] CameraID;
