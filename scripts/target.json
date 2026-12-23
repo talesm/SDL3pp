@@ -169821,7 +169821,7 @@
         },
         "SDL3PP_VERSION": {
           "kind": "def",
-          "value": "SDL_VERSIONNUM(SDL3PP_MAJOR_VERSION, SDL3PP_MINOR_VERSION, SDL3PP_MICRO_VERSION)",
+          "value": "SDL_VERSIONNUM(SDL3PP_MAJOR_VERSION, SDL3PP_MINOR_VERSION, SDL3PP_PATCH_VERSION)",
           "doc": [
             "This is the version number macro for the current SDL3pp wrapper version."
           ],

@@ -179,7 +179,7 @@ inline const char* GetRevision() { return SDL_GetRevision(); }
 /// This is the version number macro for the current SDL3pp wrapper version.
 #define SDL3PP_VERSION                                                         \
   SDL_VERSIONNUM(                                                              \
-    SDL3PP_MAJOR_VERSION, SDL3PP_MINOR_VERSION, SDL3PP_MICRO_VERSION)
+    SDL3PP_MAJOR_VERSION, SDL3PP_MINOR_VERSION, SDL3PP_PATCH_VERSION)
 
 /// @}
 
