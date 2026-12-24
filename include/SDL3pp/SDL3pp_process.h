@@ -433,7 +433,10 @@ struct Process : ProcessBase
    * - `prop.Process.Create.BACKGROUND_BOOLEAN`: true if the process should run
    *   in the background. In this case the default input and output is
    *   `SDL_PROCESS_STDIO_nullptr` and the exitcode of the process is not
-   *   available, and will always be 0.
+   *   available, and will always be 0. This is not required to launch a program
+   *   asynchronously, this is for detaching a child process from its parent
+   *   completely (a so-called "double fork" on Unix). Created processes run
+   *   asynchronously by default, regardless of this property.
    * - `prop.Process.Create.CMDLINE_STRING`: a string containing the program to
    *   run and any parameters. This string is passed directly to `CreateProcess`
    *   on Windows, and does nothing on other platforms. This property is only
@@ -569,7 +572,10 @@ inline Process::Process(PropertiesRef props)
  * - `prop.Process.Create.BACKGROUND_BOOLEAN`: true if the process should run in
  *   the background. In this case the default input and output is
  *   `SDL_PROCESS_STDIO_nullptr` and the exitcode of the process is not
- *   available, and will always be 0.
+ *   available, and will always be 0. This is not required to launch a program
+ *   asynchronously, this is for detaching a child process from its parent
+ *   completely (a so-called "double fork" on Unix). Created processes run
+ *   asynchronously by default, regardless of this property.
  * - `prop.Process.Create.CMDLINE_STRING`: a string containing the program to
  *   run and any parameters. This string is passed directly to `CreateProcess`
  *   on Windows, and does nothing on other platforms. This property is only

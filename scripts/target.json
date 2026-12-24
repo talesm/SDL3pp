@@ -91702,7 +91702,7 @@
           ],
           "name": "EncodeURL",
           "kind": "function",
-          "type": "char *",
+          "type": "StringResult",
           "parameters": [
             {
               "name": "str",
@@ -91724,6 +91724,10 @@
       },
       "includes": [
         "SDL3/SDL_misc.h"
+      ],
+      "localIncludes": [
+        "SDL3pp_stdinc.h",
+        "SDL3pp_version.h"
       ]
     },
     "SDL3pp_mouse.h": {

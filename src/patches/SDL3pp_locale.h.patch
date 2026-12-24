@@ -9,16 +9,45 @@
   *
   * SDL locale services.
   *
-@@ -65,8 +65,6 @@
+@@ -49,7 +49,7 @@
+  * example, a German citizen that is fluent in US English and knows enough
+  * Japanese to navigate around Tokyo might have a list like:
+  *
+- * ```c
++ * ```cpp
+  * {
+  *     { "de", "DE" },
+  *     { "en", "US" },
+@@ -61,7 +61,7 @@
+  * Someone from England might prefer British English (where "color" is spelled
+  * "colour", etc), but will settle for anything like it:
+  *
+- * ```c
++ * ```cpp
+  * {
+  *     { "en", "GB" },
+  *     { "en", nullptr },
+@@ -84,18 +84,7 @@
   * possible, and you can call this function again to get an updated copy of
   * preferred locales.
   *
+- * The returned pointer is a single allocation (all the strings and structures
+- * are allocated in a single chunk, even though they look like separate data),
+- * and should be disposed of with a single call to free() when it is no longer
+- * needed.
+- *
+- * If not nullptr, `*count` will be set to number of items returned, not
+- * counting the terminating nullptr pointer. `count` may be nullptr if one plans
+- * to simply iterate the returned array directly.
+- *
 - * @param count a pointer filled in with the number of locales returned, may be
 - *              nullptr.
-  * @returns a nullptr terminated array of locale pointers on success.
+- * @returns a nullptr-terminated array of locale pointers on success.
++ * @returns a nullptr terminated array of locale pointers on success.
   * @throws Error on failure.
   *
-@@ -76,7 +74,9 @@
+  * @threadsafety This function is not thread safe.
+@@ -104,7 +93,9 @@
   */
  inline OwnArray<Locale*> GetPreferredLocales()
  {

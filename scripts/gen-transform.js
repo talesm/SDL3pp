@@ -3287,6 +3287,12 @@ const transform = {
         "SDL_Metal_DestroyView": { hints: { methodName: "Destroy" } },
       }
     },
+    "SDL_misc.h": {
+      localIncludes: ["SDL3pp_stdinc.h", "SDL3pp_version.h"],
+      transform: {
+        "SDL_EncodeURL": { type: "StringResult" },
+      }
+    },
     "SDL_mouse.h": {
       localIncludes: ["SDL3pp_stdinc.h", "SDL3pp_video.h"],
       transform: {
@@ -3981,14 +3987,6 @@ const transform = {
               constexpr: true,
               parameters: []
             },
-            // "operator Color": {
-            //   kind: "function",
-            //   type: "",
-            //   immutable: true,
-            //   constexpr: true,
-            //   parameters: [],
-            //   hints: { body: "return Color{static_cast<ColorRaw>(*this)};" },
-            // },
           },
           hints: { private: true },
         },

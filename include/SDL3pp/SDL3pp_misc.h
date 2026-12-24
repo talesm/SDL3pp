@@ -2,8 +2,8 @@
 #define SDL3PP_MISC_H_
 
 #include <SDL3/SDL_misc.h>
-#include "SDL3pp_error.h"
 #include "SDL3pp_stdinc.h"
+#include "SDL3pp_version.h"
 
 namespace SDL {
 
@@ -46,6 +46,54 @@ namespace SDL {
  * @since This function is available since SDL 3.2.0.
  */
 inline void OpenURL(StringParam url) { CheckError(SDL_OpenURL(url)); }
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Encode a string for use in a URL.
+ *
+ * This encodes a string according to RFC3986 section 2, using
+ * "percent-encoding," which is the act of turning a single byte into a
+ * three-character sequence. For example, a space character (ASCII 32, or 0x20)
+ * is converted into the string "%20".
+ *
+ * Only certain bytes are encoded. What RFC3986 calls "unreserved characters"
+ * are not: low-ASCII alphanumeric chars, and four others: `=._~`.
+ *
+ * While using UTF-8 is encouraged, this function does not care if the string is
+ * well-formed UTF-8; it will treat the string as individual bytes to encode,
+ * with some of those bytes being unreserved characters.
+ *
+ * This function's primary use is encoding strings for use as parameters
+ * appended to a URL passed to OpenURL(), however, this can _also_ be useful on
+ * some systems for passing a filesystem path with a "file://" prefix to that
+ * function to launch a file manager. In such cases, it would be better if '/'
+ * and '\\' aren't encoded, so one can pass a null-terminated list of characters
+ * to `no_encode_chars` to add to the list of characters that aren't encoded:
+ *
+ * ```cpp
+ * std::string encoded = EncodeURL(MyFilePath, "/\\");
+ * ```
+ *
+ * These characters will be added to the normal "unreserved characters" list and
+ * not encoded. Passing nullptr is valid and adds no characters to the list.
+ *
+ * @param str the string to encode.
+ * @param no_encode_chars a string of extra characters that are not to be
+ *                        encoded.
+ * @returns the encoded string or nullptr on failure; call GetError() for more
+ *          information.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline StringResult EncodeURL(StringParam str, StringParam no_encode_chars)
+{
+  return SDL_EncodeURL(str, no_encode_chars);
+}
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /// @}
 
