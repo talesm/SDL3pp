@@ -5,13 +5,15 @@ Todo for next version
 - [ ] Add input examples:
   - [x] 01-joystick-polling;
   - [x] 02-joystick-events;
-  - [ ] 03-gamepad-polling;
+  - [x] 03-gamepad-polling;
   - [ ] 04-gamepad-events;
 - [x] Make example naming uniform and in the same format as SDL3's;
 
 Backlog
 -------
 
+- [ ] Use Color with independent struct, but convertible with SDL's;
+- [ ] Allow comparing resource with nullptr;
 - [ ] All SDL_*ID representing devices must have uniform interface:
   - [ ] AudioDeviceID;
   - [ ] CameraID;
