@@ -18,7 +18,7 @@
  /**
   * Specify the behavior of Alt+Tab while the keyboard is grabbed.
   *
-@@ -1401,7 +1403,7 @@
+@@ -1620,7 +1622,7 @@
   *
   * `0xAAAA/0xBBBB,0xCCCC/0xDDDD`
   *
@@ -27,7 +27,7 @@
   * will be loaded and interpreted as the value of the variable.
   *
   * This hint can be set anytime.
-@@ -4923,6 +4925,8 @@
+@@ -5247,6 +5249,8 @@
   */
  #define SDL_HINT_PEN_TOUCH_EVENTS "SDL_PEN_TOUCH_EVENTS"
  
@@ -36,7 +36,7 @@
  /**
   * An enumeration of hint priorities.
   *
-@@ -5139,7 +5143,6 @@
+@@ -5463,7 +5467,6 @@
   * @param name the hint to watch.
   * @param callback An HintCallback function that will be called when the hint
   *                 value changes.
@@ -44,7 +44,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -5150,7 +5153,7 @@
+@@ -5474,7 +5477,7 @@
   */
  inline void AddHintCallback(StringParam name, HintCB callback)
  {

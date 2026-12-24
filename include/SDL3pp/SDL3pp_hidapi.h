@@ -423,10 +423,10 @@ struct HidDevice : HidDeviceBase
  * Initialize the HIDAPI library.
  *
  * This function initializes the HIDAPI library. Calling it is not strictly
- * necessary, as it will be called automatically by hid_enumerate() and any of
- * the SDL_hid_open_*() functions if it is needed. This function should be
- * called at the beginning of execution however, if there is a chance of HIDAPI
- * handles being opened by different threads simultaneously.
+ * necessary, as it will be called automatically by hid_enumerate(), hid_open(),
+ * and hid_open_path() if needed. This function should be called at the
+ * beginning of execution however, if there is a chance of HIDAPI handles being
+ * opened by different threads simultaneously.
  *
  * Each call to this function should have a matching call to hid_exit()
  *

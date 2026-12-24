@@ -89,9 +89,9 @@
  /**
   * Get the Android Java Native Interface Environment of the current thread.
   *
-@@ -521,13 +554,13 @@
+@@ -536,13 +569,13 @@
  /**
-  * Callback that presents a response from a RequestAndroidPermission call.
+  * Callback that presents RequestAndroidPermission() results.
   *
 + * @param userdata an app-controlled pointer that is passed to the callback.
   * @param permission the Android-specific permission name that was requested.
@@ -104,7 +104,7 @@
   * @sa RequestAndroidPermissionCallback
   */
  using RequestAndroidPermissionCB =
-@@ -599,7 +632,6 @@
+@@ -614,7 +647,6 @@
   *
   * @param permission the permission to request.
   * @param cb the callback to trigger when the request has a response.
@@ -112,7 +112,7 @@
   * @returns true if the request was submitted, false if there was an error
   *          submitting. The result of the request is only ever reported through
   *          the callback, not this return value.
-@@ -611,7 +643,11 @@
+@@ -626,7 +658,11 @@
  inline bool RequestAndroidPermission(StringParam permission,
                                       RequestAndroidPermissionCB cb)
  {
@@ -125,16 +125,16 @@
  }
  
  /**
-@@ -667,6 +703,8 @@
-   CheckError(SDL_SendAndroidMessage(command, param));
- }
+@@ -800,6 +836,8 @@
+ 
+ #endif // SDL_VERSION_ATLEAST(3, 5, 2)
  
 +#endif // defined(SDL_PLATFORM_ANDROID)
 +
  /**
   * Query if the current device is a tablet.
   *
-@@ -837,6 +875,8 @@
+@@ -1060,6 +1098,8 @@
    SDL_OnApplicationDidEnterForeground();
  }
  
@@ -143,7 +143,7 @@
  /**
   * Let iOS apps with external event handling report
   * onApplicationDidChangeStatusBarOrientation.
-@@ -857,8 +897,14 @@
+@@ -1080,8 +1120,14 @@
    SDL_OnApplicationDidChangeStatusBarOrientation();
  }
  
@@ -158,11 +158,11 @@
  using XUserHandle = ::XUserHandle;
  
  /**
-@@ -894,6 +940,7 @@
+@@ -1117,6 +1163,7 @@
  {
    return SDL_GetGDKDefaultUser(outUserHandle);
  }
 +#endif // defined(SDL_PLATFORM_GDK)
  
- /// @}
+ #if SDL_VERSION_ATLEAST(3, 5, 2)
  

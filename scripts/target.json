@@ -70874,6 +70874,12 @@
               "kind": "var",
               "value": "\"SDL.iostream.openharmony.rawfile64\"",
               "sourceName": "SDL_PROP_IOSTREAM_OPENHARMONY_RAWFILE64_POINTER",
+              "since": {
+                "tag": "SDL",
+                "major": 3,
+                "minor": 5,
+                "patch": 2
+              },
               "type": "auto",
               "constexpr": true,
               "doc": [
@@ -169846,6 +169852,12 @@
           "name": "SANDBOX_LOMIRI",
           "constexpr": true,
           "type": "Sandbox",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "Available since SDL 3.6.0"
           ],

@@ -47,7 +47,7 @@
   * @sa ClipboardDataCallback
   */
  using ClipboardDataCB = std::function<SourceBytes(const char* mime_type)>;
-@@ -261,7 +260,6 @@
+@@ -270,7 +269,6 @@
   * @param userdata an opaque pointer that will be forwarded to the callbacks.
   * @param mime_types a list of mime-types that are being offered. SDL copies the
   *                   given list.
@@ -55,7 +55,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -277,7 +275,8 @@
+@@ -286,7 +284,8 @@
                               void* userdata,
                               std::span<const char*> mime_types)
  {
@@ -65,7 +65,7 @@
  }
  
  /**
-@@ -296,10 +295,8 @@
+@@ -314,10 +313,8 @@
   *                 clipboard data.
   * @param cleanup a function pointer to the function that cleans up the
   *                clipboard data.
@@ -76,7 +76,7 @@
   * @throws Error on failure.
   *
   * @threadsafety This function should only be called on the main thread.
-@@ -314,7 +311,22 @@
+@@ -332,7 +329,22 @@
                               ClipboardCleanupCB cleanup,
                               std::span<const char*> mime_types)
  {
@@ -100,7 +100,7 @@
  }
  
  /**
-@@ -337,10 +349,8 @@
+@@ -355,10 +367,8 @@
   * guaranteed to be null-terminated.
   *
   * @param mime_type the mime type to read from the clipboard.
@@ -113,7 +113,7 @@
   *
   * @threadsafety This function should only be called on the main thread.
   *
-@@ -351,13 +361,36 @@
+@@ -369,13 +379,36 @@
   */
  inline StringResult GetClipboardData(StringParam mime_type)
  {
@@ -152,7 +152,7 @@
  }
  
  /**
-@@ -382,8 +415,6 @@
+@@ -400,8 +433,6 @@
  /**
   * Retrieve the list of mime types available in the clipboard.
   *
@@ -161,7 +161,7 @@
   * @returns a null-terminated array of strings with mime types on success.
   * @throws Error on failure.
   *
-@@ -395,7 +426,10 @@
+@@ -413,7 +444,10 @@
   */
  inline OwnArray<char*> GetClipboardMimeTypes()
  {

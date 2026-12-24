@@ -255,6 +255,22 @@ inline bool HasARMSIMD() { return SDL_HasARMSIMD(); }
  */
 inline bool HasNEON() { return SDL_HasNEON(); }
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Determine whether the CPU has SVE2 (Scalable Vector Extension 2).
+ *
+ * This is only relevant on ARM64 Linux. On other platforms it always returns
+ * false.
+ *
+ * @returns true if the CPU has SVE2, false otherwise.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline bool HasSVE2() { return SDL_HasSVE2(); }
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * Determine whether the CPU has LSX (LOONGARCH SIMD) features.
  *

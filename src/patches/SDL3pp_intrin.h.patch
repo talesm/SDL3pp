@@ -18,7 +18,7 @@
  /**
   * Defined if (and only if) the compiler supports Loongarch LSX intrinsics.
   *
-@@ -250,6 +252,8 @@
+@@ -268,6 +270,8 @@
   */
  #define SDL_TARGETING(x) __attribute__((target(x)))
  

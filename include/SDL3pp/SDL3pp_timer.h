@@ -260,7 +260,9 @@ inline Uint64 GetPerformanceCounter() { return SDL_GetPerformanceCounter(); }
 /**
  * Get the count per second of the high resolution counter.
  *
- * @returns a platform-specific count per second.
+ * @returns the frequency at which the result from GetPerformanceCounter is
+ *          adjusted, measured in counts per second. This value is
+ *          platform-dependent.
  *
  * @threadsafety It is safe to call this function from any thread.
  *

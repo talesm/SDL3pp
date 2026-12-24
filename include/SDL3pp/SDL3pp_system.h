@@ -410,6 +410,21 @@ inline bool IsChromebook() { return SDL_IsChromebook(); }
  */
 inline bool IsDeXMode() { return SDL_IsDeXMode(); }
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Query if the application is running on Google Play Games on PC
+ *
+ * @returns true if this is Google Play Games on PC, false otherwise.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline bool IsGooglePlayOnPC() { return SDL_IsGooglePlayOnPC(); }
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * Trigger the Android system back button behavior.
  *
@@ -537,7 +552,7 @@ inline const char* GetAndroidCachePath()
 }
 
 /**
- * Callback that presents a response from a RequestAndroidPermission call.
+ * Callback that presents RequestAndroidPermission() results.
  *
  * @param userdata an app-controlled pointer that is passed to the callback.
  * @param permission the Android-specific permission name that was requested.
@@ -552,7 +567,7 @@ using RequestAndroidPermissionCallback = void(SDLCALL*)(void* userdata,
                                                         bool granted);
 
 /**
- * Callback that presents a response from a RequestAndroidPermission call.
+ * Callback that presents RequestAndroidPermission() results.
  *
  * @param userdata an app-controlled pointer that is passed to the callback.
  * @param permission the Android-specific permission name that was requested.
@@ -580,7 +595,7 @@ using RequestAndroidPermissionCB =
  * entitlement, the callback will still fire, probably on the current thread and
  * before this function returns.
  *
- * If the request submission fails, this function returns -1 and the callback
+ * If the request submission fails, this function returns false and the callback
  * will NOT be called, but this should only happen in catastrophic conditions,
  * like memory running out. Normally there will be a yes or no to the request
  * through the callback.
@@ -621,7 +636,7 @@ inline bool RequestAndroidPermission(StringParam permission,
  * entitlement, the callback will still fire, probably on the current thread and
  * before this function returns.
  *
- * If the request submission fails, this function returns -1 and the callback
+ * If the request submission fails, this function returns false and the callback
  * will NOT be called, but this should only happen in catastrophic conditions,
  * like memory running out. Normally there will be a yes or no to the request
  * through the callback.
@@ -703,6 +718,124 @@ inline void SendAndroidMessage(Uint32 command, int param)
   CheckError(SDL_SendAndroidMessage(command, param));
 }
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Query OpenHarmony API level of the current device.
+ *
+ * - API level 20: OpenHarmony 6.0.0
+ * - API level 18: OpenHarmony 5.1.0
+ * - API level 16: OpenHarmony 5.0.4
+ * - API level 15: OpenHarmony 5.0.3
+ * - API level 14: OpenHarmony 5.0.2
+ * - API level 13: OpenHarmony 5.0.1
+ * - API level 12: OpenHarmony 5.0.0
+ * - API level 11: OpenHarmony 4.1.0
+ * - API level 10: OpenHarmony 4.0.0
+ * - API level 9: OpenHarmony 3.2.0
+ *
+ * @returns the OpenHarmony API level.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline int GetOpenHarmonySDKVersion() { return SDL_GetOpenHarmonySDKVersion(); }
+
+/**
+ * Get the path used for internal storage for this OpenHarmony application.
+ *
+ * This path is unique to your application and cannot be written to by other
+ * applications.
+ *
+ * Your internal storage path is typically: `/data/storage/el2/base/files`.
+ *
+ * @returns the path used for internal storage or nullptr on failure; call
+ *          GetError() for more information.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline const char* GetOpenHarmonyInternalStoragePath()
+{
+  return SDL_GetOpenHarmonyInternalStoragePath();
+}
+
+/**
+ * Callback that presents RequestOpenHarmonyPermission() results.
+ *
+ * @param userdata an app-controlled pointer that is passed to the callback.
+ * @param permission the OpenHarmony-specific permission name that was
+ *                   requested.
+ * @param granted true if permission is granted, false if denied.
+ *
+ * @since This datatype is available since SDL 3.6.0.
+ *
+ * @sa RequestOpenHarmonyPermission
+ */
+using RequestOpenHarmonyPermissionCallback =
+  void(SDLCALL*)(void* userdata, const char* permission, bool granted);
+
+/**
+ * Request permissions at runtime, asynchronously.
+ *
+ * You do not need to call this for built-in functionality of SDL; recording
+ * from a microphone or reading images from a camera, using standard SDL APIs,
+ * will manage permission requests for you.
+ *
+ * This function never blocks. Instead, the app-supplied callback will be called
+ * when a decision has been made. This callback may happen on a different
+ * thread, and possibly much later, as it might wait on a user to respond to a
+ * system dialog. If permission has already been granted for a specific
+ * entitlement, the callback will still fire, probably on the current thread and
+ * before this function returns.
+ *
+ * If the request submission fails, this function returns false and the callback
+ * will NOT be called, but this should only happen in catastrophic conditions,
+ * like memory running out. Normally there will be a yes or no to the request
+ * through the callback.
+ *
+ * For the `permission` parameter, choose a value from here:
+ *
+ * https://developer.huawei.com/consumer/en/doc/harmonyos-guides/app-permissions
+ *
+ * Strings should be in the form of "ohos.permission.PERMISSION_NAME".
+ *
+ * @param permission the permission to request.
+ * @param cb the callback to trigger when the request has a response.
+ * @param userdata an app-controlled pointer that is passed to the callback.
+ * @returns true if the request was submitted, false if there was an error
+ *          submitting. The result of the request is only ever reported through
+ *          the callback, not this return value.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline bool RequestOpenHarmonyPermission(
+  StringParam permission,
+  RequestOpenHarmonyPermissionCallback cb,
+  void* userdata)
+{
+  return SDL_RequestOpenHarmonyPermission(permission, cb, userdata);
+}
+
+/**
+ * Query if the current device is a phone.
+ *
+ * If SDL can't determine this, it will return false.
+ *
+ * @returns true if the device is a phone, false otherwise.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ *
+ * @sa GetDeviceFormFactor
+ */
+inline bool IsPhone() { return SDL_IsPhone(); }
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 #endif // defined(SDL_PLATFORM_ANDROID)
 
 /**
@@ -715,6 +848,8 @@ inline void SendAndroidMessage(Uint32 command, int param)
  * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
+ *
+ * @sa GetDeviceFormFactor
  */
 inline bool IsTablet() { return SDL_IsTablet(); }
 
@@ -728,8 +863,86 @@ inline bool IsTablet() { return SDL_IsTablet(); }
  * @threadsafety It is safe to call this function from any thread.
  *
  * @since This function is available since SDL 3.2.0.
+ *
+ * @sa GetDeviceFormFactor
  */
 inline bool IsTV() { return SDL_IsTV(); }
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * The possible form factors for a device.
+ *
+ * @since This enum is available since SDL 3.6.0.
+ *
+ * @sa GetDeviceFormFactor
+ * @sa GetDeviceFormFactorName
+ */
+using FormFactor = SDL_FormFactor;
+
+constexpr FormFactor FORMFACTOR_UNKNOWN = SDL_FORMFACTOR_UNKNOWN; ///< UNKNOWN
+
+constexpr FormFactor FORMFACTOR_DESKTOP = SDL_FORMFACTOR_DESKTOP; ///< DESKTOP
+
+constexpr FormFactor FORMFACTOR_LAPTOP = SDL_FORMFACTOR_LAPTOP; ///< LAPTOP
+
+constexpr FormFactor FORMFACTOR_PHONE = SDL_FORMFACTOR_PHONE; ///< PHONE
+
+constexpr FormFactor FORMFACTOR_TABLET = SDL_FORMFACTOR_TABLET; ///< TABLET
+
+constexpr FormFactor FORMFACTOR_CONSOLE = SDL_FORMFACTOR_CONSOLE; ///< CONSOLE
+
+constexpr FormFactor FORMFACTOR_HANDHELD =
+  SDL_FORMFACTOR_HANDHELD; ///< HANDHELD
+
+constexpr FormFactor FORMFACTOR_WATCH = SDL_FORMFACTOR_WATCH; ///< WATCH
+
+constexpr FormFactor FORMFACTOR_TV = SDL_FORMFACTOR_TV; ///< TV
+
+constexpr FormFactor FORMFACTOR_HEADSET = SDL_FORMFACTOR_HEADSET; ///< HEADSET
+
+constexpr FormFactor FORMFACTOR_CAR = SDL_FORMFACTOR_CAR; ///< CAR
+
+/**
+ * Get the form factor of the current device.
+ *
+ * This function guesses what the device may be, but may report inaccurate or
+ * outright wrong results. For example, it may report a laptop as a desktop, or
+ * a car device as a phone.
+ *
+ * Depending on the usage, there may be different functions better suited for
+ * each purpose. For example, activating touch controls can be done by detecting
+ * the presence of a touchscreen rather than restricting to phones and tablets.
+ *
+ * @returns the best guess for the form factor of the current device.
+ *
+ * @since This function is available since SDL 3.6.0.
+ *
+ * @sa FormFactor
+ * @sa GetDeviceFormFactorName
+ */
+inline FormFactor GetDeviceFormFactor() { return SDL_GetDeviceFormFactor(); }
+
+/**
+ * Get a short name for the current device.
+ *
+ * The name will be in English.
+ *
+ * @param form_factor the form factor to query.
+ * @returns a human-readable name for the given form factor, or
+ *          "FORMFACTOR_UNKNOWN" if the form factor isn't recognized.
+ *
+ * @since This function is available since SDL 3.6.0.
+ *
+ * @sa FormFactor
+ * @sa GetDeviceFormFactor
+ */
+inline const char* GetDeviceFormFactorName(FormFactor form_factor)
+{
+  return SDL_GetDeviceFormFactorName(form_factor);
+}
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * Application sandbox environment.
@@ -749,8 +962,18 @@ constexpr Sandbox SANDBOX_SNAP = SDL_SANDBOX_SNAP; ///< SNAP
 
 constexpr Sandbox SANDBOX_MACOS = SDL_SANDBOX_MACOS; ///< MACOS
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+constexpr Sandbox SANDBOX_LOMIRI =
+  SDL_SANDBOX_LOMIRI; ///< Available since SDL 3.6.0
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * Get the application sandbox environment, if any.
+ *
+ * Note that a sandbox type of `SANDBOX_UNKNOWN_CONTAINER` does not necessarily
+ * imply that the container acts a security boundry.
  *
  * @returns the application sandbox environment or SANDBOX_NONE if the
  *          application is not running in a sandbox environment.
@@ -941,6 +1164,59 @@ inline bool GetGDKDefaultUser(XUserHandle* outUserHandle)
   return SDL_GetGDKDefaultUser(outUserHandle);
 }
 #endif // defined(SDL_PLATFORM_GDK)
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Detect whether the current platform is Ubuntu Touch.
+ *
+ * @returns true if the platform is Ubuntu Touch; false otherwise.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline bool IsUbuntuTouch() { return SDL_IsUbuntuTouch(); }
+
+/**
+ * The ID of the application on Ubuntu Touch, as reported in the manifest.
+ *
+ * This is often called the "App Name"; the human-readable name for an app is
+ * called the "App Title".
+ *
+ * This string is needed by some low-level OS features to operate properly.
+ *
+ * @since This macro is available since SDL 3.6.0.
+ *
+ * @sa IsUbuntuTouch
+ */
+#define SDL_PROP_GLOBAL_SYSTEM_UBUNTU_TOUCH_APPID_STRING                       \
+  "SDL.system.ubuntu_touch.appid"
+
+/**
+ * The identifier for the specific hook which launched the current executable,
+ * as reported in the manifest.
+ *
+ * This is relevant for application packages that ship multiple applications
+ * with their desktop files; they will have the same app ID but will differ by
+ * their hook.
+ *
+ * @since This macro is available since SDL 3.6.0.
+ *
+ * @sa IsUbuntuTouch
+ */
+#define SDL_PROP_GLOBAL_SYSTEM_UBUNTU_TOUCH_HOOK_STRING                        \
+  "SDL.system.ubuntu_touch.hook"
+
+/**
+ * The version of the application on Ubuntu Touch, as reported in the manifest.
+ *
+ * @since This macro is available since SDL 3.6.0.
+ *
+ * @sa IsUbuntuTouch
+ */
+#define SDL_PROP_GLOBAL_SYSTEM_UBUNTU_TOUCH_APP_VERSION_STRING                 \
+  "SDL.system.ubuntu_touch.app_version"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /// @}
 

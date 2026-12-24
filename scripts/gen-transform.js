@@ -2552,6 +2552,7 @@ const transform = {
           ]
         },
         "SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER": { since: { tag: "SDL", major: 3, minor: 4, patch: 0 } },
+        "SDL_PROP_IOSTREAM_OPENHARMONY_RAWFILE64_POINTER": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 } },
       }
     },
     "SDL_keyboard.h": {
@@ -7752,6 +7753,7 @@ const transform = {
           constexpr: true,
         },
         "SDL_RequestAndroidPermissionCallback": { callback: "std" },
+        "SDL_SANDBOX_LOMIRI": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 } },
       }
     },
     "SDL_thread.h": {

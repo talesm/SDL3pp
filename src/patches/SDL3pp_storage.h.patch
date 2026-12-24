@@ -105,7 +105,7 @@
   * }
   * ```
   *
-@@ -307,8 +301,7 @@
+@@ -321,8 +315,7 @@
     * Query the size of a file within a storage container.
     *
     * @param path the relative path of the file to query.
@@ -115,7 +115,7 @@
     *          GetError() for more information.
     *
     * @since This function is available since SDL 3.2.0.
-@@ -328,7 +321,6 @@
+@@ -342,7 +335,6 @@
     *
     * @param path the relative path of the file to read.
     * @param destination a client-provided buffer to read the file into.
@@ -123,7 +123,7 @@
     * @returns true if the file was read or false on failure; call GetError() for
     *          more information.
     *
-@@ -349,8 +341,6 @@
+@@ -363,8 +355,6 @@
     * future release.
     *
     * @param path the relative path of the file to read.
@@ -132,7 +132,7 @@
     * @returns true if the file was read or false on failure; call GetError() for
     *          more information.
     *
-@@ -362,6 +352,24 @@
+@@ -376,6 +366,24 @@
     */
    std::string ReadFile(StringParam path);
  
@@ -157,7 +157,7 @@
    template<class T>
    std::vector<T> ReadFileAs(StringParam path);
  
-@@ -370,9 +378,7 @@
+@@ -384,9 +392,7 @@
     *
     * @param path the relative path of the file to write.
     * @param source a client-provided buffer to write from.
@@ -168,7 +168,7 @@
     *
     * @since This function is available since SDL 3.2.0.
     *
-@@ -440,8 +446,7 @@
+@@ -454,8 +460,7 @@
     *
     * @param path the path of the directory to enumerate, or nullptr for the
     *             root.
@@ -178,7 +178,7 @@
     * @throws Error on failure.
     *
     * @since This function is available since SDL 3.2.0.
-@@ -468,7 +473,6 @@
+@@ -482,7 +487,6 @@
     * @param path the path of the directory to enumerate, or nullptr for the
     *             root.
     * @param callback a function that is called for each entry in the directory.
@@ -186,7 +186,7 @@
     * @throws Error on failure.
     *
     * @since This function is available since SDL 3.2.0.
-@@ -519,9 +523,8 @@
+@@ -533,9 +537,8 @@
     * Get information about a filesystem path in a storage container.
     *
     * @param path the path to query.
@@ -198,7 +198,7 @@
     *
     * @since This function is available since SDL 3.2.0.
     *
-@@ -566,8 +569,6 @@
+@@ -580,8 +583,6 @@
     * @param pattern the pattern that files in the directory must match. Can be
     *                nullptr.
     * @param flags `SDL_GLOB_*` bitflags that affect this search.
@@ -207,7 +207,7 @@
     * @returns an array of strings on success.
     * @throws Error on failure.
     *
-@@ -715,7 +716,7 @@
+@@ -729,7 +730,7 @@
    Storage(const StorageInterface& iface, void* userdata);
  
    /// Destructor
@@ -216,7 +216,7 @@
  
    /// Assignment operator.
    constexpr Storage& operator=(Storage&& other) noexcept
-@@ -904,8 +905,7 @@
+@@ -918,8 +919,7 @@
   *
   * @param storage a storage container to query.
   * @param path the relative path of the file to query.
@@ -226,7 +226,7 @@
   *          GetError() for more information.
   *
   * @since This function is available since SDL 3.2.0.
-@@ -916,7 +916,10 @@
+@@ -930,7 +930,10 @@
  inline std::optional<Uint64> GetStorageFileSize(StorageRef storage,
                                                  StringParam path)
  {
@@ -238,7 +238,7 @@
  }
  
  inline std::optional<Uint64> StorageBase::GetFileSize(StringParam path)
-@@ -928,14 +931,13 @@
+@@ -942,14 +945,13 @@
   * Synchronously read a file from a storage container into a client-provided
   * buffer.
   *
@@ -256,7 +256,7 @@
   * @returns true if the file was read or false on failure; call GetError() for
   *          more information.
   *
-@@ -957,16 +959,10 @@
+@@ -971,16 +973,10 @@
   * Synchronously read a file from a storage container into a client-provided
   * buffer.
   *
@@ -275,7 +275,7 @@
   *
   * @since This function is available since SDL 3.2.0.
   *
-@@ -976,12 +972,16 @@
+@@ -990,12 +986,16 @@
   */
  inline std::string ReadStorageFile(StorageRef storage, StringParam path)
  {
@@ -294,7 +294,7 @@
  }
  
  inline std::string StorageBase::ReadFile(StringParam path)
-@@ -989,16 +989,35 @@
+@@ -1003,16 +1003,35 @@
    return SDL::ReadStorageFile(get(), path);
  }
  
@@ -332,7 +332,7 @@
  }
  
  /**
-@@ -1007,9 +1026,7 @@
+@@ -1021,9 +1040,7 @@
   * @param storage a storage container to write to.
   * @param path the relative path of the file to write.
   * @param source a client-provided buffer to write from.
@@ -343,7 +343,7 @@
   *
   * @since This function is available since SDL 3.2.0.
   *
-@@ -1021,12 +1038,13 @@
+@@ -1035,12 +1052,13 @@
                               StringParam path,
                               SourceBytes source)
  {
@@ -359,7 +359,7 @@
  }
  
  /**
-@@ -1099,7 +1117,6 @@
+@@ -1113,7 +1131,6 @@
   * @param storage a storage container.
   * @param path the path of the directory to enumerate, or nullptr for the root.
   * @param callback a function that is called for each entry in the directory.
@@ -367,7 +367,7 @@
   * @throws Error on failure.
   *
   * @since This function is available since SDL 3.2.0.
-@@ -1110,7 +1127,14 @@
+@@ -1124,7 +1141,14 @@
                                        StringParam path,
                                        EnumerateDirectoryCB callback)
  {
@@ -383,7 +383,7 @@
  }
  
  /**
-@@ -1129,8 +1153,7 @@
+@@ -1143,8 +1167,7 @@
   *
   * @param storage a storage container.
   * @param path the path of the directory to enumerate, or nullptr for the root.
@@ -393,7 +393,7 @@
   * @throws Error on failure.
   *
   * @since This function is available since SDL 3.2.0.
-@@ -1140,7 +1163,12 @@
+@@ -1154,7 +1177,12 @@
  inline std::vector<Path> EnumerateStorageDirectory(StorageRef storage,
                                                     StringParam path)
  {
@@ -407,7 +407,7 @@
  }
  
  inline void StorageBase::EnumerateDirectory(StringParam path,
-@@ -1235,9 +1263,8 @@
+@@ -1249,9 +1277,8 @@
   *
   * @param storage a storage container.
   * @param path the path to query.
@@ -419,7 +419,7 @@
   *
   * @since This function is available since SDL 3.2.0.
   *
-@@ -1245,7 +1272,10 @@
+@@ -1259,7 +1286,10 @@
   */
  inline PathInfo GetStoragePathInfo(StorageRef storage, StringParam path)
  {
@@ -431,7 +431,7 @@
  }
  
  inline PathInfo StorageBase::GetPathInfo(StringParam path)
-@@ -1299,8 +1329,6 @@
+@@ -1313,8 +1343,6 @@
   * @param pattern the pattern that files in the directory must match. Can be
   *                nullptr.
   * @param flags `SDL_GLOB_*` bitflags that affect this search.
@@ -440,7 +440,7 @@
   * @returns an array of strings on success.
   * @throws Error on failure.
   *
-@@ -1314,7 +1342,10 @@
+@@ -1328,7 +1356,10 @@
                                              StringParam pattern,
                                              GlobFlags flags)
  {

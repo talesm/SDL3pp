@@ -121,7 +121,7 @@
  /**
   * Callback from the application to let the suspend continue.
   *
-@@ -256,6 +292,249 @@
+@@ -258,6 +294,249 @@
   */
  inline void GDKSuspendComplete() { SDL_GDKSuspendComplete(); }
  

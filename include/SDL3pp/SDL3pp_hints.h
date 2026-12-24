@@ -152,6 +152,32 @@ namespace SDL {
  */
 #define SDL_HINT_ANDROID_TRAP_BACK_BUTTON "SDL_ANDROID_TRAP_BACK_BUTTON"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable to control whether we allow persistent folder access on Android
+ * when using the SDL select folder dialog.
+ *
+ * If set to `1`, the selected folder will be accessible persistently across app
+ * launches. That allows the user to only have to select the directory once, and
+ * then the app can access it again in the future without needing to ask the
+ * user to select it again.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": Persistent folder access is not allowed. (default)
+ * - "1": Persistent folder access is allowed.
+ *
+ * This hint should be set before the SDL folder selection dialog is shown, and
+ * can be changed between dialog invocations.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_ANDROID_ALLOW_PERSISTENT_FOLDER_ACCESS                        \
+  "SDL_ANDROID_ALLOW_PERSISTENT_FOLDER_ACCESS"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * A variable setting the app ID string.
  *
@@ -225,6 +251,33 @@ namespace SDL {
 #define SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION                                \
   "SDL_APPLE_TV_REMOTE_ALLOW_ROTATION"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling whether the Apple TV remote's touchpad swipe gesture
+ * recognizers are installed.
+ *
+ * On tvOS SDL installs UISwipeGestureRecognizers so that swipes on the remote's
+ * touchpad generate arrow-key events, which is convenient for apps that do not
+ * process touch directly. These recognizers cancel the underlying touches when
+ * they fire, which interferes with apps that implement their own handling of
+ * the remote touchpad's touch events.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": The swipe gesture recognizers are not installed; raw touch events are
+ *   delivered without being cancelled.
+ * - "1": The swipe gesture recognizers are installed. (default)
+ *
+ * This hint should be set before a window is created.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_APPLE_TV_REMOTE_SWIPE_GESTURES                                \
+  "SDL_APPLE_TV_REMOTE_SWIPE_GESTURES"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * Specify the default ALSA audio device name.
  *
@@ -288,9 +341,9 @@ namespace SDL {
  *
  * The variable can be set to the following values:
  *
+ * - "playback": Use the AVAudioSessionCategoryPlayback category. (default)
  * - "ambient": Use the AVAudioSessionCategoryAmbient audio category, will be
- *   muted by the phone mute switch (default)
- * - "playback": Use the AVAudioSessionCategoryPlayback category.
+ *   muted by the phone mute switch.
  *
  * For more information, see Apple's documentation:
  * https://developer.apple.com/library/content/documentation/Audio/Conceptual/AudioSessionProgrammingGuide/AudioSessionCategoriesandModes/AudioSessionCategoriesandModes.html
@@ -306,7 +359,8 @@ namespace SDL {
  *
  * If the application doesn't specify the audio channel count when opening the
  * device, this hint can be used to specify a default channel count that will be
- * used. This defaults to "1" for recording and "2" for playback devices.
+ * used. If the application didn't specify and this hint isn't set, SDL will
+ * choose a reasonable value.
  *
  * This hint should be set before an audio device is opened.
  *
@@ -503,6 +557,27 @@ namespace SDL {
  */
 #define SDL_HINT_AUDIO_DRIVER "SDL_AUDIO_DRIVER"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Specify whether this audio stream should duck other audio.
+ *
+ * On Apple platforms, this hint controls whether other audio streams are ducked
+ * (reduced in volume) while your application is in the foreground.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": Other audio will not be ducked. (default)
+ * - "1": Other audio will be ducked.
+ *
+ * This hint should be set before an audio device is opened.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_AUDIO_DUCK_OTHERS "SDL_AUDIO_DUCK_OTHERS"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * A variable controlling the audio rate when using the dummy audio driver.
  *
@@ -520,7 +595,9 @@ namespace SDL {
  * A variable controlling the default audio format.
  *
  * If the application doesn't specify the audio format when opening the device,
- * this hint can be used to specify a default format that will be used.
+ * this hint can be used to specify a default format that will be used. If the
+ * application didn't specify and this hint isn't set, SDL will choose a
+ * reasonable value.
  *
  * The variable can be set to the following values:
  *
@@ -547,7 +624,8 @@ namespace SDL {
  *
  * If the application doesn't specify the audio frequency when opening the
  * device, this hint can be used to specify a default frequency that will be
- * used. This defaults to "44100".
+ * used. If the application didn't specify and this hint isn't set, SDL will
+ * choose a reasonable value.
  *
  * This hint should be set before an audio device is opened.
  *
@@ -668,6 +746,7 @@ namespace SDL {
  * - "avx512f"
  * - "arm-simd"
  * - "neon"
+ * - "sve2"
  * - "lsx"
  * - "lasx"
  *
@@ -720,6 +799,38 @@ namespace SDL {
  */
 #define SDL_HINT_FILE_DIALOG_DRIVER "SDL_FILE_DIALOG_DRIVER"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable that controls whether D-Bus portal interfaces are preferred over
+ * non-portal interfaces.
+ *
+ * Some functionality in SDL (screensaver inhibition and notifications) uses
+ * D-Bus interfaces that have both a portal, and non-portal interface. When not
+ * running in a secure sandbox, SDL will first attempt to use the non-portal
+ * interface, then fall back to the portal interface if the former is
+ * unavailable. In a known secure sandbox environment, such as Flatpak or Snap,
+ * SDL will first attempt to use the portal interface. When enabled, this hint
+ * forces SDL to attempt using the portal interface first, even when not running
+ * in a known secure sandbox environment.
+ *
+ * This is intended for debugging, and should not be enabled by default in
+ * shipping applications and games.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": The appropriate interface will be auto-detected (default)
+ * - "1": Portal interfaces will be preferred, even when not running in a secure
+ *   sandbox
+ *
+ * This hint should be set before SDL is initialized.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_DBUS_PREFER_PORTALS "SDL_DBUS_PREFER_PORTALS"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * Override for GetDisplayUsableBounds().
  *
@@ -736,6 +847,27 @@ namespace SDL {
  * @since This hint is available since SDL 3.2.0.
  */
 #define SDL_HINT_DISPLAY_USABLE_BOUNDS "SDL_DISPLAY_USABLE_BOUNDS"
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable that enables a fast framebuffer path on DOS.
+ *
+ * When set to "1", UpdateWindowSurface() copies the system-RAM surface directly
+ * to VRAM and skips software cursor compositing and vsync.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": Use the normal path with cursor compositing and vsync. (default)
+ * - "1": Use the fast direct-to-VRAM path when available.
+ *
+ * This hint must be set before the first call to GetWindowSurface().
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_DOS_ALLOW_DIRECT_FRAMEBUFFER "SDL_DOS_ALLOW_DIRECT_FRAMEBUFFER"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 #if SDL_VERSION_ATLEAST(3, 4, 0)
 
@@ -1187,6 +1319,26 @@ namespace SDL {
  */
 #define SDL_HINT_GPU_DRIVER "SDL_GPU_DRIVER"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable that specifies the library name to use when loading the OpenXR
+ * loader.
+ *
+ * By default, SDL will try the system default name, but on some platforms like
+ * Windows, debug builds of the OpenXR loader have a different name, and are not
+ * always directly compatible with release applications. Setting this hint
+ * allows you to compensate for this difference in your app when applicable.
+ *
+ * This hint should be set before the OpenXR loader is loaded. For example,
+ * creating an OpenXR GPU device will load the OpenXR loader.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_OPENXR_LIBRARY "SDL_OPENXR_LIBRARY"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * A variable to control whether hid_enumerate() enumerates all HID devices or
  * only controllers.
@@ -1323,6 +1475,52 @@ namespace SDL {
 #define SDL_HINT_JOYSTICK_ARCADESTICK_DEVICES_EXCLUDED                         \
   "SDL_JOYSTICK_ARCADESTICK_DEVICES_EXCLUDED"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling whether a separate thread should be used for joystick
+ * detection and updates.
+ *
+ * If this is enabled, joystick initialization will return immediately.
+ * Connected joysticks and gamepads will not be immediately visible, they will
+ * come in as hotplug events in the background. UpdateJoysticks() will also
+ * return immediately and joystick state will be updated asynchronously in the
+ * background. Joystick and gamepad events are delivered off the main thread.
+ *
+ * If you enable this hint, you should not hold the joystick lock while quitting
+ * the joystick subsystem.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": A separate thread is not used. (default)
+ * - "1": A separate thread is used for joystick updates.
+ *
+ * This hint should be set before SDL is initialized.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_JOYSTICK_ASYNC "SDL_JOYSTICK_ASYNC"
+
+/**
+ * A variable controlling the polling interval for asynchronous joystick
+ * updates.
+ *
+ * If this hint is set to "-1" (the default), asynchronous joystick updates will
+ * be triggered when the event loop runs. Otherwise this value is the polling
+ * interval, in milliseconds, for asynchronous joystick updates.
+ *
+ * Regardless of the value of this hint, you can trigger an update at a specific
+ * time using UpdateJoysticks()
+ *
+ * This hint can be set anytime.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_JOYSTICK_ASYNC_UPDATE_INTERVAL                                \
+  "SDL_JOYSTICK_ASYNC_UPDATE_INTERVAL"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * A variable containing a list of devices that should not be considered
  * joysticks.
@@ -1370,6 +1568,27 @@ namespace SDL {
  * @since This hint is available since SDL 3.2.0.
  */
 #define SDL_HINT_JOYSTICK_DEVICE "SDL_JOYSTICK_DEVICE"
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable containing a list of drum style controllers.
+ *
+ * The format of the string is a comma separated list of USB VID/PID pairs in
+ * hexadecimal form, e.g.
+ *
+ * `0xAAAA/0xBBBB,0xCCCC/0xDDDD`
+ *
+ * The variable can also take the form of "@file", in which case the named file
+ * will be loaded and interpreted as the value of the variable.
+ *
+ * This hint can be set anytime.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_JOYSTICK_DRUM_DEVICES "SDL_JOYSTICK_DRUM_DEVICES"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * A variable controlling whether enhanced reports should be used for
@@ -1441,9 +1660,7 @@ namespace SDL {
  * The variable can be set to the following values:
  *
  * - "0": GameInput is not used.
- * - "1": GameInput is used.
- *
- * The default is "1" on GDK platforms, and "0" otherwise.
+ * - "1": GameInput is used. (default)
  *
  * This hint should be set before SDL is initialized.
  *
@@ -1463,9 +1680,7 @@ namespace SDL {
  * The variable can be set to the following values:
  *
  * - "0": GameInput is not used to handle raw GIP devices.
- * - "1": GameInput is used.
- *
- * The default is "1" when using GameInput 3 or newer, and is "0" otherwise.
+ * - "1": GameInput is used. (default)
  *
  * This hint should be set before SDL is initialized.
  *
@@ -1513,6 +1728,27 @@ namespace SDL {
  */
 #define SDL_HINT_JOYSTICK_GAMECUBE_DEVICES_EXCLUDED                            \
   "SDL_JOYSTICK_GAMECUBE_DEVICES_EXCLUDED"
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable containing a list of guitar style controllers.
+ *
+ * The format of the string is a comma separated list of USB VID/PID pairs in
+ * hexadecimal form, e.g.
+ *
+ * `0xAAAA/0xBBBB,0xCCCC/0xDDDD`
+ *
+ * The variable can also take the form of "@file", in which case the named file
+ * will be loaded and interpreted as the value of the variable.
+ *
+ * This hint can be set anytime.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_JOYSTICK_GUITAR_DEVICES "SDL_JOYSTICK_GUITAR_DEVICES"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * A variable controlling whether the HIDAPI joystick drivers should be used.
@@ -1957,6 +2193,27 @@ namespace SDL {
 
 #endif // SDL_VERSION_ATLEAST(3, 4, 0)
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling whether the HIDAPI driver for GameSir controllers
+ * should be used.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": HIDAPI driver is not used.
+ * - "1": HIDAPI driver is used.
+ *
+ * The default is the value of SDL_HINT_JOYSTICK_HIDAPI.
+ *
+ * This hint should be set before initializing joysticks and gamepads.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_JOYSTICK_HIDAPI_GAMESIR "SDL_JOYSTICK_HIDAPI_GAMESIR"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * A variable controlling whether the HIDAPI driver for Nintendo Switch
  * controllers should be used.
@@ -2323,39 +2580,6 @@ namespace SDL {
 #define SDL_HINT_JOYSTICK_MFI "SDL_JOYSTICK_MFI"
 
 /**
- * A variable controlling whether the RAWINPUT joystick drivers should be used
- * for better handling XInput-capable devices.
- *
- * The variable can be set to the following values:
- *
- * - "0": RAWINPUT drivers are not used. (default)
- * - "1": RAWINPUT drivers are used.
- *
- * This hint should be set before SDL is initialized.
- *
- * @since This hint is available since SDL 3.2.0.
- */
-#define SDL_HINT_JOYSTICK_RAWINPUT "SDL_JOYSTICK_RAWINPUT"
-
-/**
- * A variable controlling whether the RAWINPUT driver should pull correlated
- * data from XInput.
- *
- * The variable can be set to the following values:
- *
- * - "0": RAWINPUT driver will only use data from raw input APIs.
- * - "1": RAWINPUT driver will also pull data from XInput and
- *   Windows.Gaming.Input, providing better trigger axes, guide button presses,
- *   and rumble support for Xbox controllers. (default)
- *
- * This hint should be set before a gamepad is opened.
- *
- * @since This hint is available since SDL 3.2.0.
- */
-#define SDL_HINT_JOYSTICK_RAWINPUT_CORRELATE_XINPUT                            \
-  "SDL_JOYSTICK_RAWINPUT_CORRELATE_XINPUT"
-
-/**
  * A variable controlling whether the ROG Chakram mice should show up as
  * joysticks.
  *
@@ -2369,21 +2593,6 @@ namespace SDL {
  * @since This hint is available since SDL 3.2.0.
  */
 #define SDL_HINT_JOYSTICK_ROG_CHAKRAM "SDL_JOYSTICK_ROG_CHAKRAM"
-
-/**
- * A variable controlling whether a separate thread should be used for handling
- * joystick detection and raw input messages on Windows.
- *
- * The variable can be set to the following values:
- *
- * - "0": A separate thread is not used.
- * - "1": A separate thread is used for handling raw input messages. (default)
- *
- * This hint should be set before SDL is initialized.
- *
- * @since This hint is available since SDL 3.2.0.
- */
-#define SDL_HINT_JOYSTICK_THREAD "SDL_JOYSTICK_THREAD"
 
 /**
  * A variable containing a list of throttle style controllers.
@@ -2423,21 +2632,6 @@ namespace SDL {
  */
 #define SDL_HINT_JOYSTICK_THROTTLE_DEVICES_EXCLUDED                            \
   "SDL_JOYSTICK_THROTTLE_DEVICES_EXCLUDED"
-
-/**
- * A variable controlling whether Windows.Gaming.Input should be used for
- * controller handling.
- *
- * The variable can be set to the following values:
- *
- * - "0": WGI is not used. (default)
- * - "1": WGI is used.
- *
- * This hint should be set before SDL is initialized.
- *
- * @since This hint is available since SDL 3.2.0.
- */
-#define SDL_HINT_JOYSTICK_WGI "SDL_JOYSTICK_WGI"
 
 /**
  * A variable containing a list of wheel style controllers.
@@ -2657,8 +2851,14 @@ namespace SDL {
  *
  * The variable can be set to the following values:
  *
- * - "0": The application is brought to the foreground when launched. (default)
+ * - "0": The application asks to be brought to the foreground when launched.
+ *   (default)
  * - "1": The application may remain in the background when launched.
+ *
+ * On macOS 14 and later, activation is cooperative: if the user has switched to
+ * another application since launching this one, macOS may leave this
+ * application in the background. Applications launched from Finder, the Dock or
+ * `open` are brought to the foreground by the system.
  *
  * This hint needs to be set before Init().
  *
@@ -2746,6 +2946,30 @@ namespace SDL {
  */
 #define SDL_HINT_MAC_SCROLL_MOMENTUM "SDL_MAC_SCROLL_MOMENTUM"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling whether the GCMouse API will be used on macOS.
+ *
+ * On supported versions of macOS, GCMouse is usually a better way to read mouse
+ * input, but may cause problems in some scenarios (remote control software that
+ * wants to send non-GCMouse input events, etc).
+ *
+ * When GCMouse is disabled, SDL will use standard Cocoa mouse events.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": GCMouse won't be used. (default)
+ * - "1": GCMouse will be used if available.
+ *
+ * This hint needs to be set before Init().
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_MAC_USE_GCMOUSE "SDL_MAC_USE_GCMOUSE"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 #if SDL_VERSION_ATLEAST(3, 4, 0)
 
 /**
@@ -2776,7 +3000,19 @@ namespace SDL {
  * There are other strings that have special meaning. If set to "waitevent",
  * SDL_AppIterate will not be called until new event(s) have arrived (and been
  * processed by SDL_AppEvent). This can be useful for apps that are completely
- * idle except in response to input.
+ * idle except in response to input. As of SDL 3.6.0, SDL will allow a single
+ * call to SDL_AppIterate to proceed without an event immediately after this
+ * hint is set to "waitevent", so apps can have a minimum of activity, perhaps
+ * to render an initial image to a window before the user has otherwise
+ * interacted with the app.
+ *
+ * In SDL 3.6.0, the "waitevent" option has been extended: you can specify
+ * "waitevent:X" where X is the maximum time to wait in milliseconds (whereas
+ * "waitevent" is an infinite wait for events). If the timeout expires,
+ * SDL_AppIterate will be called once before going back to waiting. This allows
+ * apps to have a fast response when something happens, the ability to still
+ * perform occasional upkeep when nothing happens, and not use CPU time while
+ * otherwise waiting for input.
  *
  * On some platforms, or if you are using SDL_main instead of SDL_AppIterate,
  * this hint is ignored. When the hint can be used, it is allowed to be changed
@@ -3093,11 +3329,13 @@ namespace SDL {
  * e.g. that provided by the ANGLE project. This variable controls whether SDL
  * follows this default behaviour or will always load an OpenGL ES library.
  *
- * Circumstances where this is useful include - Testing an app with a particular
- * OpenGL ES implementation, e.g ANGLE, or emulator, e.g. those from ARM,
- * Imagination or Qualcomm. - Resolving OpenGL ES function addresses at link
- * time by linking with the OpenGL ES library instead of querying them at run
- * time with GL_GetProcAddress().
+ * Circumstances where this is useful include:
+ *
+ * - Testing an app with a particular OpenGL ES implementation, e.g ANGLE, or
+ *   emulator, e.g. those from ARM, Imagination or Qualcomm.
+ * - Resolving OpenGL ES function addresses at link time by linking with the
+ *   OpenGL ES library instead of querying them at run time with
+ *   GL_GetProcAddress().
  *
  * Caution: for an application to work with the default behaviour across
  * different OpenGL drivers it must query the OpenGL ES function addresses at
@@ -3163,18 +3401,6 @@ namespace SDL {
 #endif // SDL_VERSION_ATLEAST(3, 4, 2)
 
 /**
- * Mechanism to specify openvr_api library location
- *
- * By default, when using the OpenVR driver, it will search for the API library
- * in the current folder. But, if you wish to use a system API you can specify
- * that by using this hint. This should be the full or relative path to a .dll
- * on Windows or .so on Linux.
- *
- * @since This hint is available since SDL 3.2.0.
- */
-#define SDL_HINT_OPENVR_LIBRARY "SDL_OPENVR_LIBRARY"
-
-/**
  * A variable controlling which orientations are allowed on iOS/Android.
  *
  * In some circumstances it is necessary to be able to explicitly control which
@@ -3186,6 +3412,10 @@ namespace SDL {
  * - "LandscapeRight"
  * - "Portrait"
  * - "PortraitUpsideDown"
+ *
+ * If this hint isn't set, Android uses the orientation from the activity's
+ * android:screenOrientation in the manifest, if any, and iOS uses the
+ * orientations from the application's Info.plist.
  *
  * This hint should be set before SDL is initialized.
  *
@@ -3636,6 +3866,27 @@ namespace SDL {
  */
 #define SDL_HINT_STORAGE_USER_DRIVER "SDL_STORAGE_USER_DRIVER"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling the spacing between the on-screen keyboard and text
+ * input areas.
+ *
+ * This is the space, in window coordinates, to keep between the bottom of the
+ * text input area and the top of the on-screen keyboard when the view is moved
+ * to keep the text input area visible. This defaults to 0.
+ *
+ * This hint sets the default value of prop.TextInput.KEYBOARD_MARGIN_NUMBER.
+ *
+ * This hint should be set before calling StartTextInput() or
+ * StartTextInputWithProperties().
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_TEXTINPUT_KEYBOARD_MARGIN "SDL_TEXTINPUT_KEYBOARD_MARGIN"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * Specifies whether THREAD_PRIORITY_TIME_CRITICAL should be treated as
  * realtime.
@@ -3866,6 +4117,33 @@ namespace SDL {
 #define SDL_HINT_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK                           \
   "SDL_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK"
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Let EGL use more specific swapinterval hints.
+ *
+ * This hint is only used if the video subsystem is using EGL for OpenGL context
+ * management, and the EGL context supports the EGL_EXT_swap_tearing_hint
+ * extension. This lets the app specify the value for EGL_SWAP_TEARING_HINT_EXT
+ * in addition to the normal swap interval value.
+ *
+ * Most apps should not set this hint. SDL will do the normal thing with
+ * standard calls to GL_SetSwapInterval by default.
+ *
+ * The variable can be set to one of the following values:
+ *
+ * - "async": Use EGL_SWAP_TEARING_HINT_ASYNC_EXT.
+ * - "vsync": Use EGL_SWAP_TEARING_HINT_VSYNC_EXT.
+ * - "default": Use EGL_SWAP_TEARING_HINT_DEFAULT_EXT.
+ *
+ * This hint should be set before calling GL_SetSwapInterval.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_VIDEO_EGL_SWAP_TEARING_HINT "SDL_VIDEO_EGL_SWAP_TEARING_HINT"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
 /**
  * A variable controlling whether the OpenGL context should be created with EGL.
  *
@@ -4070,9 +4348,8 @@ namespace SDL {
  * The variable can be set to the following values:
  *
  * - "aspect" - Video modes will be displayed scaled, in their proper aspect
- *   ratio, with black bars.
+ *   ratio, with black bars. (default)
  * - "stretch" - Video modes will be scaled to fill the entire display.
- *   (default)
  * - "none" - Video modes will be displayed as 1:1 with no scaling.
  *
  * This hint should be set before creating a window.
@@ -4173,9 +4450,9 @@ namespace SDL {
  * OpenGL, however, there are some conditions:
  *
  * - It is only activated on windows created with the `WINDOW_OPENGL` flag
- * (windows using an SDL OpenGL renderer have this automatically set). - When
- * activated, presentation must be done with `GL_SwapWindow()`
- * (`RenderPresent()` calls this internally for OpenGL renderers as well).
+ *   (windows using an SDL OpenGL renderer have this automatically set).
+ * - When activated, presentation must be done with `GL_SwapWindow()`
+ *   (`RenderPresent()` calls this internally for OpenGL renderers as well).
  *
  * Enabling this and presenting via an external mechanism will result in sync
  * requests not being acked, and hangs and other odd window behavior may result.
@@ -4305,6 +4582,25 @@ namespace SDL {
  * @since This hint is available since SDL 3.2.0.
  */
 #define SDL_HINT_VIDEO_X11_XRANDR "SDL_VIDEO_X11_XRANDR"
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling whether the HDR headroom slider should be shown in the
+ * visionOS window settings.
+ *
+ * The variable can be set to the following values:
+ *
+ * - "0": The HDR headroom slider is not shown. (default)
+ * - "1": The HDR headroom slider is shown.
+ *
+ * This hint should be set before SDL is initialized.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_VISIONOS_HDR_HEADROOM_UI "SDL_VISIONOS_HDR_HEADROOM_UI"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * A variable controlling whether touch should be enabled on the back panel of
@@ -4720,6 +5016,34 @@ namespace SDL {
   "SDL_WINDOWS_RAW_KEYBOARD_INPUTSINK"
 
 #endif // SDL_VERSION_ATLEAST(3, 4, 4)
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * A variable controlling whether the RIDEV_NOLEGACY flag is set when enabling
+ * Windows raw mouse events.
+ *
+ * If RIDEV_NOLEGACY is set, then Windows mouse events will not be sent for
+ * mouse motion while relative mode is enabled. This improves performance when
+ * players are using high DPI mice, but should be disabled while showing custom
+ * assert dialogs in your application code.
+ *
+ * Caution: Windows will not see mouse button releases in relative mode with
+ * this active. This means you should not enable relative mode while a mouse
+ * button is currently pressed.
+ *
+ * - "0": Windows mouse events will be generated while relative motion is
+ *   enabled. (default)
+ * - "1": Windows mouse events will not be generated while relative motion is
+ *   enabled.
+ *
+ * This hint can be set anytime.
+ *
+ * @since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_WINDOWS_RAW_MOUSE_NOLEGACY "SDL_WINDOWS_RAW_MOUSE_NOLEGACY"
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * A variable controlling whether SDL uses Kernel Semaphores on Windows.

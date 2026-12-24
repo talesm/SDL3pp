@@ -1418,6 +1418,10 @@ struct IOStream : IOStreamBase
    *   Android NDK `AAsset *`, that this IOStream is using to access the
    *   filesystem. If SDL used some other method to access the filesystem, this
    *   property will not be set.
+   * - `prop.IOStream.OPENHARMONY_RAWFILE64_POINTER`: a pointer, that can be
+   *   cast to an OpenHarmony/HarmonyOS `RawFile64 *`, that this IOStream is
+   *   using to access the filesystem. If SDL used some other method to access
+   *   the filesystem, this property will not be set. (since SDL 3.6.0)
    *
    * @param file a UTF-8 string representing the filename to open.
    * @param mode an ASCII string representing the mode to be used for opening
@@ -1662,6 +1666,10 @@ struct IOStream : IOStreamBase
  *   Android NDK `AAsset *`, that this IOStream is using to access the
  *   filesystem. If SDL used some other method to access the filesystem, this
  *   property will not be set.
+ * - `prop.IOStream.OPENHARMONY_RAWFILE64_POINTER`: a pointer, that can be cast
+ *   to an OpenHarmony/HarmonyOS `RawFile64 *`, that this IOStream is using to
+ *   access the filesystem. If SDL used some other method to access the
+ *   filesystem, this property will not be set. (since SDL 3.6.0)
  *
  * @param file a UTF-8 string representing the filename to open.
  * @param mode an ASCII string representing the mode to be used for opening the
@@ -1717,6 +1725,14 @@ constexpr auto FILE_DESCRIPTOR_NUMBER =
 
 constexpr auto ANDROID_AASSET_POINTER =
   SDL_PROP_IOSTREAM_ANDROID_AASSET_POINTER; ///< Pointer to android aasset.
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+constexpr auto OPENHARMONY_RAWFILE64_POINTER =
+  SDL_PROP_IOSTREAM_OPENHARMONY_RAWFILE64_POINTER; ///< Pointer to openharmony
+                                                   ///< rawfile64.
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 constexpr auto MEMORY_POINTER =
   SDL_PROP_IOSTREAM_MEMORY_POINTER; ///< Pointer to memory.
