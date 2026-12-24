@@ -378,7 +378,7 @@
    Color Get(Uint32 pixel, PaletteConstRef palette = {}) const;
  };
  
-@@ -839,12 +916,14 @@
+@@ -856,12 +933,14 @@
  
  constexpr PixelFormat PIXELFORMAT_XBGR32 = SDL_PIXELFORMAT_XBGR32; ///< XBGR32
  
@@ -395,7 +395,7 @@
   * DefinePixelFourCC('Y', 'V', '1', '2')
   * ```
   *
-@@ -868,7 +947,7 @@
+@@ -885,7 +964,7 @@
   *
   * For example, defining PIXELFORMAT_RGBA8888 looks like this:
   *
@@ -404,7 +404,7 @@
   * DefinePixelFormat(PIXELTYPE_PACKED32, PACKEDORDER_RGBA, PACKEDLAYOUT_8888,
   * 32, 4)
   * ```
-@@ -900,14 +979,15 @@
+@@ -917,14 +996,15 @@
                                     PackedLayout layout,
                                     int bits,
                                     int bytes)
@@ -423,7 +423,7 @@
   * specific tests, like IsPixelFormatFourCC, instead.
   *
   * @param format an PixelFormat to check.
-@@ -928,7 +1008,7 @@
+@@ -945,7 +1025,7 @@
  }
  
  /**
@@ -432,7 +432,7 @@
   *
   * This is usually a value from the PixelType enumeration.
   *
-@@ -941,7 +1021,7 @@
+@@ -958,7 +1038,7 @@
   */
  constexpr PixelType PixelFormatType(PixelFormatRaw format)
  {
@@ -441,7 +441,7 @@
  }
  
  constexpr PixelType PixelFormat::GetType() const
-@@ -950,7 +1030,7 @@
+@@ -967,7 +1047,7 @@
  }
  
  /**
@@ -450,7 +450,7 @@
   *
   * This is usually a value from the BitmapOrder, PackedOrder, or ArrayOrder
   * enumerations, depending on the format type.
-@@ -973,7 +1053,7 @@
+@@ -990,7 +1070,7 @@
  }
  
  /**
@@ -459,7 +459,7 @@
   *
   * This is usually a value from the PackedLayout enumeration, or zero if a
   * layout doesn't make sense for the format type.
-@@ -987,7 +1067,7 @@
+@@ -1004,7 +1084,7 @@
   */
  constexpr PackedLayout PixelFormatLayout(PixelFormatRaw format)
  {
@@ -468,7 +468,7 @@
  }
  
  constexpr PackedLayout PixelFormat::GetLayout() const
-@@ -996,10 +1076,7 @@
+@@ -1013,10 +1093,7 @@
  }
  
  /**
@@ -480,7 +480,7 @@
   *
   * FourCC formats will report zero here, as it rarely makes sense to measure
   * them per-pixel.
-@@ -1024,10 +1101,7 @@
+@@ -1041,10 +1118,7 @@
  }
  
  /**
@@ -492,7 +492,7 @@
   *
   * FourCC formats do their best here, but many of them don't have a meaningful
   * measurement of bytes per pixel.
-@@ -1052,10 +1126,7 @@
+@@ -1069,10 +1143,7 @@
  }
  
  /**
@@ -504,7 +504,7 @@
   *
   * @param format an PixelFormat to check.
   * @returns true if the format is indexed, false otherwise.
-@@ -1075,10 +1146,7 @@
+@@ -1092,10 +1163,7 @@
  }
  
  /**
@@ -516,7 +516,7 @@
   *
   * @param format an PixelFormat to check.
   * @returns true if the format is packed, false otherwise.
-@@ -1098,10 +1166,7 @@
+@@ -1115,10 +1183,7 @@
  }
  
  /**
@@ -528,7 +528,7 @@
   *
   * @param format an PixelFormat to check.
   * @returns true if the format is an array, false otherwise.
-@@ -1121,10 +1186,7 @@
+@@ -1138,10 +1203,7 @@
  }
  
  /**
@@ -540,7 +540,7 @@
   *
   * @param format an PixelFormat to check.
   * @returns true if the format is 10-bit, false otherwise.
-@@ -1144,10 +1206,7 @@
+@@ -1161,10 +1223,7 @@
  }
  
  /**
@@ -552,7 +552,7 @@
   *
   * @param format an PixelFormat to check.
   * @returns true if the format is a floating point, false otherwise.
-@@ -1167,10 +1226,12 @@
+@@ -1184,10 +1243,12 @@
  }
  
  /**
@@ -569,7 +569,7 @@
   *
   * @param format an PixelFormat to check.
   * @returns true if the format has alpha, false otherwise.
-@@ -1190,13 +1251,10 @@
+@@ -1207,13 +1268,10 @@
  }
  
  /**
@@ -584,7 +584,7 @@
   * @param format an PixelFormat to check.
   * @returns true if the format has alpha, false otherwise.
   *
-@@ -1229,6 +1287,13 @@
+@@ -1246,6 +1304,13 @@
  constexpr ColorType COLOR_TYPE_YCBCR =
    SDL_COLOR_TYPE_YCBCR; ///< COLOR_TYPE_YCBCR
  
@@ -598,7 +598,7 @@
  /**
   * Colorspace color range, as described by
   * https://www.itu.int/rec/R-REC-BT.2100-2-201807-I/en
-@@ -1248,6 +1313,13 @@
+@@ -1265,6 +1330,13 @@
  /// Full range, e.g. 0-255 for 8-bit RGB and luma, and 1-255 for 8-bit chroma
  constexpr ColorRange COLOR_RANGE_FULL = SDL_COLOR_RANGE_FULL;
  
@@ -612,7 +612,7 @@
  /**
   * Colorspace color primaries, as described by
   * https://www.itu.int/rec/T-REC-H.273-201612-S/en
-@@ -1301,6 +1373,13 @@
+@@ -1318,6 +1390,13 @@
  constexpr ColorPrimaries COLOR_PRIMARIES_CUSTOM =
    SDL_COLOR_PRIMARIES_CUSTOM; ///< COLOR_PRIMARIES_CUSTOM
  
@@ -626,7 +626,7 @@
  /**
   * Colorspace transfer characteristics.
   *
-@@ -1371,6 +1450,13 @@
+@@ -1388,6 +1467,13 @@
  constexpr TransferCharacteristics TRANSFER_CHARACTERISTICS_CUSTOM =
    SDL_TRANSFER_CHARACTERISTICS_CUSTOM; ///< TRANSFER_CHARACTERISTICS_CUSTOM
  
@@ -640,7 +640,7 @@
  /**
   * Colorspace matrix coefficients.
   *
-@@ -1430,6 +1516,13 @@
+@@ -1447,6 +1533,13 @@
  constexpr MatrixCoefficients MATRIX_COEFFICIENTS_CUSTOM =
    SDL_MATRIX_COEFFICIENTS_CUSTOM; ///< MATRIX_COEFFICIENTS_CUSTOM
  
@@ -654,7 +654,7 @@
  /**
   * Colorspace chroma sample location.
   *
-@@ -1461,6 +1554,13 @@
+@@ -1478,6 +1571,13 @@
   */
  constexpr ChromaLocation CHROMA_LOCATION_TOPLEFT = SDL_CHROMA_LOCATION_TOPLEFT;
  
@@ -668,7 +668,7 @@
  /**
   * Colorspace definitions.
   *
-@@ -1470,6 +1570,9 @@
+@@ -1487,6 +1587,9 @@
   *
   * @since This enum is available since SDL 3.2.0.
   *
@@ -678,7 +678,7 @@
   * @sa ColorPrimaries
   * @sa ColorRange
   * @sa ColorType
-@@ -1492,12 +1595,12 @@
+@@ -1509,12 +1612,12 @@
    }
  
    /**
@@ -694,7 +694,7 @@
     *                       COLOR_RANGE_FULL,
     *                       COLOR_PRIMARIES_BT709,
     *                       TRANSFER_CHARACTERISTICS_SRGB,
-@@ -1536,7 +1639,7 @@
+@@ -1553,7 +1656,7 @@
    constexpr operator ColorspaceRaw() const noexcept { return m_cspace; }
  
    /**
@@ -703,7 +703,7 @@
     *
     * @returns the ColorType for `cspace`.
     *
-@@ -1547,7 +1650,7 @@
+@@ -1564,7 +1667,7 @@
    constexpr ColorType GetType() const;
  
    /**
@@ -712,7 +712,7 @@
     *
     * @returns the ColorRange of `cspace`.
     *
-@@ -1558,7 +1661,7 @@
+@@ -1575,7 +1678,7 @@
    constexpr ColorRange GetRange() const;
  
    /**
@@ -721,7 +721,7 @@
     *
     * @returns the ChromaLocation of `cspace`.
     *
-@@ -1569,7 +1672,7 @@
+@@ -1586,7 +1689,7 @@
    constexpr ChromaLocation GetChroma() const;
  
    /**
@@ -730,7 +730,7 @@
     *
     * @returns the ColorPrimaries of `cspace`.
     *
-@@ -1580,7 +1683,7 @@
+@@ -1597,7 +1700,7 @@
    constexpr ColorPrimaries GetPrimaries() const;
  
    /**
@@ -739,7 +739,7 @@
     *
     * @returns the TransferCharacteristics of `cspace`.
     *
-@@ -1591,7 +1694,7 @@
+@@ -1608,7 +1711,7 @@
    constexpr TransferCharacteristics GetTransfer() const;
  
    /**
@@ -748,7 +748,7 @@
     *
     * @returns the MatrixCoefficients of `cspace`.
     *
-@@ -1602,11 +1705,7 @@
+@@ -1619,11 +1722,7 @@
    constexpr MatrixCoefficients GetMatrix() const;
  
    /**
@@ -761,7 +761,7 @@
     *
     * @returns true if BT601 or BT470BG, false otherwise.
     *
-@@ -1617,7 +1716,7 @@
+@@ -1634,7 +1733,7 @@
    constexpr bool IsMatrixBT601() const;
  
    /**
@@ -770,7 +770,7 @@
     *
     * @returns true if BT709, false otherwise.
     *
-@@ -1628,7 +1727,7 @@
+@@ -1645,7 +1744,7 @@
    constexpr bool IsMatrixBT709() const;
  
    /**
@@ -779,7 +779,7 @@
     *
     * @returns true if BT2020_NCL, false otherwise.
     *
-@@ -1639,7 +1738,7 @@
+@@ -1656,7 +1755,7 @@
    constexpr bool IsMatrixBT2020_NCL() const;
  
    /**
@@ -788,7 +788,7 @@
     *
     * @returns true if limited range, false otherwise.
     *
-@@ -1650,7 +1749,7 @@
+@@ -1667,7 +1766,7 @@
    constexpr bool IsLimitedRange() const;
  
    /**
@@ -797,7 +797,7 @@
     *
     * @returns true if full range, false otherwise.
     *
-@@ -1699,12 +1798,14 @@
+@@ -1716,12 +1815,14 @@
  /// The default colorspace for YUV surfaces if no colorspace is specified
  constexpr Colorspace COLORSPACE_YUV_DEFAULT = SDL_COLORSPACE_YUV_DEFAULT;
  
@@ -813,7 +813,7 @@
   * DefineColorspace(COLOR_TYPE_RGB,
   *                       COLOR_RANGE_FULL,
   *                       COLOR_PRIMARIES_BT709,
-@@ -1745,8 +1846,8 @@
+@@ -1762,8 +1863,8 @@
                                   TransferCharacteristics transfer,
                                   MatrixCoefficients matrix,
                                   ChromaLocation chroma)
@@ -824,7 +824,7 @@
  {
  }
  
-@@ -1915,7 +2016,7 @@
+@@ -1932,7 +2033,7 @@
  }
  
  /**
@@ -833,7 +833,7 @@
   *
   * @param cspace an Colorspace to check.
   * @returns true if BT2020_NCL, false otherwise.
-@@ -2012,6 +2113,9 @@
+@@ -2029,6 +2130,9 @@
   * little-endian systems and PIXELFORMAT_RGBA8888 on big-endian systems).
   *
   * @since This struct is available since SDL 3.2.0.
@@ -843,7 +843,7 @@
   */
  struct Color : ColorRaw
  {
-@@ -2028,27 +2132,27 @@
+@@ -2045,27 +2149,27 @@
    /**
     * Constructs from its fields.
     *
@@ -880,7 +880,7 @@
     * @returns Reference to self.
     */
    constexpr Color& SetR(Uint8 newR) noexcept
-@@ -2058,16 +2162,17 @@
+@@ -2075,16 +2179,17 @@
    }
  
    /**
@@ -902,7 +902,7 @@
     * @returns Reference to self.
     */
    constexpr Color& SetG(Uint8 newG) noexcept
-@@ -2077,16 +2182,17 @@
+@@ -2094,16 +2199,17 @@
    }
  
    /**
@@ -924,7 +924,7 @@
     * @returns Reference to self.
     */
    constexpr Color& SetB(Uint8 newB) noexcept
-@@ -2096,16 +2202,17 @@
+@@ -2113,16 +2219,17 @@
    }
  
    /**
@@ -946,7 +946,7 @@
     * @returns Reference to self.
     */
    constexpr Color& SetA(Uint8 newA) noexcept
-@@ -2114,9 +2221,60 @@
+@@ -2131,9 +2238,60 @@
      return *this;
    }
  
@@ -1009,7 +1009,7 @@
    static Color Get(Uint32 pixel,
                     const PixelFormatDetails& format,
                     PaletteConstRef palette = {});
-@@ -2127,6 +2285,10 @@
+@@ -2144,6 +2302,10 @@
   * color which uses the PIXELFORMAT_RGBA128_FLOAT format
   *
   * @since This struct is available since SDL 3.2.0.
@@ -1020,7 +1020,7 @@
   */
  struct FColor : FColorRaw
  {
-@@ -2148,22 +2310,22 @@
+@@ -2165,22 +2327,22 @@
     * @param b the value for b.
     * @param a the value for a.
     */
@@ -1048,7 +1048,7 @@
     * @returns Reference to self.
     */
    constexpr FColor& SetR(float newR) noexcept
-@@ -2173,16 +2335,17 @@
+@@ -2190,16 +2352,17 @@
    }
  
    /**
@@ -1070,7 +1070,7 @@
     * @returns Reference to self.
     */
    constexpr FColor& SetG(float newG) noexcept
-@@ -2192,16 +2355,17 @@
+@@ -2209,16 +2372,17 @@
    }
  
    /**
@@ -1092,7 +1092,7 @@
     * @returns Reference to self.
     */
    constexpr FColor& SetB(float newB) noexcept
-@@ -2211,16 +2375,17 @@
+@@ -2228,16 +2392,17 @@
    }
  
    /**
@@ -1114,7 +1114,7 @@
     * @returns Reference to self.
     */
    constexpr FColor& SetA(float newA) noexcept
-@@ -2230,6 +2395,7 @@
+@@ -2247,6 +2412,7 @@
    }
  };
  
@@ -1122,7 +1122,7 @@
  class PaletteIndex
  {
    PaletteRaw m_palette;
-@@ -2237,22 +2403,26 @@
+@@ -2254,22 +2420,26 @@
    int m_index;
  
  public:
@@ -1150,7 +1150,7 @@
    PaletteIndex& operator=(ColorRaw color);
  };
  
-@@ -2280,18 +2450,19 @@
+@@ -2297,18 +2467,19 @@
     */
    void Destroy();
  
@@ -1176,7 +1176,7 @@
    constexpr PaletteIndex operator[](int index)
    {
      return PaletteIndex{get(), index};
-@@ -2302,13 +2473,14 @@
+@@ -2319,13 +2490,14 @@
     *
     * @param colors an array of Color structures to copy into the palette.
     * @param firstcolor the index of the first palette entry to modify.
@@ -1192,7 +1192,7 @@
     */
    void SetColors(SpanRef<const ColorRaw> colors, int firstcolor = 0);
  };
-@@ -2509,8 +2681,8 @@
+@@ -2529,8 +2701,8 @@
   * errors such as `Blit combination not supported` may occur.
   *
   * @param format one of the PixelFormat values.
@@ -1203,7 +1203,7 @@
   *
   * @threadsafety It is safe to call this function from any thread.
   *
-@@ -2518,7 +2690,7 @@
+@@ -2538,7 +2710,7 @@
   */
  inline const PixelFormatDetails& GetPixelFormatDetails(PixelFormatRaw format)
  {
@@ -1212,7 +1212,7 @@
  }
  
  inline const PixelFormatDetails& PixelFormat::GetDetails() const
-@@ -2561,7 +2733,6 @@
+@@ -2584,7 +2756,6 @@
   * @param palette the Palette structure to modify.
   * @param colors an array of Color structures to copy into the palette.
   * @param firstcolor the index of the first palette entry to modify.
@@ -1220,7 +1220,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread, as long as
-@@ -2573,7 +2744,8 @@
+@@ -2596,7 +2767,8 @@
                               SpanRef<const ColorRaw> colors,
                               int firstcolor = 0)
  {
@@ -1230,7 +1230,7 @@
  }
  
  inline void PaletteBase::SetColors(SpanRef<const ColorRaw> colors,
-@@ -2584,7 +2756,8 @@
+@@ -2607,7 +2779,8 @@
  
  inline PaletteIndex& PaletteIndex::operator=(ColorRaw color)
  {
@@ -1240,7 +1240,7 @@
  }
  
  /**
-@@ -2647,6 +2820,43 @@
+@@ -2670,6 +2843,43 @@
    return SDL_MapRGB(&format, palette, r, g, b);
  }
  
@@ -1284,7 +1284,7 @@
  inline Uint32 MapRGBA(const PixelFormatDetails& format,
                        Uint8 r,
                        Uint8 g,
-@@ -2654,7 +2864,7 @@
+@@ -2677,7 +2887,7 @@
                        Uint8 a,
                        PaletteConstRef palette = {})
  {
@@ -1293,7 +1293,7 @@
  }
  
  /**
-@@ -2676,11 +2886,8 @@
+@@ -2699,11 +2909,8 @@
   * for an 8-bpp format).
   *
   * @param format a pointer to PixelFormatDetails describing the pixel format.
@@ -1306,7 +1306,7 @@
   * @returns a pixel value.
   *
   * @threadsafety It is safe to call this function from any thread, as long as
-@@ -2697,18 +2904,18 @@
+@@ -2720,18 +2927,18 @@
                         ColorRaw c,
                         PaletteConstRef palette = {})
  {
@@ -1328,7 +1328,7 @@
  }
  
  /**
-@@ -2786,23 +2993,52 @@
+@@ -2809,23 +3016,52 @@
    SDL_GetRGBA(pixelvalue, &format, palette, r, g, b, a);
  }
  

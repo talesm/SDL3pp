@@ -23888,7 +23888,7 @@
           ],
           "name": "GetCachePath",
           "kind": "function",
-          "type": "char *",
+          "type": "Path",
           "parameters": [
             {
               "name": "org",
@@ -24851,7 +24851,8 @@
         "SDL3/SDL_filesystem.h"
       ],
       "localIncludes": [
-        "SDL3pp_stdinc.h"
+        "SDL3pp_stdinc.h",
+        "SDL3pp_version.h"
       ]
     },
     "SDL3pp_gamepad.h": {
@@ -100387,6 +100388,12 @@
           "name": "PIXELFORMAT_I444",
           "constexpr": true,
           "type": "PixelFormat",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "YUV 4:4:4 8-bit planar mode: Y + U + V (3 planes) (since SDL 3.6.0)"
           ],
@@ -100407,6 +100414,12 @@
           "name": "PIXELFORMAT_I0FL",
           "constexpr": true,
           "type": "PixelFormat",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "YUV 4:2:0 16-bit planar mode: Y + U + V (3 planes) (since SDL 3.6.0)"
           ],
@@ -100417,6 +100430,12 @@
           "name": "PIXELFORMAT_I4FL",
           "constexpr": true,
           "type": "PixelFormat",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "YUV 4:4:4 16-bit planar mode: Y + U + V (3 planes) (since SDL 3.6.0)"
           ],

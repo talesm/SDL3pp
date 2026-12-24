@@ -302,7 +302,7 @@ struct CameraBase : ResourceBaseT<CameraRaw>
   /**
    * Release a frame of video acquired from a camera.
    *
-   * Let the back-end re-use the internal buffer for camera.
+   * Let the back-end reuse the internal buffer for camera.
    *
    * This function _must_ be called only on surface objects returned by
    * AcquireCameraFrame(). This function should be called as quickly as possible
@@ -360,16 +360,22 @@ struct Camera : CameraBase
    * Open a video recording device (a "camera").
    *
    * You can open the device with any reasonable spec, and if the hardware can't
-   * directly support it, it will convert data seamlessly to the requested
-   * format. This might incur overhead, including scaling of image data.
+   * directly support it, it will attempt to convert data seamlessly to the
+   * requested format. This might incur overhead, including scaling of image
+   * data. MJPG is a special case in that SDL will not convert to it, so if you
+   * request that you'll only get MJPG frames if the camera supports it, and
+   * only in the closest size that's supported by the camera. If you request it
+   * and the camera doesn't support MJPG, you'll get the camera's native format
+   * at the requested size.
    *
    * If you would rather accept whatever format the device offers, you can pass
    * a nullptr spec here and it will choose one for you (and you can use
    * Surface's conversion/scaling functions directly if necessary).
    *
-   * You can call GetCameraFormat() to get the actual data format if passing a
-   * nullptr spec here. You can see the exact specs a device can support without
-   * conversion with GetCameraSupportedFormats().
+   * You can call GetCameraFormat() to get the actual data format once the
+   * camera is opened and permission is granted. You can see the exact specs a
+   * device can support without conversion by calling
+   * GetCameraSupportedFormats().
    *
    * SDL will not attempt to emulate framerate; it will try to set the hardware
    * to the rate closest to the requested speed, but it won't attempt to limit
@@ -475,7 +481,7 @@ public:
   /**
    * Release a frame of video acquired from a camera.
    *
-   * Let the back-end re-use the internal buffer for camera.
+   * Let the back-end reuse the internal buffer for camera.
    *
    * This function _must_ be called only on surface objects returned by
    * AcquireCameraFrame(). This function should be called as quickly as possible
@@ -509,7 +515,7 @@ public:
   /**
    * Release a frame of video acquired from a camera.
    *
-   * Let the back-end re-use the internal buffer for camera.
+   * Let the back-end reuse the internal buffer for camera.
    *
    * This function _must_ be called only on surface objects returned by
    * AcquireCameraFrame(). This function should be called as quickly as possible
@@ -632,8 +638,8 @@ inline OwnArray<CameraID> GetCameras()
  *
  * This function isn't strictly required; if you call OpenCamera with a nullptr
  * spec, SDL will choose a native format for you, and if you instead specify a
- * desired format, it will transparently convert to the requested format on your
- * behalf.
+ * desired format, SDL will attempt to transparently convert to the requested
+ * format on your behalf.
  *
  * If `count` is not nullptr, it will be filled with the number of elements in
  * the returned array.
@@ -706,16 +712,21 @@ inline CameraPosition GetCameraPosition(CameraID instance_id)
  * Open a video recording device (a "camera").
  *
  * You can open the device with any reasonable spec, and if the hardware can't
- * directly support it, it will convert data seamlessly to the requested format.
- * This might incur overhead, including scaling of image data.
+ * directly support it, it will attempt to convert data seamlessly to the
+ * requested format. This might incur overhead, including scaling of image data.
+ * MJPG is a special case in that SDL will not convert to it, so if you request
+ * that you'll only get MJPG frames if the camera supports it, and only in the
+ * closest size that's supported by the camera. If you request it and the camera
+ * doesn't support MJPG, you'll get the camera's native format at the requested
+ * size.
  *
  * If you would rather accept whatever format the device offers, you can pass a
  * nullptr spec here and it will choose one for you (and you can use Surface's
  * conversion/scaling functions directly if necessary).
  *
- * You can call GetCameraFormat() to get the actual data format if passing a
- * nullptr spec here. You can see the exact specs a device can support without
- * conversion with GetCameraSupportedFormats().
+ * You can call GetCameraFormat() to get the actual data format once the camera
+ * is opened and permission is granted. You can see the exact specs a device can
+ * support without conversion by calling GetCameraSupportedFormats().
  *
  * SDL will not attempt to emulate framerate; it will try to set the hardware to
  * the rate closest to the requested speed, but it won't attempt to limit or
@@ -933,7 +944,7 @@ inline CameraFrame::CameraFrame(CameraRef resource, Uint64* timestampNS)
 /**
  * Release a frame of video acquired from a camera.
  *
- * Let the back-end re-use the internal buffer for camera.
+ * Let the back-end reuse the internal buffer for camera.
  *
  * This function _must_ be called only on surface objects returned by
  * AcquireCameraFrame(). This function should be called as quickly as possible

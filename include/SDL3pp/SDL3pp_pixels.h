@@ -868,28 +868,45 @@ constexpr PixelFormat PIXELFORMAT_ABGR128_FLOAT =
   SDL_PIXELFORMAT_ABGR128_FLOAT; ///< ABGR128_FLOAT
 
 constexpr PixelFormat PIXELFORMAT_YV12 =
-  SDL_PIXELFORMAT_YV12; ///< Planar mode: Y + V + U (3 planes)
+  SDL_PIXELFORMAT_YV12; ///< YUV 4:2:0 8-bit planar mode: Y + V + U (3 planes)
 
 constexpr PixelFormat PIXELFORMAT_IYUV =
-  SDL_PIXELFORMAT_IYUV; ///< Planar mode: Y + U + V (3 planes)
+  SDL_PIXELFORMAT_IYUV; ///< YUV 4:2:0 8-bit planar mode: Y + U + V (3 planes)
 
 constexpr PixelFormat PIXELFORMAT_YUY2 =
-  SDL_PIXELFORMAT_YUY2; ///< Packed mode: Y0+U0+Y1+V0 (1 plane)
+  SDL_PIXELFORMAT_YUY2; ///< YUV 4:2:0 8-bit packed mode: Y0+U0+Y1+V0 (1 plane)
 
 constexpr PixelFormat PIXELFORMAT_UYVY =
-  SDL_PIXELFORMAT_UYVY; ///< Packed mode: U0+Y0+V0+Y1 (1 plane)
+  SDL_PIXELFORMAT_UYVY; ///< YUV 4:2:0 8-bit packed mode: U0+Y0+V0+Y1 (1 plane)
 
 constexpr PixelFormat PIXELFORMAT_YVYU =
-  SDL_PIXELFORMAT_YVYU; ///< Packed mode: Y0+V0+Y1+U0 (1 plane)
+  SDL_PIXELFORMAT_YVYU; ///< YUV 4:2:0 8-bit packed mode: Y0+V0+Y1+U0 (1 plane)
 
-constexpr PixelFormat PIXELFORMAT_NV12 =
-  SDL_PIXELFORMAT_NV12; ///< Planar mode: Y + U/V interleaved (2 planes)
+/// YUV 4:2:0 8-bit planar mode: Y + U/V interleaved (2 planes)
+constexpr PixelFormat PIXELFORMAT_NV12 = SDL_PIXELFORMAT_NV12;
 
-constexpr PixelFormat PIXELFORMAT_NV21 =
-  SDL_PIXELFORMAT_NV21; ///< Planar mode: Y + V/U interleaved (2 planes)
+/// YUV 4:2:0 8-bit planar mode: Y + V/U interleaved (2 planes)
+constexpr PixelFormat PIXELFORMAT_NV21 = SDL_PIXELFORMAT_NV21;
 
-constexpr PixelFormat PIXELFORMAT_P010 =
-  SDL_PIXELFORMAT_P010; ///< Planar mode: Y + U/V interleaved (2 planes)
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/// YUV 4:4:4 8-bit planar mode: Y + U + V (3 planes) (since SDL 3.6.0)
+constexpr PixelFormat PIXELFORMAT_I444 = SDL_PIXELFORMAT_I444;
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
+/// YUV 4:2:0 16-bit planar mode: Y + U/V interleaved (2 planes)
+constexpr PixelFormat PIXELFORMAT_P010 = SDL_PIXELFORMAT_P010;
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/// YUV 4:2:0 16-bit planar mode: Y + U + V (3 planes) (since SDL 3.6.0)
+constexpr PixelFormat PIXELFORMAT_I0FL = SDL_PIXELFORMAT_I0FL;
+
+/// YUV 4:4:4 16-bit planar mode: Y + U + V (3 planes) (since SDL 3.6.0)
+constexpr PixelFormat PIXELFORMAT_I4FL = SDL_PIXELFORMAT_I4FL;
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 constexpr PixelFormat PIXELFORMAT_EXTERNAL_OES =
   SDL_PIXELFORMAT_EXTERNAL_OES; ///< Android video texture format
@@ -2525,6 +2542,9 @@ struct Palette : PaletteBase
   /**
    * Create a palette structure with the specified number of color entries.
    *
+   * If `ncolors` is larger than the palette's size - `firstcolor`, it is
+   * truncated to the amount that will fit.
+   *
    * The palette entries are initialized to white.
    *
    * @param ncolors represents the number of color entries in the color palette.
@@ -2705,6 +2725,9 @@ inline PixelFormat::operator const PixelFormatDetails&() const
 
 /**
  * Create a palette structure with the specified number of color entries.
+ *
+ * If `ncolors` is larger than the palette's size - `firstcolor`, it is
+ * truncated to the amount that will fit.
  *
  * The palette entries are initialized to white.
  *
@@ -2961,7 +2984,7 @@ inline void GetRGB(Uint32 pixelvalue,
  * a completely white pixel in 16-bit RGB565 format would return [0xff, 0xff,
  * 0xff] not [0xf8, 0xfc, 0xf8]).
  *
- * If the surface has no alpha component, the alpha will be returned as 0xff
+ * If the format has no alpha component, the alpha will be returned as 0xff
  * (100% opaque).
  *
  * @param pixelvalue a pixel value.

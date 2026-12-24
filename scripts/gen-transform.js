@@ -1505,7 +1505,7 @@ const transform = {
       }
     },
     "SDL_filesystem.h": {
-      localIncludes: ["SDL3pp_stdinc.h"],
+      localIncludes: ["SDL3pp_stdinc.h", "SDL3pp_version.h"],
       transform: {
         "Path": {
           kind: "struct",
@@ -1600,6 +1600,9 @@ const transform = {
           enum: "SDL_GLOB_"
         },
         "SDL_GetPrefPath": {
+          type: "Path"
+        },
+        "SDL_GetCachePath": {
           type: "Path"
         },
         "SDL_GetPathInfo": {
@@ -4147,6 +4150,9 @@ const transform = {
             { type: "PaletteConstRef", name: "palette", default: "{}" },
           ],
         },
+        "SDL_PIXELFORMAT_I444": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 } },
+        "SDL_PIXELFORMAT_I0FL": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 } },
+        "SDL_PIXELFORMAT_I4FL": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 } },
       }
     },
     "SDL_process.h": {

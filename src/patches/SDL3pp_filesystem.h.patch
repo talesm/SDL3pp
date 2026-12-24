@@ -1,6 +1,6 @@
 --- build/generated/SDL3pp_filesystem.h
 +++ include/SDL3pp/SDL3pp_filesystem.h
-@@ -7,7 +7,7 @@
+@@ -8,7 +8,7 @@
  namespace SDL {
  
  /**
@@ -9,7 +9,7 @@
   *
   * SDL offers an API for examining and manipulating the system's filesystem.
   * This covers most things one would need to do with directories, except for
-@@ -36,32 +36,58 @@
+@@ -37,32 +37,58 @@
  // Forward decl
  struct PathInfo;
  
@@ -76,7 +76,7 @@
    }
  };
  
-@@ -172,7 +198,7 @@
+@@ -173,7 +199,7 @@
   */
  inline Path GetPrefPath(StringParam org, StringParam app)
  {
@@ -84,8 +84,17 @@
 +  return Path{SDL_GetPrefPath(org, app)};
  }
  
- /**
-@@ -184,19 +210,19 @@
+ #if SDL_VERSION_ATLEAST(3, 5, 2)
+@@ -248,7 +274,7 @@
+  */
+ inline Path GetCachePath(StringParam org, StringParam app)
+ {
+-  return SDL_GetCachePath(org, app);
++  return Path{SDL_GetCachePath(org, app)};
+ }
+ 
+ #endif // SDL_VERSION_ATLEAST(3, 5, 2)
+@@ -262,19 +288,19 @@
   *
   * The folders supported per platform are:
   *
@@ -118,7 +127,7 @@
   *
   * Note that on macOS/iOS, the Videos folder is called "Movies".
   *
-@@ -339,7 +365,7 @@
+@@ -418,7 +444,7 @@
     *
     * @returns True if invalid state, false otherwise.
     */
@@ -127,7 +136,7 @@
    {
      return !bool(*this);
    }
-@@ -351,7 +377,7 @@
+@@ -430,7 +456,7 @@
     */
    constexpr explicit operator bool() const noexcept
    {
@@ -136,7 +145,7 @@
    }
  };
  
-@@ -501,7 +527,6 @@
+@@ -580,7 +606,6 @@
   *
   * @param path the path of the directory to enumerate.
   * @param callback a function that is called for each entry in the directory.
@@ -144,7 +153,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -510,24 +535,20 @@
+@@ -589,24 +614,20 @@
   */
  inline void EnumerateDirectory(StringParam path, EnumerateDirectoryCB callback)
  {
@@ -178,7 +187,7 @@
   *
   * @threadsafety It is safe to call this function from any thread.
   *
-@@ -535,13 +556,18 @@
+@@ -614,13 +635,18 @@
   */
  inline std::vector<Path> EnumerateDirectory(StringParam path)
  {
@@ -199,7 +208,7 @@
   * delete directory trees.
   *
   * @param path the path to remove from the filesystem.
-@@ -633,8 +659,7 @@
+@@ -712,8 +738,7 @@
   * symlink itself.
   *
   * @param path the path to query.
@@ -209,7 +218,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -643,7 +668,9 @@
+@@ -722,7 +747,9 @@
   */
  inline PathInfo GetPathInfo(StringParam path)
  {
@@ -220,7 +229,7 @@
  }
  
  /**
-@@ -667,8 +694,6 @@
+@@ -746,8 +773,6 @@
   * @param pattern the pattern that files in the directory must match. Can be
   *                nullptr.
   * @param flags `SDL_GLOB_*` bitflags that affect this search.
@@ -229,7 +238,7 @@
   * @returns an array of strings on success.
   * @throws Error on failure.
   *
-@@ -678,9 +703,11 @@
+@@ -757,9 +782,11 @@
   */
  inline OwnArray<char*> GlobDirectory(StringParam path,
                                       StringParam pattern,
@@ -243,7 +252,7 @@
  }
  
  /**
-@@ -704,7 +731,7 @@
+@@ -783,7 +810,7 @@
   *
   * @since This function is available since SDL 3.2.0.
   */
