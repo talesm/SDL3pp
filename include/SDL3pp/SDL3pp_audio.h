@@ -3326,8 +3326,6 @@ inline PropertiesRef AudioDeviceBase::GetProperties()
   return SDL::GetAudioDeviceProperties(get());
 }
 
-#endif // SDL_VERSION_ATLEAST(3, 5, 2)
-
 namespace prop::AudioDevice {
 
 constexpr auto CONTAINER_ID_STRING =
@@ -3337,6 +3335,8 @@ constexpr auto UNIQUE_ID_STRING =
   SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING; ///< String for unique id.
 
 } // namespace prop::AudioDevice
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * Open a specific audio device.

@@ -877,6 +877,7 @@ const transform = {
           since: { tag: "SDL", major: 3, minor: 4, patch: 0 },
         },
         "prop::AudioStream": { since: { tag: "SDL", major: 3, minor: 4, patch: 0 } },
+        "prop::AudioDevice": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 } },
       }
     },
     "SDL_blendmode.h": {

@@ -10024,6 +10024,12 @@
         "prop::AudioDevice": {
           "kind": "ns",
           "name": "prop::AudioDevice",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "entries": {
             "CONTAINER_ID_STRING": {
               "name": "CONTAINER_ID_STRING",
