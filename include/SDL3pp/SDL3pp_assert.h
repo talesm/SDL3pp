@@ -139,16 +139,13 @@ namespace SDL {
 /**
  * A macro for wrapping code in `do {} while (0);` without compiler warnings.
  *
- * Visual Studio with really aggressive warnings enabled needs this to avoid
- * compiler complaints.
- *
  * the `do {} while (0);` trick is useful for wrapping code in a macro that may
  * or may not be a single statement, to avoid various C language accidents.
  *
  * To use:
  *
- * ```c
- * do { SomethingOnce(); } while (SDL_NULL_WHILE_LOOP_CONDITION (0));
+ * ```cpp
+ * do { SomethingOnce(); } while (SDL_NULL_WHILE_LOOP_CONDITION);
  * ```
  *
  * @since This macro is available since SDL 3.2.0.

@@ -2,8 +2,8 @@
   "SDL": {
     "tag": "SDL",
     "major": 3,
-    "minor": 4,
-    "patch": 10
+    "minor": 5,
+    "patch": 2
   },
   "SDL_IMAGE": {
     "tag": "SDL_IMAGE",

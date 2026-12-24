@@ -2,7 +2,7 @@ include(ExternalProject)
 
 ExternalProject_Add(SDL3Base
   PREFIX            ${CMAKE_CURRENT_BINARY_DIR}/base/
-  URL               https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
+  URL               https://github.com/libsdl-org/SDL/releases/download/preview-3.5.2/SDL3-3.5.2.tar.gz
   CONFIGURE_COMMAND ""
   BUILD_COMMAND     ""
   INSTALL_COMMAND   ""

@@ -9,7 +9,17 @@
   *
   * Atomic operations.
   *
-@@ -55,7 +55,7 @@
+@@ -24,8 +24,7 @@
+  *
+  * There's also lots of good information here:
+  *
+- * -
+- * https://web.archive.org/web/20251113104356/https://1024cores.net/home/lock-free-algorithms
++ * - https://web.archive.org/web/20251113104356/https://1024cores.net/home/lock-free-algorithms
+  * - https://preshing.com/
+  *
+  * These operations may or may not actually be implemented using processor
+@@ -56,7 +55,7 @@
   * A compiler barrier prevents the compiler from reordering reads and writes to
   * globally visible variables across the call.
   *
@@ -18,7 +28,7 @@
   * does not prevent the CPU from reordering reads and writes. However, all of
   * the atomic operations that modify memory are full memory barriers.
   *
-@@ -65,7 +65,7 @@
+@@ -66,7 +65,7 @@
   *
   * @since This function is available since SDL 3.2.0.
   */
@@ -27,7 +37,7 @@
  
  /**
   * Insert a memory release barrier (function version).
-@@ -114,7 +114,7 @@
+@@ -115,7 +114,7 @@
  }
  
  /**
@@ -36,7 +46,7 @@
   *
   * Memory barriers are designed to prevent reads and writes from being reordered
   * by the compiler and being seen out of order on multi-core CPUs.
-@@ -147,10 +147,10 @@
+@@ -148,10 +147,10 @@
   * @sa MemoryBarrierAcquire
   * @sa MemoryBarrierReleaseFunction
   */
@@ -49,7 +59,7 @@
   *
   * Please see MemoryBarrierRelease for the details on what memory barriers are
   * and when to use them.
-@@ -169,15 +169,15 @@
+@@ -170,15 +169,15 @@
   * @sa MemoryBarrierRelease
   * @sa MemoryBarrierAcquireFunction
   */
@@ -69,7 +79,7 @@
   *
   * Note that if you are busy-waiting, there are often more-efficient approaches
   * with other synchronization primitives: mutexes, semaphores, condition
-@@ -187,7 +187,7 @@
+@@ -188,7 +187,7 @@
   *
   * @since This function is available since SDL 3.2.0.
   */
@@ -78,7 +88,7 @@
  
  /**
   * A type representing an atomic integer value.
-@@ -216,8 +216,13 @@
+@@ -217,8 +216,13 @@
   */
  struct AtomicInt : AtomicIntRaw
  {
@@ -93,7 +103,7 @@
    {
    }
  
-@@ -302,9 +307,9 @@
+@@ -303,9 +307,9 @@
    /**
     * Increment an atomic variable used as a reference count.
     *
@@ -105,7 +115,7 @@
     * @returns the previous value of the atomic variable.
     *
     * @threadsafety It is safe to call this function from any thread.
-@@ -318,9 +323,9 @@
+@@ -319,9 +323,9 @@
    /**
     * Decrement an atomic variable used as a reference count.
     *
@@ -117,7 +127,7 @@
     * @returns true if the variable reached zero after decrementing, false
     *          otherwise.
     *
-@@ -434,7 +439,8 @@
+@@ -435,7 +439,8 @@
  /**
   * Increment an atomic variable used as a reference count.
   *
@@ -127,7 +137,7 @@
   *
   * @param a a pointer to an AtomicInt to increment.
   * @returns the previous value of the atomic variable.
-@@ -452,7 +458,8 @@
+@@ -453,7 +458,8 @@
  /**
   * Decrement an atomic variable used as a reference count.
   *
@@ -137,7 +147,7 @@
   *
   * @param a a pointer to an AtomicInt to decrement.
   * @returns true if the variable reached zero after decrementing, false
-@@ -494,9 +501,13 @@
+@@ -495,9 +501,13 @@
   */
  struct AtomicU32 : AtomicU32Raw
  {
@@ -153,7 +163,7 @@
    {
    }
  
-@@ -580,12 +591,14 @@
+@@ -581,12 +591,14 @@
  #endif // SDL_VERSION_ATLEAST(3, 4, 0)
  };
  
@@ -168,7 +178,7 @@
    constexpr AtomicPointer(T* value)
      : m_value(value)
    {
-@@ -601,7 +614,6 @@
+@@ -602,7 +614,6 @@
     * ***Note: If you don't know what this function is for, you shouldn't use
     * it!***
     *
@@ -176,7 +186,7 @@
     * @param oldval the old pointer value.
     * @param newval the new pointer value.
     * @returns true if the pointer was set, false otherwise.
-@@ -622,7 +634,6 @@
+@@ -623,7 +634,6 @@
     * ***Note: If you don't know what this function is for, you shouldn't use
     * it!***
     *
@@ -184,7 +194,7 @@
     * @param v the desired pointer value.
     * @returns the previous value of the pointer.
     *
-@@ -641,7 +652,6 @@
+@@ -642,7 +652,6 @@
     * ***Note: If you don't know what this function is for, you shouldn't use
     * it!***
     *
@@ -192,7 +202,7 @@
     * @returns the current value of a pointer.
     *
     * @threadsafety It is safe to call this function from any thread.
-@@ -758,19 +768,19 @@
+@@ -759,19 +768,19 @@
  template<class T>
  inline bool AtomicPointer<T>::CompareAndSwap(T* oldval, T* newval)
  {
