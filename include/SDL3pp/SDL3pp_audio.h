@@ -1229,6 +1229,54 @@ struct AudioDeviceBase : ResourceBaseT<AudioDeviceID>
    */
   void SetPostmixCallback(AudioPostmixCB callback);
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+  /**
+   * Get the properties associated with an audio device.
+   *
+   * This can be used with both logical and physical devices. Note that while
+   * apps can hang any data they want here, physical device IDs are global; it
+   * would be better to assign data to one's own logical device so it doesn't
+   * interfere with other parts of the program that might be using the same
+   * physical device ID.
+   *
+   * Properties provided by SDL for physical devices will also be made available
+   * on their associated logical devices, unless otherwise noted.
+   *
+   * The application can hang any data it wants here, but the following
+   * properties are understood by SDL:
+   *
+   * - `prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the
+   *   container for this audio device, if available. This can be compared with
+   *   SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers.
+   * - `prop.AudioDevice.UNIQUE_ID_STRING`: This identifier can be used to
+   *   locate a specific device. In optimal conditions, this identifier will not
+   *   change between runs of an app, hardware disconnection, and system
+   *   reboots. However, depending on the hardware, operating system, and other
+   *   circumstances, a device's identifier may change, so if the app cannot
+   *   find a device with a previously queried identifier, the user should be
+   *   prompted to choose a new device (possibly the same device, now with a new
+   *   identifier). Device identifier strings have no specific format, the
+   *   format may change in the future without warning, and are likely different
+   *   between different operating systems on the same hardware. If the system
+   *   cannot reasonably provide a unique identifier, this property will not be
+   *   set. Note that property is useful for finding specific hardware again on
+   *   a later run of the app, but often times it's better to just open the
+   *   default device (AUDIO_DEVICE_DEFAULT_PLAYBACK or
+   *   AUDIO_DEVICE_DEFAULT_RECORDING), and let the user set this up globally on
+   *   their platform.
+   *
+   * @returns a valid property ID on success.
+   * @throws Error on failure.
+   *
+   * @threadsafety It is safe to call this function from any thread.
+   *
+   * @since This function is available since SDL 3.6.0.
+   */
+  PropertiesRef GetProperties();
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
   /**
    * Convenience function for straightforward audio init for the common case.
    *
@@ -3223,6 +3271,72 @@ inline OwnArray<int> AudioDeviceBase::GetChannelMap() const
 {
   return SDL::GetAudioDeviceChannelMap(get());
 }
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Get the properties associated with an audio device.
+ *
+ * This can be used with both logical and physical devices. Note that while apps
+ * can hang any data they want here, physical device IDs are global; it would be
+ * better to assign data to one's own logical device so it doesn't interfere
+ * with other parts of the program that might be using the same physical device
+ * ID.
+ *
+ * Properties provided by SDL for physical devices will also be made available
+ * on their associated logical devices, unless otherwise noted.
+ *
+ * The application can hang any data it wants here, but the following properties
+ * are understood by SDL:
+ *
+ * - `prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container
+ *   for this audio device, if available. This can be compared with
+ *   SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers.
+ * - `prop.AudioDevice.UNIQUE_ID_STRING`: This identifier can be used to locate
+ *   a specific device. In optimal conditions, this identifier will not change
+ *   between runs of an app, hardware disconnection, and system reboots.
+ *   However, depending on the hardware, operating system, and other
+ *   circumstances, a device's identifier may change, so if the app cannot find
+ *   a device with a previously queried identifier, the user should be prompted
+ *   to choose a new device (possibly the same device, now with a new
+ *   identifier). Device identifier strings have no specific format, the format
+ *   may change in the future without warning, and are likely different between
+ *   different operating systems on the same hardware. If the system cannot
+ *   reasonably provide a unique identifier, this property will not be set. Note
+ *   that property is useful for finding specific hardware again on a later run
+ *   of the app, but often times it's better to just open the default device
+ *   (AUDIO_DEVICE_DEFAULT_PLAYBACK or AUDIO_DEVICE_DEFAULT_RECORDING), and let
+ *   the user set this up globally on their platform.
+ *
+ * @param devid the audio device instance id to query.
+ * @returns a valid property ID on success.
+ * @throws Error on failure.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline PropertiesRef GetAudioDeviceProperties(AudioDeviceRef devid)
+{
+  return CheckError(SDL_GetAudioDeviceProperties(devid));
+}
+
+inline PropertiesRef AudioDeviceBase::GetProperties()
+{
+  return SDL::GetAudioDeviceProperties(get());
+}
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
+namespace prop::AudioDevice {
+
+constexpr auto CONTAINER_ID_STRING =
+  SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING; ///< String for container id.
+
+constexpr auto UNIQUE_ID_STRING =
+  SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING; ///< String for unique id.
+
+} // namespace prop::AudioDevice
 
 /**
  * Open a specific audio device.

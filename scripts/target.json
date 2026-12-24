@@ -6783,11 +6783,11 @@
                 [
                   {
                     "tag": "-",
-                    "content": "`SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers."
+                    "content": "`prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers."
                   },
                   {
                     "tag": "-",
-                    "content": "`SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING`: This identifier can be used to locate a specific device. In optimal conditions, this identifier will not change between runs of an app, hardware disconnection, and system reboots. However, depending on the hardware, operating system, and other circumstances, a device's identifier may change, so if the app cannot find a device with a previously queried identifier, the user should be prompted to choose a new device (possibly the same device, now with a new identifier). Device identifier strings have no specific format, the format may change in the future without warning, and are likely different between different operating systems on the same hardware. If the system cannot reasonably provide a unique identifier, this property will not be set. Note that property is useful for finding specific hardware again on a later run of the app, but often times it's better to just open the default device (AUDIO_DEVICE_DEFAULT_PLAYBACK or AUDIO_DEVICE_DEFAULT_RECORDING), and let the user set this up globally on their platform."
+                    "content": "`prop.AudioDevice.UNIQUE_ID_STRING`: This identifier can be used to locate a specific device. In optimal conditions, this identifier will not change between runs of an app, hardware disconnection, and system reboots. However, depending on the hardware, operating system, and other circumstances, a device's identifier may change, so if the app cannot find a device with a previously queried identifier, the user should be prompted to choose a new device (possibly the same device, now with a new identifier). Device identifier strings have no specific format, the format may change in the future without warning, and are likely different between different operating systems on the same hardware. If the system cannot reasonably provide a unique identifier, this property will not be set. Note that property is useful for finding specific hardware again on a later run of the app, but often times it's better to just open the default device (AUDIO_DEVICE_DEFAULT_PLAYBACK or AUDIO_DEVICE_DEFAULT_RECORDING), and let the user set this up globally on their platform."
                   }
                 ],
                 [
@@ -9953,11 +9953,11 @@
             [
               {
                 "tag": "-",
-                "content": "`SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers."
+                "content": "`prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers."
               },
               {
                 "tag": "-",
-                "content": "`SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING`: This identifier can be used to locate a specific device. In optimal conditions, this identifier will not change between runs of an app, hardware disconnection, and system reboots. However, depending on the hardware, operating system, and other circumstances, a device's identifier may change, so if the app cannot find a device with a previously queried identifier, the user should be prompted to choose a new device (possibly the same device, now with a new identifier). Device identifier strings have no specific format, the format may change in the future without warning, and are likely different between different operating systems on the same hardware. If the system cannot reasonably provide a unique identifier, this property will not be set. Note that property is useful for finding specific hardware again on a later run of the app, but often times it's better to just open the default device (AUDIO_DEVICE_DEFAULT_PLAYBACK or AUDIO_DEVICE_DEFAULT_RECORDING), and let the user set this up globally on their platform."
+                "content": "`prop.AudioDevice.UNIQUE_ID_STRING`: This identifier can be used to locate a specific device. In optimal conditions, this identifier will not change between runs of an app, hardware disconnection, and system reboots. However, depending on the hardware, operating system, and other circumstances, a device's identifier may change, so if the app cannot find a device with a previously queried identifier, the user should be prompted to choose a new device (possibly the same device, now with a new identifier). Device identifier strings have no specific format, the format may change in the future without warning, and are likely different between different operating systems on the same hardware. If the system cannot reasonably provide a unique identifier, this property will not be set. Note that property is useful for finding specific hardware again on a later run of the app, but often times it's better to just open the default device (AUDIO_DEVICE_DEFAULT_PLAYBACK or AUDIO_DEVICE_DEFAULT_RECORDING), and let the user set this up globally on their platform."
               }
             ],
             [
@@ -10021,17 +10021,33 @@
             "patch": 2
           }
         },
-        "SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING": {
-          "name": "SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING",
-          "kind": "def",
-          "value": "\"SDL.audio.device.container_id\"",
-          "sourceName": "SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING"
-        },
-        "SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING": {
-          "name": "SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING",
-          "kind": "def",
-          "value": "\"SDL.audio.device.unique_id\"",
-          "sourceName": "SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING"
+        "prop::AudioDevice": {
+          "kind": "ns",
+          "name": "prop::AudioDevice",
+          "entries": {
+            "CONTAINER_ID_STRING": {
+              "name": "CONTAINER_ID_STRING",
+              "kind": "var",
+              "value": "\"SDL.audio.device.container_id\"",
+              "sourceName": "SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING",
+              "type": "auto",
+              "constexpr": true,
+              "doc": [
+                "String for container id."
+              ]
+            },
+            "UNIQUE_ID_STRING": {
+              "name": "UNIQUE_ID_STRING",
+              "kind": "var",
+              "value": "\"SDL.audio.device.unique_id\"",
+              "sourceName": "SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING",
+              "type": "auto",
+              "constexpr": true,
+              "doc": [
+                "String for unique id."
+              ]
+            }
+          }
         },
         "OpenAudioDevice": {
           "doc": [
@@ -25760,7 +25776,7 @@
                 [
                   {
                     "tag": "-",
-                    "content": "`SDL_PROP_GAMEPAD_CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
+                    "content": "`SDL_PROP_GAMEPAD_CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
                   },
                   {
                     "tag": "-",
@@ -28873,7 +28889,7 @@
             [
               {
                 "tag": "-",
-                "content": "`SDL_PROP_GAMEPAD_CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
+                "content": "`SDL_PROP_GAMEPAD_CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
               },
               {
                 "tag": "-",

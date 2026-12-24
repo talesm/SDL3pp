@@ -375,6 +375,7 @@ const transform = {
       localIncludes: ["SDL3pp_iostream.h", "SDL3pp_properties.h", "SDL3pp_stdinc.h"],
       namespacesMap: {
         "SDL_PROP_AUDIOSTREAM_": "prop::AudioStream",
+        "SDL_PROP_AUDIO_DEVICE_": "prop::AudioDevice",
       },
       transform: {
         "SDL_AudioSpec": { before: "AudioFormat" },

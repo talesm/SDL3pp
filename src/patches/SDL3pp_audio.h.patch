@@ -150,7 +150,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread.
-@@ -1284,9 +1284,9 @@
+@@ -1332,9 +1332,9 @@
     * @sa GetAudioStreamDevice
     * @sa ResumeAudioStreamDevice
     */
@@ -163,7 +163,7 @@
  
    /**
     * Convenience function for straightforward audio init for the common case.
-@@ -1328,11 +1328,7 @@
+@@ -1376,11 +1376,7 @@
     *
     * @param spec the audio stream's data format. Can be nullptr.
     * @param callback a callback where the app will provide new data for
@@ -176,7 +176,7 @@
     * @returns an audio stream on success.
     * @throws Error on failure.
     *
-@@ -1471,7 +1467,7 @@
+@@ -1519,7 +1515,7 @@
   *
   * @since This constant is available since SDL 3.2.0.
   */
@@ -185,7 +185,7 @@
    SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
  
  /**
-@@ -1483,7 +1479,7 @@
+@@ -1531,7 +1527,7 @@
   *
   * @since This constant is available since SDL 3.2.0.
   */
@@ -194,7 +194,7 @@
    SDL_AUDIO_DEVICE_DEFAULT_RECORDING;
  
  /**
-@@ -1503,7 +1499,7 @@
+@@ -1551,7 +1547,7 @@
   */
  constexpr int AudioFrameSize(const AudioSpec& x)
  {
@@ -203,7 +203,7 @@
  }
  
  #if SDL_VERSION_ATLEAST(3, 4, 0)
-@@ -1620,9 +1616,45 @@
+@@ -1668,9 +1664,45 @@
     */
    PropertiesRef GetProperties() const;
  
@@ -251,7 +251,7 @@
  
    /**
     * Query the current format of an audio stream.
-@@ -1640,15 +1672,69 @@
+@@ -1688,15 +1720,69 @@
     */
    void GetFormat(AudioSpec* src_spec, AudioSpec* dst_spec) const;
  
@@ -329,7 +329,7 @@
  
    /**
     * Change the input and output formats of an audio stream.
-@@ -1782,11 +1868,8 @@
+@@ -1830,11 +1916,8 @@
     * Audio streams default to no remapping applied. This is represented by
     * returning nullptr, and does not signify an error.
     *
@@ -342,7 +342,7 @@
     *
     * @threadsafety It is safe to call this function from any thread, as it holds
     *               a stream-specific mutex while running.
-@@ -1806,11 +1889,8 @@
+@@ -1854,11 +1937,8 @@
     * Audio streams default to no remapping applied. This is represented by
     * returning nullptr, and does not signify an error.
     *
@@ -355,7 +355,7 @@
     *
     * @threadsafety It is safe to call this function from any thread, as it holds
     *               a stream-specific mutex while running.
-@@ -1865,7 +1945,6 @@
+@@ -1913,7 +1993,6 @@
     * mapping, but previously-added data will still have the prior mapping.
     *
     * @param chmap the new channel map, nullptr to reset to default.
@@ -363,7 +363,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread, as it holds
-@@ -1921,7 +2000,6 @@
+@@ -1969,7 +2048,6 @@
     * before feeding it to the device for playback.
     *
     * @param chmap the new channel map, nullptr to reset to default.
@@ -371,7 +371,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread, as it holds
-@@ -1947,7 +2025,6 @@
+@@ -1995,7 +2073,6 @@
     * Get call would just dequeue the previously-converted data.
     *
     * @param buf a pointer to the audio data to add.
@@ -379,7 +379,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread, but if the
-@@ -1990,7 +2067,6 @@
+@@ -2038,7 +2115,6 @@
     * PutAudioStreamData(), which allocates and buffers in blocks.
     *
     * @param buf a pointer to the audio data to add.
@@ -387,7 +387,7 @@
     * @param callback the callback function to call when the data is no longer
     *                 needed by the stream. May be nullptr.
     * @param userdata an opaque pointer provided to the callback for its own
-@@ -2037,11 +2113,8 @@
+@@ -2085,11 +2161,8 @@
     * PutAudioStreamData(), which allocates and buffers in blocks.
     *
     * @param buf a pointer to the audio data to add.
@@ -399,7 +399,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread, but if the
-@@ -2072,7 +2145,6 @@
+@@ -2120,7 +2193,6 @@
     * the stream and requesting the output just copied the converted data.
     *
     * @param buf a buffer to fill with audio data.
@@ -407,7 +407,7 @@
     * @returns the number of bytes read from the stream or -1 on failure; call
     *          GetError() for more information.
     *
-@@ -2376,8 +2448,6 @@
+@@ -2424,8 +2496,6 @@
     *
     * @param callback the new callback function to call when data is requested
     *                 from the stream.
@@ -416,7 +416,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread.
-@@ -2470,8 +2540,6 @@
+@@ -2518,8 +2588,6 @@
     *
     * @param callback the new callback function to call when data is added to the
     *                 stream.
@@ -425,7 +425,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread.
-@@ -2715,31 +2783,57 @@
+@@ -2763,31 +2831,57 @@
                void* userdata = nullptr);
  
    /**
@@ -500,7 +500,7 @@
     */
    AudioStream(AudioDeviceRef devid,
                OptionalRef<const AudioSpec> spec,
-@@ -2782,15 +2876,8 @@
+@@ -2830,15 +2924,8 @@
   * audio callback, and be careful about what SDL functions one calls while
   * locked outside of the callback.
   *
@@ -517,7 +517,7 @@
   */
  class AudioStreamLock
  {
-@@ -2823,7 +2910,7 @@
+@@ -2871,7 +2958,7 @@
     * against the audio callback, and be careful about what SDL functions one
     * calls while locked outside of the callback.
     *
@@ -526,7 +526,7 @@
     * @post true on success or false on failure; call GetError() for more
     *       information.
     *
-@@ -2849,10 +2936,6 @@
+@@ -2897,10 +2984,6 @@
     *
     * This unlocks an audio stream after a call to LockAudioStream.
     *
@@ -537,7 +537,7 @@
     * @threadsafety You should only call this from the same thread that
     *               previously called LockAudioStream.
     *
-@@ -2860,7 +2943,11 @@
+@@ -2908,7 +2991,11 @@
     *
     * @sa LockAudioStream
     */
@@ -550,7 +550,7 @@
  
    AudioStreamLock& operator=(const AudioStreamLock& other) = delete;
  
-@@ -2879,9 +2966,7 @@
+@@ -2927,9 +3014,7 @@
     *
     * This unlocks an audio stream after a call to LockAudioStream.
     *
@@ -561,7 +561,7 @@
     *
     * @threadsafety You should only call this from the same thread that
     *               previously called LockAudioStream.
-@@ -2982,11 +3067,8 @@
+@@ -3030,11 +3115,8 @@
   * If this function returns nullptr, to signify an error, `*count` will be set
   * to zero.
   *
@@ -575,7 +575,7 @@
   *
   * @threadsafety It is safe to call this function from any thread.
   *
-@@ -2997,7 +3079,10 @@
+@@ -3045,7 +3127,10 @@
   */
  inline OwnArray<AudioDeviceRef> GetAudioPlaybackDevices()
  {
@@ -587,7 +587,7 @@
  }
  
  /**
-@@ -3014,8 +3099,6 @@
+@@ -3062,8 +3147,6 @@
   * If this function returns nullptr, to signify an error, `*count` will be set
   * to zero.
   *
@@ -596,7 +596,7 @@
   * @returns a 0 terminated array of device instance IDs on success.
   * @throws Error on failure.
   *
-@@ -3028,7 +3111,10 @@
+@@ -3076,7 +3159,10 @@
   */
  inline OwnArray<AudioDeviceRef> GetAudioRecordingDevices()
  {
@@ -608,7 +608,7 @@
  }
  
  /**
-@@ -3086,7 +3172,6 @@
+@@ -3134,7 +3220,6 @@
   * playback timing. Most apps do not need this.
   *
   * @param devid the instance ID of the device to query.
@@ -616,7 +616,7 @@
   * @param sample_frames pointer to store device buffer size, in sample frames.
   *                      Can be nullptr.
   * @throws Error on failure.
-@@ -3098,7 +3183,9 @@
+@@ -3146,7 +3231,9 @@
  inline AudioSpec GetAudioDeviceFormat(AudioDeviceRef devid,
                                        int* sample_frames = nullptr)
  {
@@ -627,7 +627,7 @@
  }
  
  inline AudioSpec AudioDeviceBase::GetFormat(int* sample_frames) const
-@@ -3116,10 +3203,8 @@
+@@ -3164,10 +3251,8 @@
   * returning nullptr, and does not signify an error.
   *
   * @param devid the instance ID of the device to query.
@@ -639,7 +639,7 @@
   *
   * @threadsafety It is safe to call this function from any thread.
   *
-@@ -3129,7 +3214,9 @@
+@@ -3177,7 +3262,9 @@
   */
  inline OwnArray<int> GetAudioDeviceChannelMap(AudioDeviceRef devid)
  {
@@ -650,7 +650,7 @@
  }
  
  inline OwnArray<int> AudioDeviceBase::GetChannelMap() const
-@@ -3207,7 +3294,8 @@
+@@ -3321,7 +3408,8 @@
   * @sa CloseAudioDevice
   * @sa GetAudioDeviceFormat
   */
@@ -660,7 +660,7 @@
  {
    return AudioDevice(devid, spec);
  }
-@@ -3493,7 +3581,6 @@
+@@ -3607,7 +3695,6 @@
   *
   * @param devid an audio device to bind a stream to.
   * @param streams an array of audio streams to bind.
@@ -668,7 +668,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -3507,7 +3594,10 @@
+@@ -3621,7 +3708,10 @@
  inline void BindAudioStreams(AudioDeviceRef devid,
                               std::span<AudioStreamRef> streams)
  {
@@ -680,7 +680,7 @@
  }
  
  inline void AudioDeviceBase::BindAudioStreams(std::span<AudioStreamRef> streams)
-@@ -3554,7 +3644,6 @@
+@@ -3668,7 +3758,6 @@
   *
   * @param streams an array of audio streams to unbind. Can be nullptr or contain
   *                nullptr.
@@ -688,7 +688,7 @@
   *
   * @threadsafety It is safe to call this function from any thread.
   *
-@@ -3564,7 +3653,9 @@
+@@ -3678,7 +3767,9 @@
   */
  inline void UnbindAudioStreams(std::span<AudioStreamRef> streams)
  {
@@ -699,7 +699,7 @@
  }
  
  /**
-@@ -3643,8 +3734,8 @@
+@@ -3757,8 +3848,8 @@
   * @sa SetAudioStreamFormat
   * @sa DestroyAudioStream
   */
@@ -710,7 +710,7 @@
  {
    return AudioStream(src_spec, dst_spec);
  }
-@@ -3667,7 +3758,13 @@
+@@ -3781,7 +3872,13 @@
  inline AudioStream::AudioStream(AudioDeviceRef devid,
                                  OptionalRef<const AudioSpec> spec,
                                  AudioStreamCB callback)
@@ -724,7 +724,7 @@
  }
  
  /**
-@@ -3703,6 +3800,18 @@
+@@ -3817,6 +3914,18 @@
  
  #if SDL_VERSION_ATLEAST(3, 4, 0)
  
@@ -743,7 +743,7 @@
  namespace prop::AudioStream {
  
  constexpr auto AUTO_CLEANUP_BOOLEAN =
-@@ -3920,10 +4029,8 @@
+@@ -4034,10 +4143,8 @@
   * returning nullptr, and does not signify an error.
   *
   * @param stream the AudioStream to query.
@@ -755,7 +755,7 @@
   *
   * @threadsafety It is safe to call this function from any thread, as it holds a
   *               stream-specific mutex while running.
-@@ -3934,7 +4041,10 @@
+@@ -4048,7 +4155,10 @@
   */
  inline OwnArray<int> GetAudioStreamInputChannelMap(AudioStreamRef stream)
  {
@@ -767,7 +767,7 @@
  }
  
  inline OwnArray<int> AudioStreamBase::GetInputChannelMap() const
-@@ -3952,10 +4062,8 @@
+@@ -4066,10 +4176,8 @@
   * returning nullptr, and does not signify an error.
   *
   * @param stream the AudioStream to query.
@@ -779,7 +779,7 @@
   *
   * @threadsafety It is safe to call this function from any thread, as it holds a
   *               stream-specific mutex while running.
-@@ -3966,7 +4074,10 @@
+@@ -4080,7 +4188,10 @@
   */
  inline OwnArray<int> GetAudioStreamOutputChannelMap(AudioStreamRef stream)
  {
@@ -791,7 +791,7 @@
  }
  
  inline OwnArray<int> AudioStreamBase::GetOutputChannelMap() const
-@@ -4019,7 +4130,6 @@
+@@ -4133,7 +4244,6 @@
   *
   * @param stream the AudioStream to change.
   * @param chmap the new channel map, nullptr to reset to default.
@@ -799,7 +799,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread, as it holds a
-@@ -4034,7 +4144,8 @@
+@@ -4148,7 +4258,8 @@
  inline void SetAudioStreamInputChannelMap(AudioStreamRef stream,
                                            std::span<int> chmap)
  {
@@ -809,7 +809,7 @@
  }
  
  inline void AudioStreamBase::SetInputChannelMap(std::span<int> chmap)
-@@ -4085,7 +4196,6 @@
+@@ -4199,7 +4310,6 @@
   *
   * @param stream the AudioStream to change.
   * @param chmap the new channel map, nullptr to reset to default.
@@ -817,7 +817,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread, as it holds a
-@@ -4100,7 +4210,8 @@
+@@ -4214,7 +4324,8 @@
  inline void SetAudioStreamOutputChannelMap(AudioStreamRef stream,
                                             std::span<int> chmap)
  {
@@ -827,7 +827,7 @@
  }
  
  inline void AudioStreamBase::SetOutputChannelMap(std::span<int> chmap)
-@@ -4121,7 +4232,6 @@
+@@ -4235,7 +4346,6 @@
   *
   * @param stream the stream the audio data is being added to.
   * @param buf a pointer to the audio data to add.
@@ -835,7 +835,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread, but if the
-@@ -4137,7 +4247,8 @@
+@@ -4251,7 +4361,8 @@
   */
  inline void PutAudioStreamData(AudioStreamRef stream, SourceBytes buf)
  {
@@ -845,7 +845,7 @@
  }
  
  inline void AudioStreamBase::PutData(SourceBytes buf)
-@@ -4173,7 +4284,6 @@
+@@ -4287,7 +4398,6 @@
   *
   * @param stream the stream the audio data is being added to.
   * @param buf a pointer to the audio data to add.
@@ -853,7 +853,7 @@
   * @param callback the callback function to call when the data is no longer
   *                 needed by the stream. May be nullptr.
   * @param userdata an opaque pointer provided to the callback for its own
-@@ -4197,7 +4307,7 @@
+@@ -4311,7 +4421,7 @@
                                       void* userdata)
  {
    CheckError(SDL_PutAudioStreamDataNoCopy(
@@ -862,7 +862,7 @@
  }
  
  /**
-@@ -4226,11 +4336,8 @@
+@@ -4340,11 +4450,8 @@
   *
   * @param stream the stream the audio data is being added to.
   * @param buf a pointer to the audio data to add.
@@ -874,7 +874,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread, but if the
-@@ -4248,7 +4355,11 @@
+@@ -4362,7 +4469,11 @@
                                       SourceBytes buf,
                                       AudioStreamDataCompleteCB callback)
  {
@@ -887,7 +887,7 @@
  }
  
  inline void AudioStreamBase::PutDataNoCopy(
-@@ -4262,7 +4373,7 @@
+@@ -4376,7 +4487,7 @@
  inline void AudioStreamBase::PutDataNoCopy(SourceBytes buf,
                                             AudioStreamDataCompleteCB callback)
  {
@@ -896,7 +896,7 @@
  }
  
  /**
-@@ -4346,7 +4457,6 @@
+@@ -4460,7 +4571,6 @@
   *
   * @param stream the stream the audio is being requested from.
   * @param buf a buffer to fill with audio data.
@@ -904,7 +904,7 @@
   * @returns the number of bytes read from the stream or -1 on failure; call
   *          GetError() for more information.
   *
-@@ -4362,7 +4472,8 @@
+@@ -4476,7 +4586,8 @@
   */
  inline int GetAudioStreamData(AudioStreamRef stream, TargetBytes buf)
  {
@@ -914,7 +914,7 @@
  }
  
  inline int AudioStreamBase::GetData(TargetBytes buf)
-@@ -4748,8 +4859,6 @@
+@@ -4862,8 +4973,6 @@
   * @param stream the audio stream to set the new callback on.
   * @param callback the new callback function to call when data is requested from
   *                 the stream.
@@ -923,7 +923,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -4761,7 +4870,7 @@
+@@ -4875,7 +4984,7 @@
  inline void SetAudioStreamGetCallback(AudioStreamRef stream,
                                        AudioStreamCB callback)
  {
@@ -932,7 +932,7 @@
  }
  
  inline void AudioStreamBase::SetGetCallback(AudioStreamCallback callback,
-@@ -4862,8 +4971,6 @@
+@@ -4976,8 +5085,6 @@
   * @param stream the audio stream to set the new callback on.
   * @param callback the new callback function to call when data is added to the
   *                 stream.
@@ -941,7 +941,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -4875,7 +4982,7 @@
+@@ -4989,7 +5096,7 @@
  inline void SetAudioStreamPutCallback(AudioStreamRef stream,
                                        AudioStreamCB callback)
  {
@@ -950,7 +950,7 @@
  }
  
  inline void AudioStreamBase::SetPutCallback(AudioStreamCallback callback,
-@@ -4972,9 +5079,9 @@
+@@ -5086,9 +5193,9 @@
   * @sa ResumeAudioStreamDevice
   */
  inline AudioStream OpenAudioDeviceStream(AudioDeviceRef devid,
@@ -963,7 +963,7 @@
  {
    return AudioStream(devid, spec, callback, userdata);
  }
-@@ -5021,11 +5128,7 @@
+@@ -5135,11 +5242,7 @@
   *              AUDIO_DEVICE_DEFAULT_RECORDING.
   * @param spec the audio stream's data format. Can be nullptr.
   * @param callback a callback where the app will provide new data for playback,
@@ -976,7 +976,7 @@
   * @returns an audio stream on success.
   * @throws Error on failure.
   *
-@@ -5043,9 +5146,10 @@
+@@ -5157,9 +5260,10 @@
    return AudioStream(devid, spec, callback);
  }
  
@@ -990,7 +990,7 @@
  {
    return AudioStream(get(), spec, callback, userdata);
  }
-@@ -5159,7 +5263,6 @@
+@@ -5273,7 +5377,6 @@
   *
   * @param devid the ID of an opened audio device.
   * @param callback a callback function to be called. Can be nullptr.
@@ -998,7 +998,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -5169,7 +5272,7 @@
+@@ -5283,7 +5386,7 @@
  inline void SetAudioPostmixCallback(AudioDeviceRef devid,
                                      AudioPostmixCB callback)
  {
@@ -1007,7 +1007,7 @@
  }
  
  inline void AudioDeviceBase::SetPostmixCallback(AudioPostmixCallback callback,
-@@ -5227,46 +5330,38 @@
+@@ -5341,46 +5444,38 @@
   *
   * Example:
   *
@@ -1066,7 +1066,7 @@
  }
  
  /**
-@@ -5279,37 +5374,31 @@
+@@ -5393,37 +5488,31 @@
   *
   * This is a convenience function that is effectively the same as:
   *
@@ -1114,7 +1114,7 @@
  }
  
  /**
-@@ -5335,7 +5424,6 @@
+@@ -5449,7 +5538,6 @@
   * @param src the source audio buffer to be mixed.
   * @param format the AudioFormat structure representing the desired audio
   *               format.
@@ -1122,7 +1122,7 @@
   * @param volume ranges from 0.0 - 1.0, and should be set to 1.0 for full audio
   *               volume.
   * @throws Error on failure.
-@@ -5349,7 +5437,8 @@
+@@ -5463,7 +5551,8 @@
                       AudioFormat format,
                       float volume)
  {
@@ -1132,7 +1132,7 @@
  }
  
  /**
-@@ -5375,7 +5464,6 @@
+@@ -5489,7 +5578,6 @@
   * @param src the source audio buffer to be mixed.
   * @param format the AudioFormat structure representing the desired audio
   *               format.
@@ -1140,7 +1140,7 @@
   * @param volume ranges from 0.0 - 1.0, and should be set to 1.0 for full audio
   *               volume.
   * @throws Error on failure.
-@@ -5389,7 +5477,13 @@
+@@ -5503,7 +5591,13 @@
                       AudioFormat format,
                       float volume)
  {
@@ -1155,7 +1155,7 @@
  }
  
  /**
-@@ -5407,11 +5501,7 @@
+@@ -5521,11 +5615,7 @@
   *
   * @param src_spec the format details of the input audio.
   * @param src_data the audio data to be converted.
@@ -1167,7 +1167,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -5422,8 +5512,15 @@
+@@ -5536,8 +5626,15 @@
                                             SourceBytes src_data,
                                             const AudioSpec& dst_spec)
  {
