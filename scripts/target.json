@@ -109270,18 +109270,6 @@
                 "proto": true
               },
               "proto": true
-            },
-            "GetCount": {
-              "kind": "function",
-              "type": "Uint64",
-              "immutable": true,
-              "parameters": [],
-              "hints": {
-                "delegate": "SDL::CountProperties"
-              },
-              "name": "GetCount",
-              "static": false,
-              "proto": true
             }
           },
           "hints": {
@@ -111629,31 +111617,6 @@
               "delegate": "SDL::EnumerateProperties"
             }
           }
-        },
-        "CountProperties": {
-          "kind": "function",
-          "type": "Uint64",
-          "parameters": [
-            {
-              "type": "PropertiesRef",
-              "name": "props"
-            }
-          ],
-          "hints": {
-            "methodName": "GetCount"
-          },
-          "name": "CountProperties"
-        },
-        "PropertiesBase::GetCount": {
-          "kind": "function",
-          "type": "Uint64",
-          "immutable": true,
-          "parameters": [],
-          "hints": {
-            "self": "get()",
-            "delegate": "SDL::CountProperties"
-          },
-          "name": "PropertiesBase::GetCount"
         },
         "DestroyProperties": {
           "doc": [

@@ -106,7 +106,25 @@
    PropertyProxy Get(StringParam name) const;
  
    /**
-@@ -602,7 +647,6 @@
+@@ -579,8 +624,6 @@
+    */
+   void ClearProperty(StringParam name);
+ 
+-#if SDL_VERSION_ATLEAST(3, 5, 2)
+-
+   /**
+    * Get the current number of items in a group of properties.
+    *
+@@ -595,8 +638,6 @@
+    */
+   int GetNum();
+ 
+-#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+-
+   /**
+    * Enumerate the properties contained in a group of properties.
+    *
+@@ -620,7 +661,6 @@
     * properties. The properties are locked during enumeration.
     *
     * @param callback the function to call for each property.
@@ -114,21 +132,7 @@
     * @throws Error on failure.
     *
     * @threadsafety It is safe to call this function from any thread.
-@@ -611,6 +655,13 @@
-    */
-   void Enumerate(EnumeratePropertiesCB callback) const;
- 
-+  /**
-+   * Returns the number of properties this has
-+   *
-+   * This uses EnumerateProperties() internally, so might not be so fast
-+   *
-+   * @return Uint64
-+   */
-   Uint64 GetCount() const;
- };
- 
-@@ -620,6 +671,9 @@
+@@ -636,6 +676,9 @@
   * @since This datatype is available since SDL 3.2.0.
   *
   * @cat resource
@@ -138,7 +142,7 @@
   */
  struct Properties : PropertiesBase
  {
-@@ -660,6 +714,43 @@
+@@ -676,6 +719,43 @@
     */
    Properties();
  
@@ -182,7 +186,7 @@
    /// Destructor
    ~Properties() { SDL_DestroyProperties(get()); }
  
-@@ -710,7 +801,7 @@
+@@ -726,7 +806,7 @@
     * or want to guarantee that properties being queried aren't freed in another
     * thread.
     *
@@ -191,7 +195,7 @@
     * @post true on success or false on failure; call GetError() for more
     *       information.
     *
-@@ -734,8 +825,6 @@
+@@ -750,8 +830,6 @@
    /**
     * Unlock a group of properties.
     *
@@ -200,7 +204,7 @@
     * @threadsafety It is safe to call this function from any thread.
     *
     * @since This function is available since SDL 3.2.0.
-@@ -759,8 +848,6 @@
+@@ -775,8 +853,6 @@
    /**
     * Unlock a group of properties.
     *
@@ -209,7 +213,7 @@
     * @threadsafety It is safe to call this function from any thread.
     *
     * @since This function is available since SDL 3.2.0.
-@@ -776,18 +863,91 @@
+@@ -792,18 +868,91 @@
    void release() { m_lock.release(); }
  };
  
@@ -301,7 +305,7 @@
    template<PropertyValue V>
    PropertyMutableProxy& operator=(V&& value)
    {
-@@ -796,13 +956,83 @@
+@@ -812,13 +961,83 @@
    }
  };
  
@@ -385,7 +389,7 @@
  };
  
  #if SDL_VERSION_ATLEAST(3, 4, 0)
-@@ -829,7 +1059,7 @@
+@@ -845,7 +1064,7 @@
   *
   * @since This constant is available since SDL 3.4.0.
   */
@@ -394,7 +398,7 @@
  
  #endif // SDL_VERSION_ATLEAST(3, 4, 0)
  
-@@ -846,7 +1076,7 @@
+@@ -862,7 +1081,7 @@
   */
  inline PropertiesRef GetGlobalProperties()
  {
@@ -403,7 +407,7 @@
  }
  
  /**
-@@ -928,7 +1158,7 @@
+@@ -944,7 +1163,7 @@
  inline PropertiesLock PropertiesBase::Lock() { return {PropertiesRef(*this)}; }
  
  inline PropertiesLock::PropertiesLock(PropertiesRef resource)
@@ -412,7 +416,7 @@
  {
    LockProperties(m_lock);
  }
-@@ -964,23 +1194,61 @@
+@@ -980,23 +1199,61 @@
  
  inline PropertyProxy PropertiesBase::operator[](StringParam name) const
  {
@@ -478,7 +482,7 @@
  }
  
  /**
-@@ -1040,7 +1308,6 @@
+@@ -1056,7 +1313,6 @@
   *              property.
   * @param cleanup the function to call when this property is deleted, or nullptr
   *                if no cleanup is necessary.
@@ -486,7 +490,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -1056,7 +1323,9 @@
+@@ -1072,7 +1328,9 @@
                                            void* value,
                                            CleanupPropertyCB cleanup)
  {
@@ -497,7 +501,7 @@
  }
  
  inline void PropertiesBase::SetPointerPropertyWithCleanup(
-@@ -1073,7 +1342,7 @@
+@@ -1089,7 +1347,7 @@
    void* value,
    CleanupPropertyCB cleanup)
  {
@@ -506,7 +510,7 @@
  }
  
  /**
-@@ -1262,9 +1531,16 @@
+@@ -1278,9 +1536,16 @@
    return SDL::GetPropertyType(get(), name);
  }
  
@@ -524,7 +528,7 @@
  }
  
  inline PropertyProxy PropertiesBase::Get(StringParam name) const
-@@ -1449,6 +1725,74 @@
+@@ -1465,6 +1730,74 @@
    return SDL::GetBooleanProperty(get(), name, default_value);
  }
  
@@ -599,7 +603,45 @@
  /**
   * Clear a property from a group of properties.
   *
-@@ -1500,7 +1844,6 @@
+@@ -1506,10 +1839,36 @@
+   return SDL_GetNumProperties(props);
+ }
+ 
+-inline int PropertiesBase::GetNum() { return SDL::GetNumProperties(get()); }
++#else
++
++/**
++ * Get the current number of items in a group of properties.
++ *
++ * For an invalid Properties, this returns zero and does not set an error
++ * message.
++ *
++ * This is a fallback implementation for SDL versions prior to 3.5.2, which do
++ * not have SDL_GetNumProperties. It counts the properties by enumerating them.
++ *
++ * @param props the properties to query.
++ * @returns the number of property items available.
++ *
++ * @threadsafety It is safe to call this function from any thread.
++ *
++ * @since This function is available since SDL 3.2.0.
++ */
++inline int GetNumProperties(PropertiesRef props)
++{
++  if (!props) return 0;
++  int count = 0;
++  EnumerateProperties(props, [&count](auto, const char*) { count++; });
++  return count;
++}
+ 
+ #endif // SDL_VERSION_ATLEAST(3, 5, 2)
+ 
++inline int PropertiesBase::GetNum() { return SDL::GetNumProperties(get()); }
++
+ /**
+  * Enumerate the properties contained in a group of properties.
+  *
+@@ -1540,7 +1899,6 @@
   *
   * @param props the properties to query.
   * @param callback the function to call for each property.
@@ -607,7 +649,7 @@
   * @throws Error on failure.
   *
   * @threadsafety It is safe to call this function from any thread.
-@@ -1510,7 +1853,13 @@
+@@ -1550,7 +1908,13 @@
  inline void EnumerateProperties(PropertiesRef props,
                                  EnumeratePropertiesCB callback)
  {
@@ -622,7 +664,7 @@
  }
  
  inline void PropertiesBase::Enumerate(EnumeratePropertiesCallback callback,
-@@ -1521,12 +1870,22 @@
+@@ -1561,7 +1925,7 @@
  
  inline void PropertiesBase::Enumerate(EnumeratePropertiesCB callback) const
  {
@@ -630,24 +672,8 @@
 +  SDL::EnumerateProperties(get(), std::move(callback));
  }
  
-+/**
-+ * Returns the number of properties this has
-+ *
-+ * This uses EnumerateProperties() internally, so might not be so fast
-+ *
-+ * @param props
-+ * @return Uint64
-+ */
- inline Uint64 CountProperties(PropertiesRef props)
- {
--  static_assert(false, "Not implemented");
-+  Uint64 count = 0;
-+  EnumerateProperties(props, [&count](auto, const char*) { count++; });
-+  return count;
- }
- 
- inline Uint64 PropertiesBase::GetCount() const
-@@ -1559,6 +1918,17 @@
+ /**
+@@ -1589,6 +1953,17 @@
  
  /// @}
  

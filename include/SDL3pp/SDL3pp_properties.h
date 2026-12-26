@@ -625,6 +625,20 @@ struct PropertiesBase : ResourceBaseT<PropertiesID>
   void ClearProperty(StringParam name);
 
   /**
+   * Get the current number of items in a group of properties.
+   *
+   * For an invalid Properties, this returns zero and does not set an error
+   * message.
+   *
+   * @returns the number of property items available.
+   *
+   * @threadsafety It is safe to call this function from any thread.
+   *
+   * @since This function is available since SDL 3.6.0.
+   */
+  int GetNum();
+
+  /**
    * Enumerate the properties contained in a group of properties.
    *
    * The callback function is called for each property in the group of
@@ -654,15 +668,6 @@ struct PropertiesBase : ResourceBaseT<PropertiesID>
    * @since This function is available since SDL 3.2.0.
    */
   void Enumerate(EnumeratePropertiesCB callback) const;
-
-  /**
-   * Returns the number of properties this has
-   *
-   * This uses EnumerateProperties() internally, so might not be so fast
-   *
-   * @return Uint64
-   */
-  Uint64 GetCount() const;
 };
 
 /**
@@ -1814,6 +1819,56 @@ inline void PropertiesBase::ClearProperty(StringParam name)
   SDL::ClearProperty(get(), name);
 }
 
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Get the current number of items in a group of properties.
+ *
+ * For an invalid Properties, this returns zero and does not set an error
+ * message.
+ *
+ * @param props the properties to query.
+ * @returns the number of property items available.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ */
+inline int GetNumProperties(PropertiesRef props)
+{
+  return SDL_GetNumProperties(props);
+}
+
+#else
+
+/**
+ * Get the current number of items in a group of properties.
+ *
+ * For an invalid Properties, this returns zero and does not set an error
+ * message.
+ *
+ * This is a fallback implementation for SDL versions prior to 3.5.2, which do
+ * not have SDL_GetNumProperties. It counts the properties by enumerating them.
+ *
+ * @param props the properties to query.
+ * @returns the number of property items available.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.2.0.
+ */
+inline int GetNumProperties(PropertiesRef props)
+{
+  if (!props) return 0;
+  int count = 0;
+  EnumerateProperties(props, [&count](auto, const char*) { count++; });
+  return count;
+}
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
+inline int PropertiesBase::GetNum() { return SDL::GetNumProperties(get()); }
+
 /**
  * Enumerate the properties contained in a group of properties.
  *
@@ -1871,26 +1926,6 @@ inline void PropertiesBase::Enumerate(EnumeratePropertiesCallback callback,
 inline void PropertiesBase::Enumerate(EnumeratePropertiesCB callback) const
 {
   SDL::EnumerateProperties(get(), std::move(callback));
-}
-
-/**
- * Returns the number of properties this has
- *
- * This uses EnumerateProperties() internally, so might not be so fast
- *
- * @param props
- * @return Uint64
- */
-inline Uint64 CountProperties(PropertiesRef props)
-{
-  Uint64 count = 0;
-  EnumerateProperties(props, [&count](auto, const char*) { count++; });
-  return count;
-}
-
-inline Uint64 PropertiesBase::GetCount() const
-{
-  return SDL::CountProperties(get());
 }
 
 /**

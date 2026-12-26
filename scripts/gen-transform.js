@@ -4424,16 +4424,6 @@ const transform = {
             name: "callback"
           }]
         },
-        "CountProperties": {
-          kind: "function",
-          type: "Uint64",
-          immutable: true,
-          parameters: [{
-            type: "PropertiesRef",
-            name: "props"
-          }],
-          hints: { methodName: "GetCount" },
-        },
       }
     },
     "SDL_rect.h": {
