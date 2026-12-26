@@ -9,13 +9,13 @@
     "tag": "SDL_IMAGE",
     "major": 3,
     "minor": 4,
-    "patch": 4
+    "patch": 10
   },
   "SDL_MIXER": {
     "tag": "SDL_MIXER",
     "major": 3,
     "minor": 2,
-    "patch": 4
+    "patch": 6
   },
   "SDL_NET": {
     "tag": "SDL_NET",

@@ -1,5 +1,18 @@
 # Changelog
 
+## Version 0.12.2
+
+Small update with bugfix, in anticipation to soon to be released SDL 3.6.0
+
+- [Fix macro SDL3PP_VERSION](https://github.com/talesm/SDL3pp/issues/85);
+- Add input examples:
+  - 01-joystick-polling;
+  - 02-joystick-events;
+  - 03-gamepad-polling;
+  - 04-gamepad-events;
+- Make example naming uniform and in the same format as SDL3's, with dashes `-`
+  instead of underscores `_`;
+
 ## Version 0.12.1
 
 Small update with bugfixes and bumping SDL version.

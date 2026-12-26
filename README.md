@@ -15,14 +15,14 @@ memory management and wrappers for string and callbacks.
 
 - You have 3 options to add SDL3pp to your project:
   1. Download [just the headers](./include/SDL3pp/) (as
-     [zip](https://github.com/talesm/SDL3pp/releases/download/0.12.1/SDL3pp_amalgamated-0.12.1.zip)
+     [zip](https://github.com/talesm/SDL3pp/releases/download/0.12.2/SDL3pp_amalgamated-0.12.2.zip)
      or
-     [tarball](https://github.com/talesm/SDL3pp/releases/download/0.12.1/SDL3pp_amalgamated-0.12.1.tar.gz))
+     [tarball](https://github.com/talesm/SDL3pp/releases/download/0.12.2/SDL3pp_amalgamated-0.12.2.tar.gz))
      and add the files directly to your project;
   2. You can also download the
-     [the latest release](https://github.com/talesm/SDL3pp/releases/download/0.12.1/SDL3pp-0.12.1.zip)
+     [the latest release](https://github.com/talesm/SDL3pp/releases/download/0.12.2/SDL3pp-0.12.2.zip)
      (also available as
-     [tarball](https://github.com/talesm/SDL3pp/releases/download/0.12.1/SDL3pp-0.12.1.tar.gz))
+     [tarball](https://github.com/talesm/SDL3pp/releases/download/0.12.2/SDL3pp-0.12.2.tar.gz))
      then [build](#building) and [install](#installing) the project;
   3. If you use CMake, you can also set up
      [FetchContent](#using-cmakes-fetchcontent) to automatically do that for
@@ -38,9 +38,9 @@ memory management and wrappers for string and callbacks.
 - Put everything into a `SDL` namespace instead of prefixes;
 - Interfaces should accept both C structs and the C++ wraps, so you can adapt a
   codebase gradually or just choose to use only what you deem necessary.
-- Flexible, while we use
-  [RAII](https://en.cppreference.com/w/cpp/language/raii) idiom by default, you
-  have the choice to not use it and, for example, manage memory yourself.
+- Flexible, while we use [RAII](https://en.cppreference.com/w/cpp/language/raii)
+  idiom by default, you have the choice to not use it and, for example, manage
+  memory yourself.
 
 ## Example
 
@@ -139,7 +139,7 @@ command to download from git automatically:
 include(FetchContent)
 # set(SDL3PP_FORCE_BUNDLED ON) # Uncomment this to make CMake to download SDL and SDL_image for you
 FetchContent_Declare(SDL3ppExternal
-  URL https://github.com/talesm/SDL3pp/releases/download/0.12.1/SDL3pp-0.12.1.tar.gz
+  URL https://github.com/talesm/SDL3pp/releases/download/0.12.2/SDL3pp-0.12.2.tar.gz
 )
 FetchContent_MakeAvailable(SDL3ppExternal)
 

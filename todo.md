@@ -2,11 +2,11 @@ Todo for next version
 =====================
 
 - [x] [Fix macro SDL3PP_VERSION](https://github.com/talesm/SDL3pp/issues/85);
-- [ ] Add input examples:
+- [x] Add input examples:
   - [x] 01-joystick-polling;
   - [x] 02-joystick-events;
   - [x] 03-gamepad-polling;
-  - [ ] 04-gamepad-events;
+  - [x] 04-gamepad-events;
 - [x] Make example naming uniform and in the same format as SDL3's;
 
 Breaking changes
@@ -64,7 +64,7 @@ Version release checklist
   link;
 - [ ] Update [README FetchContent](README.md#using-cmakes-fetchcontent)
   instructions to the new tag;
-- [ ] build SDL3pp_zip_amalgamation and SDL3pp_zip_headers;
+- [ ] build SDL3pp_zip_headers and SDL3pp_zip_dist;
 - [ ] Commit & Push changes;
 - [ ] Create new Release on <https://github.com/talesm/SDL3pp>
   - [ ] Don't forget go add SDL3pp_zip_headers and SDL3pp_zip_dist to the
