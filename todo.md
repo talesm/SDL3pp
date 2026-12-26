@@ -57,7 +57,7 @@ Version release checklist
   link;
 - [ ] Update [README FetchContent](README.md#using-cmakes-fetchcontent)
   instructions to the new tag;
-- [ ] build SDL3pp_zip_amalgamation and SDL3pp_zip_headers;
+- [ ] build SDL3pp_zip_headers and SDL3pp_zip_dist;
 - [ ] Commit & Push changes;
 - [ ] Create new Release on <https://github.com/talesm/SDL3pp>
   - [ ] Don't forget go add SDL3pp_zip_headers and SDL3pp_zip_dist to the
