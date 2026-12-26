@@ -109181,66 +109181,21 @@
               }
             },
             "Enumerate": {
-              "doc": [
-                "Enumerate the properties contained in a group of properties.",
-                "The callback function is called for each property in the group of properties. The properties are locked during enumeration.",
-                [
-                  {
-                    "tag": "@param callback",
-                    "content": "the function to call for each property."
-                  },
-                  {
-                    "tag": "@param userdata",
-                    "content": "a pointer that is passed to `callback`."
-                  },
-                  {
-                    "tag": "@throws",
-                    "content": "Error on failure."
-                  }
-                ],
+              "kind": "function",
+              "type": "void",
+              "immutable": true,
+              "parameters": [
                 {
-                  "tag": "@threadsafety",
-                  "content": "It is safe to call this function from any thread."
-                },
-                {
-                  "tag": "@since",
-                  "content": "This function is available since SDL 3.2.0."
+                  "type": "EnumeratePropertiesCB",
+                  "name": "callback"
                 }
               ],
               "name": "Enumerate",
-              "kind": "function",
-              "type": "void",
-              "parameters": [
-                {
-                  "name": "callback",
-                  "type": "EnumeratePropertiesCallback"
-                },
-                {
-                  "name": "userdata",
-                  "type": "void *"
-                }
-              ],
-              "sourceName": "SDL_EnumerateProperties",
+              "static": false,
               "hints": {
-                "mayFail": true,
                 "delegate": "SDL::EnumerateProperties"
               },
-              "immutable": true,
               "overload": {
-                "kind": "function",
-                "type": "void",
-                "immutable": true,
-                "parameters": [
-                  {
-                    "type": "EnumeratePropertiesCB",
-                    "name": "callback"
-                  }
-                ],
-                "name": "Enumerate",
-                "static": false,
-                "hints": {
-                  "delegate": "SDL::EnumerateProperties"
-                },
                 "doc": [
                   "Enumerate the properties contained in a group of properties.",
                   "The callback function is called for each property in the group of properties. The properties are locked during enumeration.",
@@ -109267,20 +109222,27 @@
                     "content": "This function is available since SDL 3.2.0."
                   }
                 ],
+                "name": "Enumerate",
+                "kind": "function",
+                "type": "void",
+                "parameters": [
+                  {
+                    "name": "callback",
+                    "type": "EnumeratePropertiesCallback"
+                  },
+                  {
+                    "name": "userdata",
+                    "type": "void *"
+                  }
+                ],
+                "sourceName": "SDL_EnumerateProperties",
+                "hints": {
+                  "mayFail": true,
+                  "delegate": "SDL::EnumerateProperties"
+                },
+                "immutable": true,
                 "proto": true
               },
-              "proto": true
-            },
-            "GetCount": {
-              "kind": "function",
-              "type": "Uint64",
-              "immutable": true,
-              "parameters": [],
-              "hints": {
-                "delegate": "SDL::CountProperties"
-              },
-              "name": "GetCount",
-              "static": false,
               "proto": true
             }
           },
@@ -111437,6 +111399,112 @@
             "delegate": "SDL::ClearProperty"
           }
         },
+        "EnumerateProperties": {
+          "name": "EnumerateProperties",
+          "kind": "function",
+          "type": "void",
+          "parameters": [
+            {
+              "type": "PropertiesRef",
+              "name": "props"
+            },
+            {
+              "type": "EnumeratePropertiesCB",
+              "name": "callback"
+            }
+          ],
+          "overload": {
+            "doc": [
+              "Enumerate the properties contained in a group of properties.",
+              "The callback function is called for each property in the group of properties. The properties are locked during enumeration.",
+              [
+                {
+                  "tag": "@param props",
+                  "content": "the properties to query."
+                },
+                {
+                  "tag": "@param callback",
+                  "content": "the function to call for each property."
+                },
+                {
+                  "tag": "@param userdata",
+                  "content": "a pointer that is passed to `callback`."
+                },
+                {
+                  "tag": "@throws",
+                  "content": "Error on failure."
+                }
+              ],
+              {
+                "tag": "@threadsafety",
+                "content": "It is safe to call this function from any thread."
+              },
+              {
+                "tag": "@since",
+                "content": "This function is available since SDL 3.2.0."
+              }
+            ],
+            "name": "EnumerateProperties",
+            "kind": "function",
+            "type": "void",
+            "parameters": [
+              {
+                "name": "props",
+                "type": "PropertiesRef"
+              },
+              {
+                "name": "callback",
+                "type": "EnumeratePropertiesCallback"
+              },
+              {
+                "name": "userdata",
+                "type": "void *"
+              }
+            ],
+            "sourceName": "SDL_EnumerateProperties",
+            "hints": {
+              "mayFail": true
+            }
+          }
+        },
+        "PropertiesBase::Enumerate": {
+          "kind": "function",
+          "type": "void",
+          "immutable": true,
+          "parameters": [
+            {
+              "type": "EnumeratePropertiesCB",
+              "name": "callback"
+            }
+          ],
+          "name": "PropertiesBase::Enumerate",
+          "hints": {
+            "self": "get()",
+            "delegate": "SDL::EnumerateProperties"
+          },
+          "overload": {
+            "name": "PropertiesBase::Enumerate",
+            "kind": "function",
+            "type": "void",
+            "parameters": [
+              {
+                "name": "callback",
+                "type": "EnumeratePropertiesCallback"
+              },
+              {
+                "name": "userdata",
+                "type": "void *"
+              }
+            ],
+            "sourceName": "SDL_EnumerateProperties",
+            "hints": {
+              "self": "get()",
+              "mayFail": true,
+              "delegate": "SDL::EnumerateProperties"
+            },
+            "immutable": true
+          }
+        },
         "GetNumProperties": {
           "doc": [
             "Get the current number of items in a group of properties.",
@@ -111493,167 +111561,6 @@
             "minor": 5,
             "patch": 2
           }
-        },
-        "EnumerateProperties": {
-          "doc": [
-            "Enumerate the properties contained in a group of properties.",
-            "The callback function is called for each property in the group of properties. The properties are locked during enumeration.",
-            [
-              {
-                "tag": "@param props",
-                "content": "the properties to query."
-              },
-              {
-                "tag": "@param callback",
-                "content": "the function to call for each property."
-              },
-              {
-                "tag": "@param userdata",
-                "content": "a pointer that is passed to `callback`."
-              },
-              {
-                "tag": "@throws",
-                "content": "Error on failure."
-              }
-            ],
-            {
-              "tag": "@threadsafety",
-              "content": "It is safe to call this function from any thread."
-            },
-            {
-              "tag": "@since",
-              "content": "This function is available since SDL 3.2.0."
-            }
-          ],
-          "name": "EnumerateProperties",
-          "kind": "function",
-          "type": "void",
-          "parameters": [
-            {
-              "name": "props",
-              "type": "PropertiesRef"
-            },
-            {
-              "name": "callback",
-              "type": "EnumeratePropertiesCallback"
-            },
-            {
-              "name": "userdata",
-              "type": "void *"
-            }
-          ],
-          "sourceName": "SDL_EnumerateProperties",
-          "hints": {
-            "mayFail": true
-          },
-          "overload": {
-            "kind": "function",
-            "type": "void",
-            "parameters": [
-              {
-                "type": "PropertiesRef",
-                "name": "props"
-              },
-              {
-                "type": "EnumeratePropertiesCB",
-                "name": "callback"
-              }
-            ],
-            "name": "EnumerateProperties",
-            "doc": [
-              "Enumerate the properties contained in a group of properties.",
-              "The callback function is called for each property in the group of properties. The properties are locked during enumeration.",
-              [
-                {
-                  "tag": "@param props",
-                  "content": "the properties to query."
-                },
-                {
-                  "tag": "@param callback",
-                  "content": "the function to call for each property."
-                },
-                {
-                  "tag": "@param userdata",
-                  "content": "a pointer that is passed to `callback`."
-                },
-                {
-                  "tag": "@throws",
-                  "content": "Error on failure."
-                }
-              ],
-              {
-                "tag": "@threadsafety",
-                "content": "It is safe to call this function from any thread."
-              },
-              {
-                "tag": "@since",
-                "content": "This function is available since SDL 3.2.0."
-              }
-            ]
-          }
-        },
-        "PropertiesBase::Enumerate": {
-          "name": "PropertiesBase::Enumerate",
-          "kind": "function",
-          "type": "void",
-          "parameters": [
-            {
-              "name": "callback",
-              "type": "EnumeratePropertiesCallback"
-            },
-            {
-              "name": "userdata",
-              "type": "void *"
-            }
-          ],
-          "sourceName": "SDL_EnumerateProperties",
-          "hints": {
-            "self": "get()",
-            "mayFail": true,
-            "delegate": "SDL::EnumerateProperties"
-          },
-          "immutable": true,
-          "overload": {
-            "kind": "function",
-            "type": "void",
-            "immutable": true,
-            "parameters": [
-              {
-                "type": "EnumeratePropertiesCB",
-                "name": "callback"
-              }
-            ],
-            "name": "PropertiesBase::Enumerate",
-            "hints": {
-              "self": "get()",
-              "delegate": "SDL::EnumerateProperties"
-            }
-          }
-        },
-        "CountProperties": {
-          "kind": "function",
-          "type": "Uint64",
-          "parameters": [
-            {
-              "type": "PropertiesRef",
-              "name": "props"
-            }
-          ],
-          "hints": {
-            "methodName": "GetCount"
-          },
-          "name": "CountProperties"
-        },
-        "PropertiesBase::GetCount": {
-          "kind": "function",
-          "type": "Uint64",
-          "immutable": true,
-          "parameters": [],
-          "hints": {
-            "self": "get()",
-            "delegate": "SDL::CountProperties"
-          },
-          "name": "PropertiesBase::GetCount"
         },
         "DestroyProperties": {
           "doc": [

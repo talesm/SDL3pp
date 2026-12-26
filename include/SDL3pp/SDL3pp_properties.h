@@ -656,13 +656,18 @@ struct PropertiesBase : ResourceBaseT<PropertiesID>
   void Enumerate(EnumeratePropertiesCB callback) const;
 
   /**
-   * Returns the number of properties this has
+   * Get the current number of items in a group of properties.
    *
-   * This uses EnumerateProperties() internally, so might not be so fast
+   * For an invalid Properties, this returns zero and does not set an error
+   * message.
    *
-   * @return Uint64
+   * @returns the number of property items available.
+   *
+   * @threadsafety It is safe to call this function from any thread.
+   *
+   * @since This function is available since SDL 3.6.0.
    */
-  Uint64 GetCount() const;
+  int GetNum();
 };
 
 /**
@@ -1813,7 +1818,6 @@ inline void PropertiesBase::ClearProperty(StringParam name)
 {
   SDL::ClearProperty(get(), name);
 }
-
 /**
  * Enumerate the properties contained in a group of properties.
  *
@@ -1874,24 +1878,35 @@ inline void PropertiesBase::Enumerate(EnumeratePropertiesCB callback) const
 }
 
 /**
- * Returns the number of properties this has
+ * Get the current number of items in a group of properties.
  *
- * This uses EnumerateProperties() internally, so might not be so fast
+ * For an invalid Properties, this returns zero and does not set an error
+ * message.
  *
- * @param props
- * @return Uint64
+ * @param props the properties to query.
+ * @returns the number of property items available.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
  */
-inline Uint64 CountProperties(PropertiesRef props)
+inline int GetNumProperties(PropertiesRef props)
 {
-  Uint64 count = 0;
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+  return SDL_GetNumProperties(props);
+
+#else
+
+  if (!props) return 0;
+  int count = 0;
   EnumerateProperties(props, [&count](auto, const char*) { count++; });
   return count;
+
+#endif
 }
 
-inline Uint64 PropertiesBase::GetCount() const
-{
-  return SDL::CountProperties(get());
-}
+inline int PropertiesBase::GetNum() { return SDL::GetNumProperties(get()); }
 
 /**
  * Destroy a group of properties.

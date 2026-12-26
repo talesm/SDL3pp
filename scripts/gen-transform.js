@@ -4411,7 +4411,10 @@ const transform = {
           immutable: true,
           parameters: [{}, {}, { default: "false" }]
         },
-        "SDL_EnumerateProperties": { immutable: true },
+        "SDL_EnumerateProperties": {
+          before: "SDL_GetNumProperties",
+          immutable: true,
+        },
         "EnumerateProperties": {
           kind: "function",
           type: "void",
@@ -4423,16 +4426,6 @@ const transform = {
             type: "EnumeratePropertiesCB",
             name: "callback"
           }]
-        },
-        "CountProperties": {
-          kind: "function",
-          type: "Uint64",
-          immutable: true,
-          parameters: [{
-            type: "PropertiesRef",
-            name: "props"
-          }],
-          hints: { methodName: "GetCount" },
         },
       }
     },

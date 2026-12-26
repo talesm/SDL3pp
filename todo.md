@@ -8,8 +8,13 @@ Todo for next version
   - [x] 03-gamepad-polling;
   - [ ] 04-gamepad-events;
 - [x] Make example naming uniform and in the same format as SDL3's;
+
+Breaking changes
+----------------
+
 - Namespace GamepadCap => Gamepad, with older contents gaining "CAP_" prefix, so
-  new props fits.
+  new props fits;
+- Properties' GetCount() changed to GetNum();
 
 Backlog
 -------

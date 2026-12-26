@@ -9,7 +9,7 @@ namespace SDL {
 TEST_CASE("Properties")
 {
   Properties props;
-  CHECK(CountProperties(props) == 0);
+  CHECK(GetNumProperties(props) == 0);
   CHECK(HasProperty(props, "potato") == false);
   CHECK(GetPropertyType(props, "potato") == PROPERTY_TYPE_INVALID);
   SetNumberProperty(props, "potato", 42);
@@ -17,7 +17,7 @@ TEST_CASE("Properties")
   CHECK(GetPropertyType(props, "potato") == SDL_PROPERTY_TYPE_NUMBER);
   CHECK(GetNumberProperty(props, "potato", 0) == 42);
   CHECK(GetPointerProperty(props, "potato", nullptr) == nullptr);
-  CHECK(CountProperties(props) == 1);
+  CHECK(GetNumProperties(props) == 1);
 
   std::string element;
   EnumerateProperties(props,
