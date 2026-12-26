@@ -33,7 +33,7 @@ struct EventMessage
   SDL::Nanoseconds start_ticks;
 };
 
-static std::string hat_state_string(Uint8 state)
+static std::string_view hat_state_string(Uint8 state)
 {
   switch (state) {
   case SDL::HAT_CENTERED: return "CENTERED";
@@ -50,7 +50,7 @@ static std::string hat_state_string(Uint8 state)
   return "UNKNOWN";
 }
 
-static std::string battery_state_string(SDL::PowerState state)
+static std::string_view battery_state_string(SDL::PowerState state)
 {
   switch (state) {
   case SDL::POWERSTATE_ERROR: return "ERROR";
@@ -103,33 +103,36 @@ struct Main : SDL::AppInterface
   {
     if (ev.type == SDL::EVENT_QUIT) return SDL::APP_SUCCESS;
     if (ev.type == SDL::EVENT_JOYSTICK_ADDED) {
-      const unsigned which = ev.jdevice.which;
+      auto which = ev.jdevice.which;
       if (auto joystick = SDL::OpenJoystick(which)) {
-        add_message(
-          which, "Joystick #{} ('{}') added.", which, joystick.GetName());
+        add_message(which,
+                    "Joystick #{} ('{}') added.",
+                    static_cast<unsigned int>(which),
+                    joystick.GetName());
         joystick.release(); // don't close it, we just want to know it's there.
       } else {
         add_message(which,
                     "Joystick #{} added, but not opened: {}",
-                    which,
+                    static_cast<unsigned int>(which),
                     SDL::GetError());
       }
     } else if (ev.type == SDL::EVENT_JOYSTICK_REMOVED) {
-      const unsigned which = ev.jdevice.which;
+      auto which = ev.jdevice.which;
       if (auto joystick = SDL::GetJoystickFromID(which)) {
         joystick.Close(); // close it was unplugged.
       }
-      add_message(which, "Joystick #{} removed.", which);
+      add_message(
+        which, "Joystick #{} removed.", static_cast<unsigned int>(which));
     } else if (ev.type == SDL::EVENT_JOYSTICK_AXIS_MOTION) {
       // these are spammy, only show every X milliseconds.
       static SDL::Nanoseconds axis_motion_cooldown_time;
       auto now = SDL::GetTicks();
       if (now >= axis_motion_cooldown_time) {
-        const unsigned which = ev.jaxis.which;
+        auto which = ev.jaxis.which;
         axis_motion_cooldown_time = now + MOTION_EVENT_COOLDOWN;
         add_message(which,
                     "Joystick #{} axis {} -> {}",
-                    which,
+                    static_cast<unsigned int>(which),
                     ev.jaxis.axis,
                     ev.jaxis.value);
       }
@@ -138,35 +141,35 @@ struct Main : SDL::AppInterface
       static SDL::Nanoseconds ball_motion_cooldown_time;
       auto now = SDL::GetTicks();
       if (now >= ball_motion_cooldown_time) {
-        const unsigned which = ev.jball.which;
+        auto which = ev.jball.which;
         ball_motion_cooldown_time = now + MOTION_EVENT_COOLDOWN;
         add_message(which,
                     "Joystick #{} ball {} -> {},{}",
-                    which,
+                    static_cast<unsigned int>(which),
                     ev.jball.ball,
                     ev.jball.xrel,
                     ev.jball.yrel);
       }
     } else if (ev.type == SDL::EVENT_JOYSTICK_HAT_MOTION) {
-      const unsigned which = ev.jhat.which;
+      auto which = ev.jhat.which;
       add_message(which,
                   "Joystick #{} hat {} -> {}",
-                  which,
+                  static_cast<unsigned int>(which),
                   ev.jhat.hat,
                   hat_state_string(ev.jhat.value));
     } else if ((ev.type == SDL::EVENT_JOYSTICK_BUTTON_UP) ||
                (ev.type == SDL::EVENT_JOYSTICK_BUTTON_DOWN)) {
-      const unsigned which = ev.jbutton.which;
+      auto which = ev.jbutton.which;
       add_message(which,
                   "Joystick #{} button {} -> {}",
-                  which,
+                  static_cast<unsigned int>(which),
                   ev.jbutton.button,
                   ev.jbutton.down ? "PRESSED" : "RELEASED");
     } else if (ev.type == SDL::EVENT_JOYSTICK_BATTERY_UPDATED) {
-      const unsigned which = ev.jbattery.which;
+      auto which = ev.jbattery.which;
       add_message(which,
                   "Joystick #{} battery -> {} - {}%",
-                  which,
+                  static_cast<unsigned int>(which),
                   battery_state_string(ev.jbattery.state),
                   ev.jbattery.percent);
     }

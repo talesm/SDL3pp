@@ -111,7 +111,7 @@ struct Main : SDL::AppInterface
 
       /* draw green boxes over buttons that are currently pressed. */
       SDL_SetRenderDrawColor(renderer, 0x00, 0xFF, 0x00, 0xFF); /* green */
-      for (int i = 0; i < SDL_arraysize(buttons); i++) {
+      for (int i = 0; i < SDL::arraysize(buttons); i++) {
         if (gamepad.GetButton(static_cast<SDL::GamepadButton>(i))) {
           renderer.RenderFillRect(buttons[i]);
         }

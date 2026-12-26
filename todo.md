@@ -2,11 +2,11 @@ Todo for next version
 =====================
 
 - [x] [Fix macro SDL3PP_VERSION](https://github.com/talesm/SDL3pp/issues/85);
-- [ ] Add input examples:
+- [x] Add input examples:
   - [x] 01-joystick-polling;
   - [x] 02-joystick-events;
   - [x] 03-gamepad-polling;
-  - [ ] 04-gamepad-events;
+  - [x] 04-gamepad-events;
 - [x] Make example naming uniform and in the same format as SDL3's;
 
 Backlog
