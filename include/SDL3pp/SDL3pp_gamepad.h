@@ -88,36 +88,70 @@ using GamepadRef = ResourceRefT<GamepadBase>;
  * Standard gamepad types.
  *
  * This type does not necessarily map to first-party controllers from
- * Microsoft/Sony/Nintendo; in many cases, third-party controllers can report as
- * these, either because they were designed for a specific console, or they
- * simply most closely match that console's controllers (does it have A/B/X/Y
- * buttons or X/O/Square/Triangle? Does it have a touchpad? etc).
+ * Microsoft/Sony/Nintendo/etc.; in many cases, third-party controllers can
+ * report as these, either because they were designed for a specific console, or
+ * they simply most closely match that console's controllers (does it have
+ * A/B/X/Y buttons or X/O/Square/Triangle? Does it have a touchpad? etc).
+ *
+ * Each gamepad type has a minimum set of features that they're supposed to
+ * offer, but application developers should note that the gamepad type could be
+ * misreported; SDL relies on various heuristics for gamepad type detection when
+ * it's not specified, and not all physical gamepads can be reliably
+ * distinguished.
+ *
+ * Face buttons are listed in the description comments in South/East/West/North
+ * order where applicable.
  */
 using GamepadType = SDL_GamepadType;
 
 constexpr GamepadType GAMEPAD_TYPE_UNKNOWN =
-  SDL_GAMEPAD_TYPE_UNKNOWN; ///< GAMEPAD_TYPE_UNKNOWN
+  SDL_GAMEPAD_TYPE_UNKNOWN; ///< Not a gamepad / error / etc.
 
-constexpr GamepadType GAMEPAD_TYPE_STANDARD =
-  SDL_GAMEPAD_TYPE_STANDARD; ///< GAMEPAD_TYPE_STANDARD
+/// A non-specific gamepad with no particular guarantees
+constexpr GamepadType GAMEPAD_TYPE_STANDARD = SDL_GAMEPAD_TYPE_STANDARD;
 
-constexpr GamepadType GAMEPAD_TYPE_XBOX360 =
-  SDL_GAMEPAD_TYPE_XBOX360; ///< GAMEPAD_TYPE_XBOX360
+/**
+ * Official XBox 360 gamepad or compatible third-party controller. At least
+ * A/B/X/Y, d-pad, two bumpers, two clickable sticks, two analog triggers, back,
+ * start, and guide
+ */
+constexpr GamepadType GAMEPAD_TYPE_XBOX360 = SDL_GAMEPAD_TYPE_XBOX360;
 
-constexpr GamepadType GAMEPAD_TYPE_XBOXONE =
-  SDL_GAMEPAD_TYPE_XBOXONE; ///< GAMEPAD_TYPE_XBOXONE
+/**
+ * Official XBox One gamepad or compatible third-party controller. At least
+ * A/B/X/Y, d-pad, two bumpers, two clickable sticks, two analog triggers, view,
+ * menu, and guide
+ */
+constexpr GamepadType GAMEPAD_TYPE_XBOXONE = SDL_GAMEPAD_TYPE_XBOXONE;
 
-constexpr GamepadType GAMEPAD_TYPE_PS3 =
-  SDL_GAMEPAD_TYPE_PS3; ///< GAMEPAD_TYPE_PS3
+/**
+ * Official DualShock 3 or compatible third-party controller. At least
+ * Cross/Circle/Square/Triangle, d-pad, two bumpers, two clickable sticks, two
+ * analog triggers, select, start, guide
+ */
+constexpr GamepadType GAMEPAD_TYPE_PS3 = SDL_GAMEPAD_TYPE_PS3;
 
-constexpr GamepadType GAMEPAD_TYPE_PS4 =
-  SDL_GAMEPAD_TYPE_PS4; ///< GAMEPAD_TYPE_PS4
+/**
+ * Official DualShock 4 or compatible third-party controller. At least
+ * Cross/Circle/Square/Triangle, d-pad, two bumpers, two clickable sticks, two
+ * analog triggers, share, start, touchpad, guide
+ */
+constexpr GamepadType GAMEPAD_TYPE_PS4 = SDL_GAMEPAD_TYPE_PS4;
 
-constexpr GamepadType GAMEPAD_TYPE_PS5 =
-  SDL_GAMEPAD_TYPE_PS5; ///< GAMEPAD_TYPE_PS5
+/**
+ * Official DualSense or compatible third-party controller. At least
+ * Cross/Circle/Square/Triangle, d-pad, two bumpers, two clickable sticks, two
+ * adaptive triggers, create, start, touchpad, guide, mic
+ */
+constexpr GamepadType GAMEPAD_TYPE_PS5 = SDL_GAMEPAD_TYPE_PS5;
 
+/**
+ * A Nintendo Switch Pro controller or compatible third-party controller. At
+ * least B/A/Y/X face buttons, d-pad, two bumpers, two clickable sticks, two
+ * triggers (digital or better), -, +, and guide
+ */
 constexpr GamepadType GAMEPAD_TYPE_NINTENDO_SWITCH_PRO =
-  SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO; ///< GAMEPAD_TYPE_NINTENDO_SWITCH_PRO
+  SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO;
 
 constexpr GamepadType GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT =
   SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT; ///< GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT
@@ -130,8 +164,12 @@ constexpr GamepadType GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR =
 
 #if SDL_VERSION_ATLEAST(3, 4, 0)
 
-constexpr GamepadType GAMEPAD_TYPE_GAMECUBE =
-  SDL_GAMEPAD_TYPE_GAMECUBE; ///< GAMEPAD_TYPE_GAMECUBE
+/**
+ * A Nintendo GameCube or compatible third party controller. This has at least
+ * A/X/B/Y, d-pad, one bumper, two sticks, two analog triggers, and start
+ * button, but may have more controls mapped.
+ */
+constexpr GamepadType GAMEPAD_TYPE_GAMECUBE = SDL_GAMEPAD_TYPE_GAMECUBE;
 
 #endif // SDL_VERSION_ATLEAST(3, 4, 0)
 
@@ -141,6 +179,40 @@ constexpr GamepadType GAMEPAD_TYPE_STEAM =
   SDL_GAMEPAD_TYPE_STEAM; ///< GAMEPAD_TYPE_STEAM
 
 #endif // SDL_VERSION_ATLEAST(3, 4, 18)
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+constexpr GamepadType GAMEPAD_TYPE_NES =
+  SDL_GAMEPAD_TYPE_NES; ///< At least B/A, d-pad, select, start
+
+/// At least B/A/Y/X, two bumpers, d-pad, select, start
+constexpr GamepadType GAMEPAD_TYPE_SNES = SDL_GAMEPAD_TYPE_SNES;
+
+/**
+ * An official N64-style controller (such as N64 NSO gamepad) or third party
+ * equivalent, such as via an N64-to-usb adapter.
+ */
+constexpr GamepadType GAMEPAD_TYPE_N64 = SDL_GAMEPAD_TYPE_N64;
+
+/**
+ * An official Wii Remote or third party equivalent. At least A/B/1/2, d-pad,
+ * -/+, and guide. (If a nunchuk is attached, a left stick and "C"/"Z" buttons,
+ * mapped to the left shoulder and left trigger)
+ */
+constexpr GamepadType GAMEPAD_TYPE_WII = SDL_GAMEPAD_TYPE_WII;
+
+/**
+ * An official Sega Genesis-styled or Saturn-styled controller, such as a Sega
+ * Nintendo Switch Online controller, or a third-party equivalent, such as via
+ * an adapter. At least d-pad, start, A/B face buttons, and a "C" button (mapped
+ * to the right trigger). The 6-button variant also exposes X/Y face buttons, a
+ * "Z" button (mapped to the right shoulder), and a "mode" aka "select" button.
+ * Sega Saturn gamepads also have "L" and "R" buttons (mapped to the left
+ * shoulder and left trigger)
+ */
+constexpr GamepadType GAMEPAD_TYPE_SEGA_GENESIS = SDL_GAMEPAD_TYPE_SEGA_GENESIS;
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 constexpr GamepadType GAMEPAD_TYPE_COUNT =
   SDL_GAMEPAD_TYPE_COUNT; ///< GAMEPAD_TYPE_COUNT
@@ -155,14 +227,24 @@ constexpr GamepadType GAMEPAD_TYPE_COUNT =
  * would be A/X/B/Y, for PlayStation controllers this would be
  * Cross/Circle/Square/Triangle.
  *
+ * Gamepads which use a Sega Genesis-style layout (3 button or 6-button both)
+ * should map the bottom (or only) row to South, East, and Right Trigger, and
+ * the top row to West, North, and Right Button. L and R, if present, should be
+ * mapped to Left Button and Left Trigger respectively.
+ *
  * For controllers that don't use a diamond pattern for the face buttons, the
  * south/east/west/north buttons indicate the buttons labeled A, B, C, D, or 1,
  * 2, 3, 4, or for controllers that aren't labeled, they are the primary,
  * secondary, etc. buttons.
  *
  * The activate action is often the south button and the cancel action is often
- * the east button, but in some regions this is reversed, so your game should
- * allow remapping actions based on user preferences.
+ * the east button, but in some regions and on some gamepads this is reversed,
+ * so your game should allow remapping actions based on user preferences, and
+ * you should check the gamepad type and region for the default mapping.
+ *
+ * On some controllers, what would conventionally be considered buttons are
+ * instead considered axes by SDL, such as the R and C buttons on the genesis
+ * controller, or the ZL and ZR buttons on the Switch Pro controller.
  *
  * You can query the labels for the face buttons using GetGamepadButtonLabel()
  *
@@ -443,16 +525,24 @@ struct GamepadBase : ResourceBaseT<GamepadRaw>
    *
    * The following read-only properties are provided by SDL:
    *
-   * - `prop.GamepadCap.MONO_LED_BOOLEAN`: true if this gamepad has an LED that
+   * - `prop.Gamepad.CONTAINER_ID_STRING`: a string identifying the container
+   *   for this gamepad, if available. This can be compared with
+   *   prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices.
+   *   (since SDL 3.6.0)
+   * - `prop.Gamepad.CAP_MONO_LED_BOOLEAN`: true if this gamepad has an LED that
    *   has adjustable brightness
-   * - `prop.GamepadCap.RGB_LED_BOOLEAN`: true if this gamepad has an LED that
+   * - `prop.Gamepad.CAP_RGB_LED_BOOLEAN`: true if this gamepad has an LED that
    *   has adjustable color
-   * - `prop.GamepadCap.PLAYER_LED_BOOLEAN`: true if this gamepad has a player
+   * - `prop.Gamepad.CAP_PLAYER_LED_BOOLEAN`: true if this gamepad has a player
    *   LED
-   * - `prop.GamepadCap.RUMBLE_BOOLEAN`: true if this gamepad has left/right
+   * - `prop.Gamepad.CAP_RUMBLE_BOOLEAN`: true if this gamepad has left/right
    *   rumble
-   * - `prop.GamepadCap.TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple
-   *   trigger rumble
+   * - `prop.Gamepad.CAP_TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has
+   *   simple trigger rumble
+   * - `prop.Gamepad.SYSTEM_GUIDE_BUTTON_BOOLEAN`: true if the system can use
+   *   the guide button on this gamepad, for example to open the Xbox Game Bar
+   *   on Windows or launch Apple Games on macOS. While the system uses it, SDL
+   *   doesn't report guide button presses. (since SDL 3.6.0)
    *
    * @returns a valid property ID on success.
    * @throws Error on failure.
@@ -513,6 +603,7 @@ struct GamepadBase : ResourceBaseT<GamepadRaw>
    * @since This function is available since SDL 3.2.0.
    *
    * @sa GetGamepadTypeForID
+   * @sa GetGamepadStringForType
    */
   GamepadType GetType();
 
@@ -804,7 +895,8 @@ struct GamepadBase : ResourceBaseT<GamepadRaw>
    * Get the label of a button on a gamepad.
    *
    * @param button a button index (one of the GamepadButton values).
-   * @returns the GamepadButtonLabel enum corresponding to the button label.
+   * @returns the GamepadButtonLabel enum corresponding to the button label, or
+   *          GAMEPAD_BUTTON_LABEL_UNKNOWN.
    *
    * @threadsafety It is safe to call this function from any thread.
    *
@@ -873,6 +965,9 @@ struct GamepadBase : ResourceBaseT<GamepadRaw>
   /**
    * Return whether a gamepad has a particular sensor.
    *
+   * Sensors are disabled by default and SetGamepadSensorEnabled() is used to
+   * enable them.
+   *
    * @param type the type of sensor to query.
    * @returns true if the sensor exists, false otherwise.
    *
@@ -888,6 +983,8 @@ struct GamepadBase : ResourceBaseT<GamepadRaw>
 
   /**
    * Set whether data reporting for a gamepad sensor is enabled.
+   *
+   * Sensors are disabled by default and this function is used to enable them.
    *
    * @param type the type of sensor to enable/disable.
    * @param enabled whether data reporting should be enabled.
@@ -944,6 +1041,38 @@ struct GamepadBase : ResourceBaseT<GamepadRaw>
    * @since This function is available since SDL 3.2.0.
    */
   void GetSensorData(SensorType type, float* data, int num_values);
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+  /**
+   * Return whether a gamepad has a particular capsense.
+   *
+   * @param type the type of capsense to query.
+   * @returns true if the capsense exists, false otherwise.
+   *
+   * @threadsafety It is safe to call this function from any thread.
+   *
+   * @since This function is available since SDL 3.6.0.
+   *
+   * @sa GetGamepadCapSense
+   */
+  bool HasCapSense(GamepadCapSenseType type);
+
+  /**
+   * Get the current state of a capsense on a gamepad.
+   *
+   * @param type the type of capsense to query.
+   * @returns true if the capsense is touched, false otherwise.
+   *
+   * @threadsafety It is safe to call this function from any thread.
+   *
+   * @since This function is available since SDL 3.6.0.
+   *
+   * @sa GamepadHasCapSense
+   */
+  bool GetCapSense(GamepadCapSenseType type);
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
   /**
    * Start a rumble effect on a gamepad.
@@ -1117,6 +1246,42 @@ struct Gamepad : GamepadBase
     return *this;
   }
 };
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * The list of capsense types on a gamepad
+ *
+ * @since This enum is available since SDL 3.6.0.
+ *
+ * @sa GamepadHasCapSense
+ * @sa GetGamepadCapSense
+ */
+using GamepadCapSenseType = SDL_GamepadCapSenseType;
+
+constexpr GamepadCapSenseType GAMEPAD_CAPSENSE_INVALID =
+  SDL_GAMEPAD_CAPSENSE_INVALID; ///< GAMEPAD_CAPSENSE_INVALID
+
+/// Activated by touching the top of the left thumbstick
+constexpr GamepadCapSenseType GAMEPAD_CAPSENSE_LEFT_STICK =
+  SDL_GAMEPAD_CAPSENSE_LEFT_STICK;
+
+/// Activated by touching the top of the right thumbstick
+constexpr GamepadCapSenseType GAMEPAD_CAPSENSE_RIGHT_STICK =
+  SDL_GAMEPAD_CAPSENSE_RIGHT_STICK;
+
+/// Activated by gripping the left handle of the controller
+constexpr GamepadCapSenseType GAMEPAD_CAPSENSE_LEFT_GRIP =
+  SDL_GAMEPAD_CAPSENSE_LEFT_GRIP;
+
+/// Activated by gripping the right handle of the controller
+constexpr GamepadCapSenseType GAMEPAD_CAPSENSE_RIGHT_GRIP =
+  SDL_GAMEPAD_CAPSENSE_RIGHT_GRIP;
+
+constexpr GamepadCapSenseType GAMEPAD_CAPSENSE_COUNT =
+  SDL_GAMEPAD_CAPSENSE_COUNT; ///< GAMEPAD_CAPSENSE_COUNT
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * Add support for gamepads that SDL is unaware of or change the binding of an
@@ -1577,6 +1742,7 @@ inline GamepadType GetGamepadTypeForID(JoystickID instance_id)
  * @since This function is available since SDL 3.2.0.
  *
  * @sa GetGamepadTypeForID
+ * @sa GetGamepadStringForType
  * @sa GetGamepads
  * @sa GetRealGamepadType
  */
@@ -1672,15 +1838,24 @@ inline GamepadRef GetGamepadFromPlayerIndex(int player_index)
  *
  * The following read-only properties are provided by SDL:
  *
- * - `prop.GamepadCap.MONO_LED_BOOLEAN`: true if this gamepad has an LED that
+ * - `prop.Gamepad.CONTAINER_ID_STRING`: a string identifying the container for
+ *   this gamepad, if available. This can be compared with
+ *   prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices.
+ *   (since SDL 3.6.0)
+ * - `prop.Gamepad.CAP_MONO_LED_BOOLEAN`: true if this gamepad has an LED that
  *   has adjustable brightness
- * - `prop.GamepadCap.RGB_LED_BOOLEAN`: true if this gamepad has an LED that has
- *   adjustable color
- * - `prop.GamepadCap.PLAYER_LED_BOOLEAN`: true if this gamepad has a player LED
- * - `prop.GamepadCap.RUMBLE_BOOLEAN`: true if this gamepad has left/right
+ * - `prop.Gamepad.CAP_RGB_LED_BOOLEAN`: true if this gamepad has an LED that
+ *   has adjustable color
+ * - `prop.Gamepad.CAP_PLAYER_LED_BOOLEAN`: true if this gamepad has a player
+ *   LED
+ * - `prop.Gamepad.CAP_RUMBLE_BOOLEAN`: true if this gamepad has left/right
  *   rumble
- * - `prop.GamepadCap.TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple
+ * - `prop.Gamepad.CAP_TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple
  *   trigger rumble
+ * - `prop.Gamepad.SYSTEM_GUIDE_BUTTON_BOOLEAN`: true if the system can use the
+ *   guide button on this gamepad, for example to open the Xbox Game Bar on
+ *   Windows or launch Apple Games on macOS. While the system uses it, SDL
+ *   doesn't report guide button presses. (since SDL 3.6.0)
  *
  * @param gamepad a gamepad identifier previously returned by OpenGamepad().
  * @returns a valid property ID on success.
@@ -1701,7 +1876,7 @@ inline PropertiesRef GamepadBase::GetProperties()
 }
 
 /**
- * Gamepad capability properties.
+ * Gamepad properties.
  *
  * Use Gamepad.GetProperties() to query these properties for a gamepad.
  *
@@ -1710,24 +1885,39 @@ inline PropertiesRef GamepadBase::GetProperties()
  * @sa Joystick.GetProperties
  * @sa prop::JoystickCap
  */
-namespace prop::GamepadCap {
+namespace prop::Gamepad {
 
-constexpr auto MONO_LED_BOOLEAN =
-  SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN; ///< Mono led enabled.
+#if SDL_VERSION_ATLEAST(3, 5, 2)
 
-constexpr auto RGB_LED_BOOLEAN =
-  SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN; ///< Rgb led enabled.
+constexpr auto CONTAINER_ID_STRING =
+  SDL_PROP_GAMEPAD_CONTAINER_ID_STRING; ///< String for container id.
 
-constexpr auto PLAYER_LED_BOOLEAN =
-  SDL_PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN; ///< Player led enabled.
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
-constexpr auto RUMBLE_BOOLEAN =
-  SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN; ///< Rumble enabled.
+constexpr auto CAP_MONO_LED_BOOLEAN =
+  SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN; ///< Cap mono led enabled.
 
-constexpr auto TRIGGER_RUMBLE_BOOLEAN =
-  SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN; ///< Trigger rumble enabled.
+constexpr auto CAP_RGB_LED_BOOLEAN =
+  SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN; ///< Cap rgb led enabled.
 
-} // namespace prop::GamepadCap
+constexpr auto CAP_PLAYER_LED_BOOLEAN =
+  SDL_PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN; ///< Cap player led enabled.
+
+constexpr auto CAP_RUMBLE_BOOLEAN =
+  SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN; ///< Cap rumble enabled.
+
+constexpr auto CAP_TRIGGER_RUMBLE_BOOLEAN =
+  SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN; ///< Cap trigger rumble enabled.
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+constexpr auto SYSTEM_GUIDE_BUTTON_BOOLEAN =
+  SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN; ///< System guide button
+                                                ///< enabled.
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
+
+} // namespace prop::Gamepad
 
 /**
  * Get the instance ID of an opened gamepad.
@@ -1798,6 +1988,7 @@ inline const char* GamepadBase::GetPath() { return SDL::GetGamepadPath(get()); }
  * @since This function is available since SDL 3.2.0.
  *
  * @sa GetGamepadTypeForID
+ * @sa GetGamepadStringForType
  */
 inline GamepadType GetGamepadType(GamepadRef gamepad)
 {
@@ -2429,7 +2620,8 @@ inline bool GamepadBase::GetButton(GamepadButton button)
  *
  * @param type the type of gamepad to check.
  * @param button a button index (one of the GamepadButton values).
- * @returns the GamepadButtonLabel enum corresponding to the button label.
+ * @returns the GamepadButtonLabel enum corresponding to the button label, or
+ *          GAMEPAD_BUTTON_LABEL_UNKNOWN.
  *
  * @threadsafety It is safe to call this function from any thread.
  *
@@ -2448,7 +2640,8 @@ inline GamepadButtonLabel GetGamepadButtonLabelForType(GamepadType type,
  *
  * @param gamepad a gamepad.
  * @param button a button index (one of the GamepadButton values).
- * @returns the GamepadButtonLabel enum corresponding to the button label.
+ * @returns the GamepadButtonLabel enum corresponding to the button label, or
+ *          GAMEPAD_BUTTON_LABEL_UNKNOWN.
  *
  * @threadsafety It is safe to call this function from any thread.
  *
@@ -2560,6 +2753,9 @@ inline void GamepadBase::GetTouchpadFinger(int touchpad,
 /**
  * Return whether a gamepad has a particular sensor.
  *
+ * Sensors are disabled by default and SetGamepadSensorEnabled() is used to
+ * enable them.
+ *
  * @param gamepad the gamepad to query.
  * @param type the type of sensor to query.
  * @returns true if the sensor exists, false otherwise.
@@ -2584,6 +2780,8 @@ inline bool GamepadBase::HasSensor(SensorType type)
 
 /**
  * Set whether data reporting for a gamepad sensor is enabled.
+ *
+ * Sensors are disabled by default and this function is used to enable them.
  *
  * @param gamepad the gamepad to update.
  * @param type the type of sensor to enable/disable.
@@ -2683,6 +2881,56 @@ inline void GamepadBase::GetSensorData(SensorType type,
 {
   SDL::GetGamepadSensorData(get(), type, data, num_values);
 }
+
+#if SDL_VERSION_ATLEAST(3, 5, 2)
+
+/**
+ * Return whether a gamepad has a particular capsense.
+ *
+ * @param gamepad the gamepad to query.
+ * @param type the type of capsense to query.
+ * @returns true if the capsense exists, false otherwise.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ *
+ * @sa GetGamepadCapSense
+ */
+inline bool GamepadHasCapSense(GamepadRef gamepad, GamepadCapSenseType type)
+{
+  return SDL_GamepadHasCapSense(gamepad, type);
+}
+
+inline bool GamepadBase::HasCapSense(GamepadCapSenseType type)
+{
+  return SDL::GamepadHasCapSense(get(), type);
+}
+
+/**
+ * Get the current state of a capsense on a gamepad.
+ *
+ * @param gamepad a gamepad.
+ * @param type the type of capsense to query.
+ * @returns true if the capsense is touched, false otherwise.
+ *
+ * @threadsafety It is safe to call this function from any thread.
+ *
+ * @since This function is available since SDL 3.6.0.
+ *
+ * @sa GamepadHasCapSense
+ */
+inline bool GetGamepadCapSense(GamepadRef gamepad, GamepadCapSenseType type)
+{
+  return SDL_GetGamepadCapSense(gamepad, type);
+}
+
+inline bool GamepadBase::GetCapSense(GamepadCapSenseType type)
+{
+  return SDL::GetGamepadCapSense(get(), type);
+}
+
+#endif // SDL_VERSION_ATLEAST(3, 5, 2)
 
 /**
  * Start a rumble effect on a gamepad.

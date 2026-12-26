@@ -6783,7 +6783,7 @@
                 [
                   {
                     "tag": "-",
-                    "content": "`prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers."
+                    "content": "`prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with prop.Gamepad.CONTAINER_ID_STRING to find associated controllers."
                   },
                   {
                     "tag": "-",
@@ -9953,7 +9953,7 @@
             [
               {
                 "tag": "-",
-                "content": "`prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers."
+                "content": "`prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container for this audio device, if available. This can be compared with prop.Gamepad.CONTAINER_ID_STRING to find associated controllers."
               },
               {
                 "tag": "-",
@@ -25058,6 +25058,12 @@
           "name": "GAMEPAD_TYPE_NES",
           "constexpr": true,
           "type": "GamepadType",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "At least B/A, d-pad, select, start"
           ],
@@ -25068,6 +25074,12 @@
           "name": "GAMEPAD_TYPE_SNES",
           "constexpr": true,
           "type": "GamepadType",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "At least B/A/Y/X, two bumpers, d-pad, select, start"
           ],
@@ -25078,6 +25090,12 @@
           "name": "GAMEPAD_TYPE_N64",
           "constexpr": true,
           "type": "GamepadType",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "An official N64-style controller (such as N64 NSO gamepad) or third party equivalent, such as via an N64-to-usb adapter."
           ],
@@ -25088,6 +25106,12 @@
           "name": "GAMEPAD_TYPE_WII",
           "constexpr": true,
           "type": "GamepadType",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "An official Wii Remote or third party equivalent. At least A/B/1/2, d-pad, -/+, and guide. (If a nunchuk is attached, a left stick and \"C\"/\"Z\" buttons, mapped to the left shoulder and left trigger)"
           ],
@@ -25098,6 +25122,12 @@
           "name": "GAMEPAD_TYPE_SEGA_GENESIS",
           "constexpr": true,
           "type": "GamepadType",
+          "since": {
+            "tag": "SDL",
+            "major": 3,
+            "minor": 5,
+            "patch": 2
+          },
           "doc": [
             "An official Sega Genesis-styled or Saturn-styled controller, such as a Sega Nintendo Switch Online controller, or a third-party equivalent, such as via an adapter. At least d-pad, start, A/B face buttons, and a \"C\" button (mapped to the right trigger). The 6-button variant also exposes X/Y face buttons, a \"Z\" button (mapped to the right shoulder), and a \"mode\" aka \"select\" button. Sega Saturn gamepads also have \"L\" and \"R\" buttons (mapped to the left shoulder and left trigger)"
           ],
@@ -25783,31 +25813,31 @@
                 [
                   {
                     "tag": "-",
-                    "content": "`SDL_PROP_GAMEPAD_CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
+                    "content": "`prop.Gamepad.CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
                   },
                   {
                     "tag": "-",
-                    "content": "`prop.GamepadCap.MONO_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable brightness"
+                    "content": "`prop.Gamepad.CAP_MONO_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable brightness"
                   },
                   {
                     "tag": "-",
-                    "content": "`prop.GamepadCap.RGB_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable color"
+                    "content": "`prop.Gamepad.CAP_RGB_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable color"
                   },
                   {
                     "tag": "-",
-                    "content": "`prop.GamepadCap.PLAYER_LED_BOOLEAN`: true if this gamepad has a player LED"
+                    "content": "`prop.Gamepad.CAP_PLAYER_LED_BOOLEAN`: true if this gamepad has a player LED"
                   },
                   {
                     "tag": "-",
-                    "content": "`prop.GamepadCap.RUMBLE_BOOLEAN`: true if this gamepad has left/right rumble"
+                    "content": "`prop.Gamepad.CAP_RUMBLE_BOOLEAN`: true if this gamepad has left/right rumble"
                   },
                   {
                     "tag": "-",
-                    "content": "`prop.GamepadCap.TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple trigger rumble"
+                    "content": "`prop.Gamepad.CAP_TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple trigger rumble"
                   },
                   {
                     "tag": "-",
-                    "content": "`SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN`: true if the system can use the guide button on this gamepad, for example to open the Xbox Game Bar on Windows or launch Apple Games on macOS. While the system uses it, SDL doesn't report guide button presses. (since SDL 3.6.0)"
+                    "content": "`prop.Gamepad.SYSTEM_GUIDE_BUTTON_BOOLEAN`: true if the system can use the guide button on this gamepad, for example to open the Xbox Game Bar on Windows or launch Apple Games on macOS. While the system uses it, SDL doesn't report guide button presses. (since SDL 3.6.0)"
                   }
                 ],
                 [
@@ -28896,31 +28926,31 @@
             [
               {
                 "tag": "-",
-                "content": "`SDL_PROP_GAMEPAD_CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
+                "content": "`prop.Gamepad.CONTAINER_ID_STRING`: a string identifying the container for this gamepad, if available. This can be compared with prop.AudioDevice.CONTAINER_ID_STRING to find associated audio devices. (since SDL 3.6.0)"
               },
               {
                 "tag": "-",
-                "content": "`prop.GamepadCap.MONO_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable brightness"
+                "content": "`prop.Gamepad.CAP_MONO_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable brightness"
               },
               {
                 "tag": "-",
-                "content": "`prop.GamepadCap.RGB_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable color"
+                "content": "`prop.Gamepad.CAP_RGB_LED_BOOLEAN`: true if this gamepad has an LED that has adjustable color"
               },
               {
                 "tag": "-",
-                "content": "`prop.GamepadCap.PLAYER_LED_BOOLEAN`: true if this gamepad has a player LED"
+                "content": "`prop.Gamepad.CAP_PLAYER_LED_BOOLEAN`: true if this gamepad has a player LED"
               },
               {
                 "tag": "-",
-                "content": "`prop.GamepadCap.RUMBLE_BOOLEAN`: true if this gamepad has left/right rumble"
+                "content": "`prop.Gamepad.CAP_RUMBLE_BOOLEAN`: true if this gamepad has left/right rumble"
               },
               {
                 "tag": "-",
-                "content": "`prop.GamepadCap.TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple trigger rumble"
+                "content": "`prop.Gamepad.CAP_TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has simple trigger rumble"
               },
               {
                 "tag": "-",
-                "content": "`SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN`: true if the system can use the guide button on this gamepad, for example to open the Xbox Game Bar on Windows or launch Apple Games on macOS. While the system uses it, SDL doesn't report guide button presses. (since SDL 3.6.0)"
+                "content": "`prop.Gamepad.SYSTEM_GUIDE_BUTTON_BOOLEAN`: true if the system can use the guide button on this gamepad, for example to open the Xbox Game Bar on Windows or launch Apple Games on macOS. While the system uses it, SDL doesn't report guide button presses. (since SDL 3.6.0)"
               }
             ],
             [
@@ -28972,78 +29002,100 @@
             "delegate": "SDL::GetGamepadProperties"
           }
         },
-        "SDL_PROP_GAMEPAD_CONTAINER_ID_STRING": {
-          "name": "SDL_PROP_GAMEPAD_CONTAINER_ID_STRING",
-          "kind": "def",
-          "value": "SDL_PROP_JOYSTICK_CONTAINER_ID_STRING",
-          "sourceName": "SDL_PROP_GAMEPAD_CONTAINER_ID_STRING"
-        },
-        "prop::GamepadCap": {
+        "prop::Gamepad": {
           "kind": "ns",
-          "name": "prop::GamepadCap",
+          "name": "prop::Gamepad",
           "entries": {
-            "MONO_LED_BOOLEAN": {
-              "name": "MONO_LED_BOOLEAN",
+            "CONTAINER_ID_STRING": {
+              "name": "CONTAINER_ID_STRING",
+              "kind": "var",
+              "value": "SDL_PROP_JOYSTICK_CONTAINER_ID_STRING",
+              "sourceName": "SDL_PROP_GAMEPAD_CONTAINER_ID_STRING",
+              "since": {
+                "tag": "SDL",
+                "major": 3,
+                "minor": 5,
+                "patch": 2
+              },
+              "type": "auto",
+              "constexpr": true,
+              "doc": [
+                "String for container id."
+              ]
+            },
+            "CAP_MONO_LED_BOOLEAN": {
+              "name": "CAP_MONO_LED_BOOLEAN",
               "kind": "var",
               "value": "SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN",
               "sourceName": "SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN",
               "type": "auto",
               "constexpr": true,
               "doc": [
-                "Mono led enabled."
+                "Cap mono led enabled."
               ]
             },
-            "RGB_LED_BOOLEAN": {
-              "name": "RGB_LED_BOOLEAN",
+            "CAP_RGB_LED_BOOLEAN": {
+              "name": "CAP_RGB_LED_BOOLEAN",
               "kind": "var",
               "value": "SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN",
               "sourceName": "SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN",
               "type": "auto",
               "constexpr": true,
               "doc": [
-                "Rgb led enabled."
+                "Cap rgb led enabled."
               ]
             },
-            "PLAYER_LED_BOOLEAN": {
-              "name": "PLAYER_LED_BOOLEAN",
+            "CAP_PLAYER_LED_BOOLEAN": {
+              "name": "CAP_PLAYER_LED_BOOLEAN",
               "kind": "var",
               "value": "SDL_PROP_JOYSTICK_CAP_PLAYER_LED_BOOLEAN",
               "sourceName": "SDL_PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN",
               "type": "auto",
               "constexpr": true,
               "doc": [
-                "Player led enabled."
+                "Cap player led enabled."
               ]
             },
-            "RUMBLE_BOOLEAN": {
-              "name": "RUMBLE_BOOLEAN",
+            "CAP_RUMBLE_BOOLEAN": {
+              "name": "CAP_RUMBLE_BOOLEAN",
               "kind": "var",
               "value": "SDL_PROP_JOYSTICK_CAP_RUMBLE_BOOLEAN",
               "sourceName": "SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN",
               "type": "auto",
               "constexpr": true,
               "doc": [
-                "Rumble enabled."
+                "Cap rumble enabled."
               ]
             },
-            "TRIGGER_RUMBLE_BOOLEAN": {
-              "name": "TRIGGER_RUMBLE_BOOLEAN",
+            "CAP_TRIGGER_RUMBLE_BOOLEAN": {
+              "name": "CAP_TRIGGER_RUMBLE_BOOLEAN",
               "kind": "var",
               "value": "SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN",
               "sourceName": "SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN",
               "type": "auto",
               "constexpr": true,
               "doc": [
-                "Trigger rumble enabled."
+                "Cap trigger rumble enabled."
+              ]
+            },
+            "SYSTEM_GUIDE_BUTTON_BOOLEAN": {
+              "name": "SYSTEM_GUIDE_BUTTON_BOOLEAN",
+              "kind": "var",
+              "value": "SDL_PROP_JOYSTICK_SYSTEM_GUIDE_BUTTON_BOOLEAN",
+              "sourceName": "SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN",
+              "since": {
+                "tag": "SDL",
+                "major": 3,
+                "minor": 5,
+                "patch": 2
+              },
+              "type": "auto",
+              "constexpr": true,
+              "doc": [
+                "System guide button enabled."
               ]
             }
           }
-        },
-        "SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN": {
-          "name": "SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN",
-          "kind": "def",
-          "value": "SDL_PROP_JOYSTICK_SYSTEM_GUIDE_BUTTON_BOOLEAN",
-          "sourceName": "SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN"
         },
         "GetGamepadID": {
           "doc": [

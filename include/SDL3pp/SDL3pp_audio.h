@@ -1248,7 +1248,7 @@ struct AudioDeviceBase : ResourceBaseT<AudioDeviceID>
    *
    * - `prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the
    *   container for this audio device, if available. This can be compared with
-   *   SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers.
+   *   prop.Gamepad.CONTAINER_ID_STRING to find associated controllers.
    * - `prop.AudioDevice.UNIQUE_ID_STRING`: This identifier can be used to
    *   locate a specific device. In optimal conditions, this identifier will not
    *   change between runs of an app, hardware disconnection, and system
@@ -3291,7 +3291,7 @@ inline OwnArray<int> AudioDeviceBase::GetChannelMap() const
  *
  * - `prop.AudioDevice.CONTAINER_ID_STRING`: a string identifying the container
  *   for this audio device, if available. This can be compared with
- *   SDL_PROP_GAMEPAD_CONTAINER_ID_STRING to find associated controllers.
+ *   prop.Gamepad.CONTAINER_ID_STRING to find associated controllers.
  * - `prop.AudioDevice.UNIQUE_ID_STRING`: This identifier can be used to locate
  *   a specific device. In optimal conditions, this identifier will not change
  *   between runs of an app, hardware disconnection, and system reboots.

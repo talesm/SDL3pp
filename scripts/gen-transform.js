@@ -1646,7 +1646,7 @@ const transform = {
         "SDL3pp_stdinc.h",
       ],
       namespacesMap: {
-        "SDL_PROP_GAMEPAD_CAP_": "prop::GamepadCap",
+        "SDL_PROP_GAMEPAD_": "prop::Gamepad",
       },
       transform: {
         "SDL_GamepadType": { before: "SDL_Gamepad" },
@@ -1680,6 +1680,13 @@ const transform = {
         },
         "SDL_GAMEPAD_TYPE_GAMECUBE": { since: { tag: "SDL", major: 3, minor: 4, patch: 0 } },
         "SDL_GAMEPAD_TYPE_STEAM": { since: { tag: "SDL", major: 3, minor: 4, patch: 18 }, },
+        "SDL_GAMEPAD_TYPE_NES": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
+        "SDL_GAMEPAD_TYPE_SNES": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
+        "SDL_GAMEPAD_TYPE_N64": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
+        "SDL_GAMEPAD_TYPE_WII": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
+        "SDL_GAMEPAD_TYPE_SEGA_GENESIS": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
+        "SDL_PROP_GAMEPAD_CONTAINER_ID_STRING": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
+        "SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN": { since: { tag: "SDL", major: 3, minor: 5, patch: 2 }, },
       },
     },
     "SDL_gpu.h": {
